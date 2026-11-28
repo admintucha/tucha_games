@@ -2398,20 +2398,20 @@ nav#main-nav button.active{color:#168bd0!important}
 
 <style id="unified-games-v1">
 /* Единый дизайн всех игровых экранов: Ракетка, PvP, Мины, Апгрейд, Рулетка, Змейка */
-.game-screen{background:radial-gradient(ellipse 120% 70% at 50% 0%,#2b1a6e 0%,#14103a 55%,#070818 100%)!important;color:#eef1ff!important}
-.game-screen .game-top-bar{background:rgba(10,8,30,.78)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important}
-.game-screen .game-back-btn{color:#fde68a!important;font-weight:800!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;padding:6px 12px!important}
-.game-screen .game-back-btn:active{transform:scale(.96)}
-.game-screen .balance{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important}
-.game-screen .primary{border:none!important;border-radius:16px!important;font-weight:900!important;color:#fff!important;box-shadow:0 6px 0 rgba(0,0,0,.35),0 12px 22px rgba(0,0,0,.3)!important;transition:transform .08s,box-shadow .08s!important}
-.game-screen .primary:active{transform:translateY(4px)!important;box-shadow:0 2px 0 rgba(0,0,0,.35)!important}
-.game-screen .primary:disabled{opacity:.55!important;pointer-events:none}
-.game-screen .primary.gold{background:linear-gradient(180deg,#ffd84d,#f5a623)!important;color:#2a1a00!important}
-.game-screen .primary.green{background:linear-gradient(180deg,#43e08a,#1fa865)!important}
-.game-screen .primary.red{background:linear-gradient(180deg,#ff6b81,#e0364f)!important}
-.game-screen .primary:not(.gold):not(.green):not(.red){background:linear-gradient(180deg,#5b8cff,#2a5bd7)!important}
-.game-screen input{background:rgba(5,8,26,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important}
-#screen-pvp.game-screen .game-top-bar,#screen-pvp.ia-screen .ia-top{background:rgba(10,8,30,.78)!important}
+body.dark .game-screen{background:radial-gradient(ellipse 120% 70% at 50% 0%,#2b1a6e 0%,#14103a 55%,#070818 100%)!important;color:#eef1ff!important}
+body.dark .game-screen .game-top-bar{background:rgba(10,8,30,.78)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important}
+body.dark .game-screen .game-back-btn{color:#fde68a!important;font-weight:800!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;padding:6px 12px!important}
+body.dark .game-screen .game-back-btn:active{transform:scale(.96)}
+body.dark .game-screen .balance{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important}
+body.dark .game-screen .primary{border:none!important;border-radius:16px!important;font-weight:900!important;color:#fff!important;box-shadow:0 6px 0 rgba(0,0,0,.35),0 12px 22px rgba(0,0,0,.3)!important;transition:transform .08s,box-shadow .08s!important}
+body.dark .game-screen .primary:active{transform:translateY(4px)!important;box-shadow:0 2px 0 rgba(0,0,0,.35)!important}
+body.dark .game-screen .primary:disabled{opacity:.55!important;pointer-events:none}
+body.dark .game-screen .primary.gold{background:linear-gradient(180deg,#ffd84d,#f5a623)!important;color:#2a1a00!important}
+body.dark .game-screen .primary.green{background:linear-gradient(180deg,#43e08a,#1fa865)!important}
+body.dark .game-screen .primary.red{background:linear-gradient(180deg,#ff6b81,#e0364f)!important}
+body.dark .game-screen .primary:not(.gold):not(.green):not(.red){background:linear-gradient(180deg,#5b8cff,#2a5bd7)!important}
+body.dark .game-screen input{background:rgba(5,8,26,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important}
+body.dark #screen-pvp.game-screen .game-top-bar, body.dark #screen-pvp.ia-screen .ia-top{background:rgba(10,8,30,.78)!important}
 </style>
 
 <style id="snk-mini-css">
@@ -2420,43 +2420,100 @@ nav#main-nav button.active{color:#168bd0!important}
 </style>
 <style id="upg-v3">
 /* ===== АПГРЕЙД v3: большое колесо сверху, карточки под ним, единая тёмная тема ===== */
-#screen-upgrade{background:radial-gradient(ellipse 120% 60% at 50% 0%,#2b1a6e 0%,#14103a 55%,#070818 100%)!important;color:#eef1ff!important}
-#screen-upgrade .game-top-bar{background:rgba(10,8,30,.82)!important;border-bottom:1px solid rgba(255,255,255,.08)!important;padding:10px 14px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px}
-#screen-upgrade .game-back-btn{font-size:15px!important;font-weight:900!important;color:#fff!important;background:linear-gradient(180deg,#3b4bd6,#2a36a8)!important;border:none!important;border-radius:14px!important;padding:10px 16px!important;box-shadow:0 4px 0 #161d6b,0 8px 16px rgba(0,0,0,.35)!important;letter-spacing:.02em}
-#screen-upgrade .game-back-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #161d6b!important}
-#screen-upgrade .balance{background:linear-gradient(180deg,#2a2f5c,#1a1e40)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important;box-shadow:0 4px 0 #0c0f26!important}
-#screen-upgrade #u2{max-width:520px;margin:0 auto;padding:12px 12px 110px;color:#eef1ff!important}
-#screen-upgrade #u2 .u2-stage{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-areas:"ring ring" "src dst"!important;gap:12px!important;padding:14px!important;border-radius:26px!important;background:linear-gradient(160deg,#1f2657,#121637 60%,#0c1028)!important;border:1px solid rgba(120,140,255,.22)!important;box-shadow:0 10px 0 #070a20,0 20px 36px rgba(0,0,0,.45)!important}
-#screen-upgrade #u2 .u2-ringwrap{grid-area:ring!important;max-width:280px!important;width:100%!important;justify-self:center!important;margin:6px auto!important;filter:drop-shadow(0 0 22px rgba(255,200,60,.28))}
-#screen-upgrade #u2 .u2-track{stroke:#2a3370!important;stroke-width:14px}
-#screen-upgrade #u2 .u2-arc{stroke:#ffc53d!important;stroke-width:14px!important}
-#screen-upgrade #u2 .u2-ringwrap.won .u2-arc{stroke:#34d399!important}
-#screen-upgrade #u2 .u2-ringwrap.lost .u2-arc{stroke:#f43f5e!important}
-#screen-upgrade #u2 .u2-pct{font-size:44px!important;font-weight:950!important;color:#fff!important;text-shadow:0 0 18px rgba(255,200,60,.5)}
-#screen-upgrade #u2 .u2-cap{font-size:11px!important;letter-spacing:.14em!important;color:#a9b4ff!important;margin-top:6px}
-#screen-upgrade #u2 .u2-rotor i{border-top-color:#fff!important}
-#screen-upgrade #u2-src{grid-area:src!important}
-#screen-upgrade #u2-dst{grid-area:dst!important}
-#screen-upgrade #u2 .u2-side{min-height:170px!important;border-radius:20px!important;background:linear-gradient(180deg,#252d63,#171d46)!important;border:1px solid rgba(120,140,255,.25)!important;box-shadow:0 6px 0 #0a0e2a,inset 0 1px 0 rgba(255,255,255,.08)!important;color:#eef1ff!important;padding:10px!important}
-#screen-upgrade #u2 .u2-lab{color:#8fa0ff!important;font-size:10px!important;letter-spacing:.14em!important}
-#screen-upgrade #u2 .u2-nm{color:#fff!important;font-size:13px!important}
-#screen-upgrade #u2 .u2-pr{color:#ffd34d!important;font-size:16px!important}
-#screen-upgrade #u2 .u2-ic{width:82px!important;height:82px!important}
-#screen-upgrade #u2 .u2-empty{color:#7f8fd6!important}
-#screen-upgrade #u2 .u2-bet button{width:30px!important;height:30px!important;border-radius:10px!important;background:linear-gradient(180deg,#3a4488,#262e66)!important;color:#fff!important;border:1px solid #4d5aa8!important;box-shadow:0 3px 0 #0b0f2c!important}
-#screen-upgrade #u2 .u2-bet input{background:#0b1030!important;color:#fff!important;border:1px solid #4d5aa8!important;border-radius:10px!important;width:78px!important;font-size:15px!important;font-weight:900!important}
-#screen-upgrade #u2 .u2-mults{background:linear-gradient(180deg,#1b2150,#121739)!important;border:1px solid rgba(120,140,255,.25)!important;border-radius:16px!important;margin:14px 0 10px!important;box-shadow:0 5px 0 #070a20}
-#screen-upgrade #u2 .u2-mults button{color:#8fa0ff!important;font-size:14px!important;font-weight:950!important}
-#screen-upgrade #u2 .u2-mults button.on{background:linear-gradient(180deg,#ffd34d,#f5a623)!important;color:#2a1a00!important;border-radius:12px!important}
-#screen-upgrade #u2 .u2-go{padding:18px!important;border:none!important;border-radius:20px!important;font-size:18px!important;font-weight:950!important;letter-spacing:.04em;color:#2a1a00!important;background:linear-gradient(180deg,#ffd84d,#f5a623)!important;box-shadow:0 7px 0 #a86a07,0 14px 22px rgba(245,166,35,.35)!important;transition:transform .08s,box-shadow .08s}
-#screen-upgrade #u2 .u2-go:active{transform:translateY(5px);box-shadow:0 2px 0 #a86a07!important}
-#screen-upgrade #u2 .u2-go:disabled{background:linear-gradient(180deg,#2a3260,#1d2448)!important;color:#6f7ec2!important;box-shadow:0 5px 0 #0b0f2c!important}
-#screen-upgrade #u2 .u2-msg{color:#8fa0ff!important}
-#screen-upgrade #u2 .u2-ch h3{color:#fff!important;font-size:15px!important}
-#screen-upgrade #u2 .u2-ch button,#screen-upgrade #u2 .u2-ch input{background:#1b2150!important;color:#c7d0ff!important;border:1px solid #3b4680!important;border-radius:12px!important}
-#screen-upgrade #u2 .u2-t{background:linear-gradient(180deg,#252d63,#171d46)!important;border:1px solid rgba(120,140,255,.25)!important;border-radius:16px!important;color:#eef1ff!important;box-shadow:0 4px 0 #0a0e2a}
-#screen-upgrade #u2 .u2-t.sel{border-color:#ffc53d!important;box-shadow:0 0 0 2px #ffc53d,0 4px 0 #0a0e2a!important}
-#screen-upgrade #u2 .u2-nm{color:#fff!important}
+body.dark #screen-upgrade{background:radial-gradient(ellipse 120% 60% at 50% 0%,#2b1a6e 0%,#14103a 55%,#070818 100%)!important;color:#eef1ff!important}
+body.dark #screen-upgrade .game-top-bar{background:rgba(10,8,30,.82)!important;border-bottom:1px solid rgba(255,255,255,.08)!important;padding:10px 14px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px}
+body.dark #screen-upgrade .game-back-btn{font-size:15px!important;font-weight:900!important;color:#fff!important;background:linear-gradient(180deg,#3b4bd6,#2a36a8)!important;border:none!important;border-radius:14px!important;padding:10px 16px!important;box-shadow:0 4px 0 #161d6b,0 8px 16px rgba(0,0,0,.35)!important;letter-spacing:.02em}
+body.dark #screen-upgrade .game-back-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #161d6b!important}
+body.dark #screen-upgrade .balance{background:linear-gradient(180deg,#2a2f5c,#1a1e40)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important;box-shadow:0 4px 0 #0c0f26!important}
+body.dark #screen-upgrade #u2{max-width:520px;margin:0 auto;padding:12px 12px 110px;color:#eef1ff!important}
+body.dark #screen-upgrade #u2 .u2-stage{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-areas:"ring ring" "src dst"!important;gap:12px!important;padding:14px!important;border-radius:26px!important;background:linear-gradient(160deg,#1f2657,#121637 60%,#0c1028)!important;border:1px solid rgba(120,140,255,.22)!important;box-shadow:0 10px 0 #070a20,0 20px 36px rgba(0,0,0,.45)!important}
+body.dark #screen-upgrade #u2 .u2-ringwrap{grid-area:ring!important;max-width:280px!important;width:100%!important;justify-self:center!important;margin:6px auto!important;filter:drop-shadow(0 0 22px rgba(255,200,60,.28))}
+body.dark #screen-upgrade #u2 .u2-track{stroke:#2a3370!important;stroke-width:14px}
+body.dark #screen-upgrade #u2 .u2-arc{stroke:#ffc53d!important;stroke-width:14px!important}
+body.dark #screen-upgrade #u2 .u2-ringwrap.won .u2-arc{stroke:#34d399!important}
+body.dark #screen-upgrade #u2 .u2-ringwrap.lost .u2-arc{stroke:#f43f5e!important}
+body.dark #screen-upgrade #u2 .u2-pct{font-size:44px!important;font-weight:950!important;color:#fff!important;text-shadow:0 0 18px rgba(255,200,60,.5)}
+body.dark #screen-upgrade #u2 .u2-cap{font-size:11px!important;letter-spacing:.14em!important;color:#a9b4ff!important;margin-top:6px}
+body.dark #screen-upgrade #u2 .u2-rotor i{border-top-color:#fff!important}
+body.dark #screen-upgrade #u2-src{grid-area:src!important}
+body.dark #screen-upgrade #u2-dst{grid-area:dst!important}
+body.dark #screen-upgrade #u2 .u2-side{min-height:170px!important;border-radius:20px!important;background:linear-gradient(180deg,#252d63,#171d46)!important;border:1px solid rgba(120,140,255,.25)!important;box-shadow:0 6px 0 #0a0e2a,inset 0 1px 0 rgba(255,255,255,.08)!important;color:#eef1ff!important;padding:10px!important}
+body.dark #screen-upgrade #u2 .u2-lab{color:#8fa0ff!important;font-size:10px!important;letter-spacing:.14em!important}
+body.dark #screen-upgrade #u2 .u2-nm{color:#fff!important;font-size:13px!important}
+body.dark #screen-upgrade #u2 .u2-pr{color:#ffd34d!important;font-size:16px!important}
+body.dark #screen-upgrade #u2 .u2-ic{width:82px!important;height:82px!important}
+body.dark #screen-upgrade #u2 .u2-empty{color:#7f8fd6!important}
+body.dark #screen-upgrade #u2 .u2-bet button{width:30px!important;height:30px!important;border-radius:10px!important;background:linear-gradient(180deg,#3a4488,#262e66)!important;color:#fff!important;border:1px solid #4d5aa8!important;box-shadow:0 3px 0 #0b0f2c!important}
+body.dark #screen-upgrade #u2 .u2-bet input{background:#0b1030!important;color:#fff!important;border:1px solid #4d5aa8!important;border-radius:10px!important;width:78px!important;font-size:15px!important;font-weight:900!important}
+body.dark #screen-upgrade #u2 .u2-mults{background:linear-gradient(180deg,#1b2150,#121739)!important;border:1px solid rgba(120,140,255,.25)!important;border-radius:16px!important;margin:14px 0 10px!important;box-shadow:0 5px 0 #070a20}
+body.dark #screen-upgrade #u2 .u2-mults button{color:#8fa0ff!important;font-size:14px!important;font-weight:950!important}
+body.dark #screen-upgrade #u2 .u2-mults button.on{background:linear-gradient(180deg,#ffd34d,#f5a623)!important;color:#2a1a00!important;border-radius:12px!important}
+body.dark #screen-upgrade #u2 .u2-go{padding:18px!important;border:none!important;border-radius:20px!important;font-size:18px!important;font-weight:950!important;letter-spacing:.04em;color:#2a1a00!important;background:linear-gradient(180deg,#ffd84d,#f5a623)!important;box-shadow:0 7px 0 #a86a07,0 14px 22px rgba(245,166,35,.35)!important;transition:transform .08s,box-shadow .08s}
+body.dark #screen-upgrade #u2 .u2-go:active{transform:translateY(5px);box-shadow:0 2px 0 #a86a07!important}
+body.dark #screen-upgrade #u2 .u2-go:disabled{background:linear-gradient(180deg,#2a3260,#1d2448)!important;color:#6f7ec2!important;box-shadow:0 5px 0 #0b0f2c!important}
+body.dark #screen-upgrade #u2 .u2-msg{color:#8fa0ff!important}
+body.dark #screen-upgrade #u2 .u2-ch h3{color:#fff!important;font-size:15px!important}
+body.dark #screen-upgrade #u2 .u2-ch button, body.dark #screen-upgrade #u2 .u2-ch input{background:#1b2150!important;color:#c7d0ff!important;border:1px solid #3b4680!important;border-radius:12px!important}
+body.dark #screen-upgrade #u2 .u2-t{background:linear-gradient(180deg,#252d63,#171d46)!important;border:1px solid rgba(120,140,255,.25)!important;border-radius:16px!important;color:#eef1ff!important;box-shadow:0 4px 0 #0a0e2a}
+body.dark #screen-upgrade #u2 .u2-t.sel{border-color:#ffc53d!important;box-shadow:0 0 0 2px #ffc53d,0 4px 0 #0a0e2a!important}
+body.dark #screen-upgrade #u2 .u2-nm{color:#fff!important}
+</style>
+<style id="crash-fx">
+@keyframes crashShake{0%,100%{transform:translate(0,0)}15%{transform:translate(-6px,4px)}30%{transform:translate(6px,-4px)}45%{transform:translate(-5px,-3px)}60%{transform:translate(5px,3px)}75%{transform:translate(-3px,2px)}}
+#screen-crash .crash-shake{animation:crashShake .5s ease-in-out}
+#screen-crash .crash-sky{position:relative}
+#screen-crash .crash-boom{position:absolute;left:50%;top:42%;font-size:96px;transform:translate(-50%,-50%) scale(.2);animation:crashBoom .8s ease-out forwards;pointer-events:none;z-index:9}
+@keyframes crashBoom{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}70%{transform:translate(-50%,-50%) scale(1.25);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+</style>
+<style id="theme-light-v1">
+body:not(.dark) .game-screen{background:linear-gradient(180deg,#fff9b8 0%,#fffde2 100%)!important;color:#2a2410!important}
+body:not(.dark) .game-screen .game-top-bar{background:rgba(255,253,226,.97)!important;border-bottom:2px solid #eee36a!important;box-shadow:0 4px 14px rgba(180,150,0,.12)!important}
+body:not(.dark) .game-screen .game-back-btn{color:#292929!important;background:#fff!important;border:1px solid #eee36a!important;box-shadow:0 3px 0 #e2d34a!important}
+body:not(.dark) .game-screen .balance{background:#fff!important;border:1px solid #eee36a!important;box-shadow:0 3px 0 #e2d34a!important}
+body:not(.dark) .game-screen input{background:#fff!important;color:#2a2410!important;border:1px solid #e6d95a!important}
+body:not(.dark) #screen-upgrade{background:linear-gradient(180deg,#fff9b8 0%,#fffde2 100%)!important;color:#2a2410!important}
+body:not(.dark) #screen-upgrade .game-top-bar{background:rgba(255,253,226,.97)!important;border-bottom:2px solid #eee36a!important}
+body:not(.dark) #screen-upgrade .game-back-btn{color:#292929!important;background:#fff!important;border:1px solid #eee36a!important;box-shadow:0 3px 0 #e2d34a!important}
+body:not(.dark) #screen-upgrade #u2 .u2-stage{background:linear-gradient(160deg,#fffbd0,#fff6a8)!important;border:1px solid #eee36a!important;box-shadow:0 8px 0 #e6d95a,0 14px 24px rgba(180,150,0,.15)!important}
+body:not(.dark) #screen-upgrade #u2 .u2-side{background:#fff!important;border:1px solid #eee36a!important;box-shadow:0 5px 0 #e6d95a!important;color:#2a2410!important}
+body:not(.dark) #screen-upgrade #u2 .u2-side .u2-nm,body:not(.dark) #screen-upgrade #u2 .u2-nm{color:#2a2410!important}
+body:not(.dark) #screen-upgrade #u2 .u2-lab{color:#8a7a10!important}
+body:not(.dark) #screen-upgrade #u2 .u2-cap{color:#8a7a10!important}
+body:not(.dark) #screen-upgrade #u2 .u2-pct{color:#2a2410!important;text-shadow:none!important}
+body:not(.dark) #screen-upgrade #u2 .u2-track{stroke:#f1e9a0!important}
+body:not(.dark) #screen-upgrade #u2 .u2-mults{background:#fff!important;border:1px solid #eee36a!important;box-shadow:0 4px 0 #e6d95a!important}
+body:not(.dark) #screen-upgrade #u2 .u2-mults button{color:#8a7a10!important}
+body:not(.dark) #screen-upgrade #u2 .u2-t{background:#fff!important;border:1px solid #eee36a!important;color:#2a2410!important;box-shadow:0 4px 0 #e6d95a!important}
+body:not(.dark) #screen-upgrade #u2 .u2-ch h3{color:#2a2410!important}
+body:not(.dark) #screen-upgrade #u2 .u2-ch button,body:not(.dark) #screen-upgrade #u2 .u2-ch input{background:#fff!important;color:#5a4e10!important;border:1px solid #e6d95a!important}
+body:not(.dark) #screen-upgrade #u2 .u2-bet input{background:#fff!important;color:#2a2410!important;border:1px solid #e6d95a!important}
+body:not(.dark) #screen-upgrade #u2 .u2-bet button{background:#fff!important;color:#2a2410!important;border:1px solid #e6d95a!important;box-shadow:0 2px 0 #e6d95a!important}
+body:not(.dark) #screen-pvp{background:linear-gradient(180deg,#fff9b8 0%,#fffde2 100%)!important}
+body:not(.dark) #screen-pvp .game-top-bar{background:rgba(255,253,226,.97)!important;border-bottom:2px solid #eee36a!important;box-shadow:none!important}
+body:not(.dark) #screen-pvp .game-back-btn,body:not(.dark) #screen-pvp .pv-title{color:#292929!important;text-shadow:none!important}
+body:not(.dark) #screen-pvp .pv-kicker{color:#b59a00!important;text-shadow:none!important}
+body:not(.dark) #screen-pvp .pv-round-pill,body:not(.dark) #screen-pvp .pv-status{background:#fff!important;border:1px solid #eee36a!important;color:#5a4e10!important;box-shadow:0 3px 0 #e6d95a!important}
+body:not(.dark) #screen-pvp .pv-wheel-card{background:#fff!important;border:1px solid #eee36a!important;box-shadow:0 6px 0 #e6d95a!important}
+body:not(.dark) #screen-pvp .pv-bet,body:not(.dark) #screen-pvp .pv-box{background:#fff!important;border:1px solid #eee36a!important;box-shadow:0 4px 0 #e6d95a!important}
+body:not(.dark) #screen-pvp .pv-bet-row input{background:#fff!important;color:#2a2410!important;border:1px solid #e6d95a!important}
+body:not(.dark) #screen-pvp .pv-chips button,body:not(.dark) #screen-pvp .pv-bet-row .pv-adjust,body:not(.dark) #screen-pvp .pv-emos button{background:#fff8c2!important;border:1px solid #e6d95a!important;color:#5a4e10!important;box-shadow:0 3px 0 #e6d95a!important}
+body:not(.dark) #screen-pvp .pv-row{background:#fff!important;border:1px solid #eee36a!important;color:#2a2410!important}
+body:not(.dark) #screen-pvp .pv-row .a{color:#8a6d00!important}
+body:not(.dark) #screen-pvp .pv-row .p{color:#7a6a20!important}
+body:not(.dark) #screen-pvp .pv-note,body:not(.dark) #screen-pvp .pv-empty,body:not(.dark) #screen-pvp .pv-timer,body:not(.dark) #screen-pvp .pv-center small{color:#7a6a20!important;text-shadow:none!important}
+body:not(.dark) #screen-pvp .pv-center b{color:#2a2410!important;text-shadow:none!important}
+body:not(.dark) #screen-pvp .pv-center{background:radial-gradient(circle at 35% 28%,#fffbd0,#fff0a0 62%,#f5dc50)!important;border:4px solid #eee36a!important}
+body:not(.dark) #screen-pvp .pv-pointer{border-top-color:#e6b800!important;filter:none!important}
+body:not(.dark) #screen-crash{background:linear-gradient(180deg,#fff9b8 0%,#fffde2 100%)!important}
+body:not(.dark) #screen-crash .crash-bottom-ui{background:none!important}
+</style>
+<style id="theme-dark-crash-v1">
+body.dark #screen-crash .crash-sky{background:radial-gradient(ellipse 120% 70% at 50% 0%,#2b1a6e 0%,#14103a 55%,#070818 100%)!important}
+body.dark #screen-crash .crash-bottom-ui{background:linear-gradient(180deg,transparent,rgba(7,8,24,.92) 40%)!important}
+body.dark #screen-crash .crash-players-status{color:#8e9bd6!important;background:rgba(255,255,255,.06)!important}
+body.dark #screen-crash .crash-circle-val{color:#fff!important}
+body.dark #screen-crash .crash-circle-sub{color:#a9b4ff!important}
+body.dark #screen-crash .crash-history-pills .history-pill{background:rgba(255,255,255,.08)!important;color:#dbe4ff!important}
 </style>
 </head>
 
@@ -3436,9 +3493,12 @@ function logGame(game, bet, win) {
 }
 
 /* CRASH (RACKET) — серверная версия: точку краха знает только сервер, браузер лишь рисует полёт */
+/* ===== РАКЕТКА v3: раунды идут постоянно, отсчёт 5с, ставку делает игрок в окне отсчёта, результат считает сервер ===== */
 let crashState = "waiting", crashBet = 0, inCrash = false, crashBusy = false, crashMultiplier = 1;
-let crashGrowth = 0.08, crashMaxWin = 500, crashFlightStart = 0;
-let crashTick = null, crashPollT = null, crashStartT = null, crashResetT = null, crashHistoryList = [];
+let crashGrowth = 0.08, crashMaxWin = 500;
+let crashRound = null, crashMyBet = null, crashOffset = 0;
+let crashPollT = null, crashPollBusy = false, crashRAF = null, crashHistoryList = [];
+let crashSeenHist = Object.create(null), crashAnimated = Object.create(null);
 
 function getPillClass(x) {
     if (x < 2) return 'pill-low';
@@ -3448,142 +3508,218 @@ function getPillClass(x) {
 }
 function updateCrashHistoryUI() {
     const cont = $("crash-history");
+    if (!cont) return;
     cont.innerHTML = "";
-    crashHistoryList.forEach(val => {
+    crashHistoryList.slice(0, 8).forEach(val => {
         const d = document.createElement("div");
         d.className = "history-pill " + getPillClass(val);
-        d.textContent = val.toFixed(2) + "x";
+        d.textContent = Number(val).toFixed(2) + "x";
         cont.appendChild(d);
     });
 }
-function crashMultAt(ms) { return ms <= 0 ? 1 : Math.floor(Math.exp(crashGrowth * ms / 1000) * 100) / 100; }
-function crashClear() { clearInterval(crashTick); clearInterval(crashPollT); clearTimeout(crashStartT); clearTimeout(crashResetT); }
-function crashBtn(text, bg, disabled) {
-    const b = $("btn-crash-action"); b.textContent = text; b.style.background = bg; b.disabled = !!disabled;
+function crashNow() { return Date.now() + crashOffset; }
+function crashBtnSet(text, bg, disabled) {
+    const b = $("btn-crash-action");
+    if (!b) return;
+    b.textContent = text; b.style.background = bg; b.disabled = !!disabled;
 }
-function crashReset() {
-    crashClear();
-    crashState = "waiting"; crashBet = 0; inCrash = false; crashBusy = false; crashMultiplier = 1;
-    $("crash-rocket-img").src = "./rocket.png";
-    $("crash-rocket-img").style.transform = "translateY(0px)";
-    $("crash-val").textContent = "1.00x";
-    $("crash-val").style.color = "#ffffff";
-    $("crash-sub").textContent = "ОЖИДАНИЕ СТАВКИ";
-    $("crash-players-info").textContent = "Забирай до краха · ставка до $100";
-    crashBtn("Сделать ставку 🚀", "linear-gradient(180deg, #4da9ff, #2563eb)", false);
+function crashPushHist(point, id) {
+    if (crashSeenHist[id]) return;
+    crashSeenHist[id] = true;
+    crashHistoryList.unshift(Number(Number(point).toFixed(2)));
+    if (crashHistoryList.length > 12) crashHistoryList.pop();
+    updateCrashHistoryUI();
 }
-function startCrashRound() { crashReset(); }
 
-function runCrash() {
-    crashState = "flying"; crashFlightStart = Date.now();
-    $("crash-rocket-img").src = "./rocket.gif.gif";
-    $("crash-sub").textContent = "ПОЛЁТ";
-    crashBtn("ЗАБРАТЬ $" + money(crashBet), "linear-gradient(135deg, #16a34a, #059669)", false);
-    crashStartTimers();
-}
-// Таймеры полёта вынесены отдельно, чтобы их можно было перезапустить после сбоя сети (без сброса времени полёта).
-function crashStartTimers() {
-    crashTick = setInterval(() => {
-        crashMultiplier = Math.max(1, crashMultAt(Date.now() - crashFlightStart));
-        $("crash-val").textContent = crashMultiplier.toFixed(2) + "x";
-        $("crash-rocket-img").style.transform = `translateY(${Math.sin(Date.now() / 150) * 8}px)`;
-        if (!crashBusy) $("btn-crash-action").textContent = "ЗАБРАТЬ $" + money(Math.min(crashMaxWin, Math.floor(crashBet * crashMultiplier * 100) / 100));
-        if (crashBet * crashMultiplier >= crashMaxWin) crashCashout();   // потолок выплаты — забираем автоматически
-    }, 50);
-    crashPollT = setInterval(crashPoll, 1200);
-}
-// раз в ~1 с спрашиваем сервер: не разбилась ли ракета (точку краха он раскрывает только после краха)
+// Опрос состояния. Работает только когда экран Ракетки открыт.
 async function crashPoll() {
-    if (crashBusy || crashState !== "flying") return;
+    if (crashPollBusy) return;
+    crashPollBusy = true;
     try {
-        const d = await apiPost({ action: "crash_status" });
-        if (crashBusy || crashState !== "flying") return;
-        if (d.status === "success" && d.crashed) crashEnd(d.point);
-    } catch (e) { /* сеть моргнула — спросим в следующий раз */ }
+        const d = await apiPost({action: "crash_state"});
+        if (d.status === "success") crashApply(d);
+    } catch (e) {}
+    crashPollBusy = false;
+    crashPollT = null;
+    const sc = $("screen-crash");
+    if (sc && sc.classList.contains("active")) {
+        const fast = crashRound && crashRound.phase === "flying";
+        crashPollT = setTimeout(crashPoll, fast ? 350 : 700);
+    }
 }
-function crashEnd(point) {
-    crashClear(); crashState = "crashed"; crashBusy = false;
-    const p = Number(point);
-    $("crash-rocket-img").src = "./rocket.png";
-    $("crash-rocket-img").style.transform = "translateY(0px)";
-    $("crash-val").textContent = p >= 1 ? p.toFixed(2) + "x" : "КРАШ";
-    $("crash-val").style.color = "#e11d48";
-    $("crash-sub").textContent = "КРАШ";
-    if (p >= 1) { crashHistoryList.unshift(p); if (crashHistoryList.length > 7) crashHistoryList.pop(); updateCrashHistoryUI(); }
-    if (inCrash) { inCrash = false; playerTurnover += crashBet; renderGameLevels(); notify("error"); }
-    crashBtn("РАУНД ЗАВЕРШЁН", "#94a3b8", true);
-    crashResetT = setTimeout(crashReset, 3000);
+function crashApply(d) {
+    crashOffset = Number(d.now) - Date.now();
+    if (typeof d.balance === "number") { balance = d.balance; updateBalanceUI(); }
+    const r = d.round;
+    crashRound = r;
+    crashMyBet = d.my_bet || null;
+    crashGrowth = Number(d.growth) || 0.08;
+    crashMaxWin = Number(d.max_win) || 500;
+
+    // Прошлый раунд: в историю и, если ещё не показали, анимация падения
+    if (d.prev && d.prev.id) {
+        crashPushHist(d.prev.point, d.prev.id);
+        if (!crashAnimated[d.prev.id]) { crashAnimated[d.prev.id] = true; crashBoom(d.prev.point); }
+    }
+    if (r.phase === "crashed") {
+        crashPushHist(r.point, r.id);
+        if (!crashAnimated[r.id]) { crashAnimated[r.id] = true; crashBoom(r.point); }
+    }
+    crashRender();
 }
+function crashRender() {
+    const r = crashRound;
+    if (!r) return;
+    const rocket = $("crash-rocket-img"), val = $("crash-val"), sub = $("crash-sub");
+    const info = $("crash-players-info");
+    const bet = crashMyBet && crashMyBet.round_id === r.id ? crashMyBet : null;
+
+    if (r.phase === "countdown") {
+        stopCrashFrame();
+        const s = Math.max(0, Math.ceil(r.remain_ms / 1000));
+        if (rocket && !crashAnimating) {
+            rocket.src = "./rocket.png";
+            rocket.style.transition = "transform .3s ease-out, opacity .3s";
+            rocket.style.transform = "translateY(0px)"; rocket.style.opacity = "1";
+        }
+        if (val) { val.textContent = "1.00x"; val.style.color = "#ffffff"; }
+        if (sub) sub.textContent = "СТАРТ ЧЕРЕЗ " + s + "С";
+        if (bet) crashBtnSet("СТАВКА ПРИНЯТА · $" + money(bet.bet), "#f59e0b", true);
+        else crashBtnSet("Сделать ставку 🚀", "linear-gradient(180deg, #4da9ff, #2563eb)", false);
+        if (info) info.textContent = bet ? "Ты в раунде. Ждём старт" : "Ставки открыты: успей до старта";
+    }
+    else if (r.phase === "flying") {
+        if (rocket && rocket.src.indexOf("rocket.gif.gif") < 0) rocket.src = "./rocket.gif.gif";
+        if (sub) sub.textContent = "ПОЛЁТ";
+        if (val) val.style.color = "#ffffff";
+        startCrashFrame();
+        if (bet && bet.status === "open") {
+            crashBtnSet("ЗАБРАТЬ $" + money(bet.bet * crashCurMult()), "linear-gradient(135deg, #16a34a, #059669)", false);
+            if (info) info.textContent = "Ставка $" + money(bet.bet) + " · забери до краша";
+        } else {
+            crashBtnSet("ПОЛЁТ", "#94a3b8", true);
+            if (info) info.textContent = bet ? "Ты уже забрал или проиграл" : "Ставки закрыты до следующего раунда";
+        }
+    }
+    else { // crashed: анимация уже играет, ждём следующий раунд
+        stopCrashFrame();
+        if (sub && !crashAnimating) sub.textContent = "КРАШ";
+        crashBtnSet("РАУНД ЗАВЕРШЁН", "#94a3b8", true);
+        if (info) {
+            if (bet && bet.status === "won") info.textContent = "Выигрыш: $" + money(bet.payout);
+            else if (bet && bet.status === "lost") info.textContent = "Проигрыш: $" + money(bet.bet);
+            else info.textContent = "Следующий раунд скоро";
+        }
+    }
+}
+function crashCurMult() {
+    const r = crashRound; if (!r) return 1;
+    const ms = Math.max(0, crashNow() - r.start_at);
+    return Math.max(1, Math.floor(Math.exp(crashGrowth * ms / 1000) * 100) / 100);
+}
+function startCrashFrame() {
+    if (crashRAF) return;
+    const tick = () => {
+        crashRAF = null;
+        const r = crashRound;
+        if (!r || r.phase !== "flying") return;
+        const m = crashCurMult();
+        const val = $("crash-val");
+        if (val) val.textContent = m.toFixed(2) + "x";
+        const img = $("crash-rocket-img");
+        if (img && !crashAnimating) img.style.transform = "translateY(" + (Math.sin(Date.now() / 150) * 8) + "px)";
+        if (crashMyBet && crashMyBet.round_id === r.id && crashMyBet.status === "open") {
+            const b = $("btn-crash-action");
+            if (b && !b.disabled) b.textContent = "ЗАБРАТЬ $" + money(crashMyBet.bet * m);
+        }
+        crashRAF = requestAnimationFrame(tick);
+    };
+    crashRAF = requestAnimationFrame(tick);
+}
+function stopCrashFrame() { if (crashRAF) cancelAnimationFrame(crashRAF); crashRAF = null; }
+
+let crashAnimating = false;
+function crashBoom(point) {
+    const img = $("crash-rocket-img"), val = $("crash-val"), sub = $("crash-sub");
+    const sky = document.querySelector("#screen-crash .crash-sky");
+    stopCrashFrame();
+    crashAnimating = true;
+    if (val) { val.textContent = Number(point).toFixed(2) + "x"; val.style.color = "#e11d48"; }
+    if (sub) sub.textContent = "КРАШ 💥";
+    haptic("heavy");
+    if (img) {
+        img.style.transition = "transform 1s cubic-bezier(.5,0,.9,.4), opacity .9s";
+        img.style.transform = "translate(-40px,460px) rotate(230deg) scale(.45)";
+        img.style.opacity = "0";
+    }
+    if (sky) {
+        sky.classList.remove("crash-shake"); void sky.offsetWidth; sky.classList.add("crash-shake");
+        const boom = document.createElement("div");
+        boom.className = "crash-boom"; boom.textContent = "💥";
+        sky.appendChild(boom);
+        setTimeout(() => boom.remove(), 900);
+    }
+    setTimeout(() => {
+        crashAnimating = false;
+        if (img) {
+            img.src = "./rocket.png";
+            img.style.transition = "none";
+            img.style.transform = "translateY(-40px)"; img.style.opacity = "0";
+            requestAnimationFrame(() => {
+                img.style.transition = "transform .6s ease-out, opacity .6s";
+                img.style.transform = "translateY(0px)"; img.style.opacity = "1";
+            });
+        }
+        if (crashRound) crashRender();
+    }, 2600);
+}
+
+function startCrashRound() {
+    if (!crashPollT && !crashPollBusy) crashPoll();
+}
+// Кнопка: без ставки — окно ставки, в полёте с ставкой — забрать
 function handleCrashAction() {
-    if (crashBusy) return;
-    if (crashState === "waiting") { $("bet-modal-crash").classList.add("active"); haptic(); return; }
-    if (crashState === "flying" && inCrash) crashCashout();
+    const r = crashRound;
+    if (!r) return;
+    if (r.phase === "countdown") {
+        if (crashMyBet && crashMyBet.round_id === r.id) return;
+        $("bet-modal-crash").classList.add("active"); haptic(); return;
+    }
+    if (r.phase === "flying" && crashMyBet && crashMyBet.round_id === r.id && crashMyBet.status === "open") crashCashout();
 }
 async function crashCashout() {
-    if (!inCrash || crashBusy || crashState !== "flying") return;
+    if (crashBusy) return;
     crashBusy = true;
-    const claimed = crashMultiplier;
-    clearInterval(crashTick); clearInterval(crashPollT);
-    crashBtn("ЗАБИРАЕМ…", "#f59e0b", true);
     try {
-        const d = await apiPost({ action: "crash_cashout", mult: claimed });
-        if (d.status !== "success") throw new Error(d.message || "Не удалось забрать выигрыш.");
-        if (d.crashed) { crashEnd(d.point); return; }          // ракета успела разбиться
-        balance = Number(d.balance) || balance; updateBalanceUI(); saveLocal();
-        crashState = "done"; inCrash = false; crashBusy = false;
-        playerTurnover += crashBet; renderGameLevels();
-        $("crash-val").textContent = Number(d.mult).toFixed(2) + "x";
-        $("crash-sub").textContent = "ВЫ ЗАБРАЛИ";
-        $("crash-rocket-img").src = "./rocket.png";
-        crashBtn("ВЫИГРЫШ $" + money(d.payout), "linear-gradient(135deg, #16a34a, #059669)", true);
-        notify("success");
-        crashResetT = setTimeout(crashReset, 2500);
-    } catch (e) {
-        crashBusy = false;
-        // Сеть могла оборваться уже после того, как сервер обработал выплату — сверяемся с сервером,
-        // а не показываем «КРАШ» наугад.
-        let st = null;
-        try { st = await apiPost({ action: "crash_status" }); } catch (_) {}
-        if (st && st.status === "success" && st.active) {
-            // Ракета ещё летит: вернём кнопку «Забрать» и таймеры
-            crashState = "flying";
-            crashBtn("ЗАБРАТЬ $" + money(crashBet), "linear-gradient(135deg, #16a34a, #059669)", false);
-            crashStartTimers();
-            alert(e.message || "Не удалось забрать выигрыш. Попробуй ещё раз.");
-            return;
+        const d = await apiPost({action: "crash_cashout"});
+        if (d.status !== "success") throw new Error(d.message || "Не удалось забрать.");
+        if (d.crashed) { alert("Опоздал: ракета уже упала на x" + Number(d.point).toFixed(2)); }
+        else {
+            balance = d.balance; updateBalanceUI(); notify("success");
+            if (crashMyBet) { crashMyBet.status = "won"; crashMyBet.payout = d.payout; }
+            logGame("crash", crashMyBet ? crashMyBet.bet : 0, d.payout);
         }
-        try {
-            const g = await apiPost({ action: "get" });
-            if (g.status === "success") { balance = Number(g.balance) || balance; updateBalanceUI(); saveLocal(); }
-        } catch (_) {}
-        inCrash = false;
-        alert(e.message || "Ошибка выплаты. Баланс уже обновлён.");
-        if (st && st.status === "success" && st.crashed) crashEnd(st.point);
-        else crashReset();
-    }
+        crashPoll();
+    } catch (e) { alert(e.message || "Ошибка"); }
+    crashBusy = false;
 }
 async function confirmCrashBet() {
-    if (crashBusy || crashState !== "waiting") return;
     const bet = Math.round(Number($("crash-bet-input").value) * 100) / 100;
-    if (!isFinite(bet) || bet < 0.01 || bet > balance) { alert("Недостаточно средств или неверная сумма!"); return; }
+    if (!isFinite(bet) || bet <= 0) { alert("Неверная сумма"); return; }
+    if (bet > balance) { alert("Недостаточно средств"); return; }
     $("bet-modal-crash").classList.remove("active");
-    crashBusy = true; crashBtn("ПРИНИМАЕМ СТАВКУ…", "#f59e0b", true);
     try {
-        const d = await apiPost({ action: "crash_start", bet: bet });
-        if (d.status !== "success") throw new Error(d.message || "Сервер не принял ставку.");
-        balance = Number(d.balance); updateBalanceUI(); saveLocal();
-        crashBet = bet; inCrash = true; crashBusy = false;
-        crashGrowth = Number(d.growth) || 0.08; crashMaxWin = Number(d.max_win) || 500;
-        crashState = "countdown";
-        $("crash-sub").textContent = "СТАРТ…";
-        crashBtn("СТАВКА ПРИНЯТА", "#f59e0b", true);
-        crashStartT = setTimeout(runCrash, Number(d.delay_ms) || 1500);
-        haptic("medium");
-    } catch (e) {
-        crashBusy = false; crashBtn("Сделать ставку 🚀", "linear-gradient(180deg, #4da9ff, #2563eb)", false);
-        alert(e.message || "Ошибка ставки."); notify("error");
-    }
+        const d = await apiPost({action: "crash_bet", bet: bet});
+        if (d.status !== "success") throw new Error(d.message || "Ставка не принята.");
+        balance = d.balance; updateBalanceUI(); haptic("medium");
+        crashMyBet = {round_id: d.round_id, bet: bet, status: "open", payout: 0};
+        crashPoll();
+    } catch (e) { alert(e.message || "Ставка не принята."); }
 }
+setInterval(() => {
+    const sc = $("screen-crash");
+    if (sc && sc.classList.contains("active") && !crashPollT && !crashPollBusy) crashPoll();
+}, 1000);
 
 /* MINES v5 — игру считает сервер. Клетка открывается ТОЛЬКО после ответа сервера:
    никакого «сначала зелёная, потом мина». Поля 3×3 / 5×5 / 7×7 / 10×10, звуки, иконка. */
