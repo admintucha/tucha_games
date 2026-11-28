@@ -2332,6 +2332,52 @@ nav#main-nav button.active{color:#168bd0!important}
 }
 </style>
 
+<style id="crash-v2">
+#screen-crash{background:radial-gradient(ellipse 120% 70% at 50% 0%,#2b1a6e 0%,#14103a 55%,#070818 100%)!important;display:flex;flex-direction:column;min-height:100%;overflow:hidden}
+#screen-crash .game-top-bar{background:rgba(10,8,30,.75)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)!important}
+#screen-crash .game-back-btn{color:#fde68a!important;font-weight:800}
+#screen-crash .crash-sky{position:relative;flex:1;min-height:340px;overflow:hidden;background:
+  radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+  radial-gradient(2px 2px at 70% 15%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 40% 60%,#cbd5ff,transparent),
+  radial-gradient(1.5px 1.5px at 85% 70%,#fff,transparent),
+  radial-gradient(1px 1px at 10% 80%,#fff,transparent),
+  radial-gradient(1px 1px at 55% 85%,#fff,transparent)}
+#screen-crash .crash-area{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#screen-crash .crash-rocket-img{width:120px;height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));transition:transform .15s linear}
+#screen-crash #crash-val{font-size:64px;font-weight:900;letter-spacing:-1px;color:#fff;text-shadow:0 0 18px rgba(255,220,90,.55),0 4px 0 rgba(0,0,0,.35);transition:color .2s}
+#screen-crash #crash-sub{font-size:12px;letter-spacing:.2em;color:#a9b4ff;font-weight:700;text-transform:uppercase}
+#screen-crash .crash-history-pills{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+#screen-crash .crash-history-pills::-webkit-scrollbar{display:none}
+#screen-crash .crash-history-pills > *{flex:0 0 auto;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(255,255,255,.08);color:#dbe4ff;border:1px solid rgba(255,255,255,.12)}
+#screen-crash .crash-bottom-ui{padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,rgba(7,8,24,.92) 40%)}
+#screen-crash #btn-crash-action{width:100%;height:58px;border:none;border-radius:18px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(180deg,#5b8cff,#2a5bd7);box-shadow:0 6px 0 #173a8a,0 14px 24px rgba(40,90,220,.45);cursor:pointer;transition:transform .08s,box-shadow .08s}
+#screen-crash #btn-crash-action:active{transform:translateY(4px);box-shadow:0 2px 0 #173a8a}
+#screen-crash #btn-crash-action:disabled{opacity:.55;pointer-events:none}
+#screen-crash .crash-players-status{text-align:center;margin-top:10px;font-size:12px;color:#8e9bd6;font-weight:700}
+</style>
+
+<style id="snk-mini-css">
+.snk-mini{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,40,.55);font-size:20px;z-index:50;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.snk-mini:active{transform:scale(.92)}
+</style>
+<style id="unified-games-v1">
+/* Единый дизайн всех игровых экранов: Ракетка, PvP, Мины, Апгрейд, Рулетка, Змейка */
+.game-screen{background:radial-gradient(ellipse 120% 70% at 50% 0%,#2b1a6e 0%,#14103a 55%,#070818 100%)!important;color:#eef1ff!important}
+.game-screen .game-top-bar{background:rgba(10,8,30,.78)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)!important;box-shadow:0 6px 18px rgba(0,0,0,.25)!important}
+.game-screen .game-back-btn{color:#fde68a!important;font-weight:800!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;padding:6px 12px!important}
+.game-screen .game-back-btn:active{transform:scale(.96)}
+.game-screen .balance{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important}
+.game-screen .primary{border:none!important;border-radius:16px!important;font-weight:900!important;color:#fff!important;box-shadow:0 6px 0 rgba(0,0,0,.35),0 12px 22px rgba(0,0,0,.3)!important;transition:transform .08s,box-shadow .08s!important}
+.game-screen .primary:active{transform:translateY(4px)!important;box-shadow:0 2px 0 rgba(0,0,0,.35)!important}
+.game-screen .primary:disabled{opacity:.55!important;pointer-events:none}
+.game-screen .primary.gold{background:linear-gradient(180deg,#ffd84d,#f5a623)!important;color:#2a1a00!important}
+.game-screen .primary.green{background:linear-gradient(180deg,#43e08a,#1fa865)!important}
+.game-screen .primary.red{background:linear-gradient(180deg,#ff6b81,#e0364f)!important}
+.game-screen .primary:not(.gold):not(.green):not(.red){background:linear-gradient(180deg,#5b8cff,#2a5bd7)!important}
+.game-screen input{background:rgba(5,8,26,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important}
+#screen-pvp.game-screen .game-top-bar,#screen-pvp.ia-screen .ia-top{background:rgba(10,8,30,.78)!important}
+</style>
 </head>
 
 <body>
@@ -2365,8 +2411,7 @@ nav#main-nav button.active{color:#168bd0!important}
         </div>
         <div class="hub-label">🔥 Главное</div>
         <div class="hub-hero hub-banner" onclick="openGameScreen('mines')"><img src="./minuuu.png" alt="Мины"></div>
-        <div class="hub-hero hub-banner hub-pvp-banner" onclick="openGameScreen('pvp')"><img src="./pvvvp.png" alt="PvP"></div>
-        <div class="hub-hero hub-banner hub-snake-banner" onclick="openGameScreen('snake')"><img src="./snake.png" alt="Змейка" onerror="this.parentNode.classList.add('snk-nobanner');this.remove()"></div>
+        <div class="hub-hero hub-banner hub-pvp-banner" onclick="openGameScreen('pvp')"><img src="./icearena.png" alt="PvP"></div>
         <div class="hub-label">🎲 Все игры</div>
         <div class="games-grid">
             <div class="game-card" data-game="crash" onclick="openGameScreen('crash')"><img src="./ikonkaraket.png" alt="Ракетка"></div>
@@ -2517,16 +2562,15 @@ nav#main-nav button.active{color:#168bd0!important}
 <div id="screen-crash" class="game-screen">
     <div class="game-top-bar">
         <button class="game-back-btn" onclick="closeGameScreen('crash')">← Ракетка</button>
-        <div class="balance clickable" onclick="openDeposit()" style="padding: 6px 12px;">
+        <div class="balance clickable" onclick="openDeposit()" style="padding:6px 12px;">
             <span class="balance-icon">$</span><span class="global-balance">0.10</span>
         </div>
     </div>
-    
+
     <div class="crash-sky">
         <div class="cloud cloud-1">☁️</div>
         <div class="cloud cloud-2">☁️</div>
         <div class="cloud cloud-3">☁️</div>
-        
         <div class="crash-area">
             <img id="crash-rocket-img" class="crash-rocket-img" src="./rocket.png" alt="Ракетка">
             <div id="crash-val" class="crash-circle-val">1.00x</div>
@@ -3094,7 +3138,7 @@ let GAME_LEVELS = {
 };
 let playerTurnover = 0;
 // Игры, которые видны, но пока закрыты («Скоро»). Чтобы открыть Ракетку — поставь crash: false (и COMING_SOON в Code.gs).
-const SOON_GAMES = { crash: true };
+const SOON_GAMES = { crash: false };
 function playerLevelNow() {
     let lvl = 1;
     Object.keys(GAME_LEVELS).forEach(k => { const g = GAME_LEVELS[k]; if (playerTurnover + 1e-9 >= g.turnover && g.level > lvl) lvl = g.level; });
@@ -7457,5 +7501,6 @@ bind();
 })();
 
 </script>
+<button class="snk-mini" onclick="openGameScreen('snake')" aria-label="Змейка">🐍</button>
 </body>
 </html>
