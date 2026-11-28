@@ -2418,6 +2418,46 @@ nav#main-nav button.active{color:#168bd0!important}
 .snk-mini{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,40,.55);font-size:20px;z-index:50;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .snk-mini:active{transform:scale(.92)}
 </style>
+<style id="upg-v3">
+/* ===== АПГРЕЙД v3: большое колесо сверху, карточки под ним, единая тёмная тема ===== */
+#screen-upgrade{background:radial-gradient(ellipse 120% 60% at 50% 0%,#2b1a6e 0%,#14103a 55%,#070818 100%)!important;color:#eef1ff!important}
+#screen-upgrade .game-top-bar{background:rgba(10,8,30,.82)!important;border-bottom:1px solid rgba(255,255,255,.08)!important;padding:10px 14px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px}
+#screen-upgrade .game-back-btn{font-size:15px!important;font-weight:900!important;color:#fff!important;background:linear-gradient(180deg,#3b4bd6,#2a36a8)!important;border:none!important;border-radius:14px!important;padding:10px 16px!important;box-shadow:0 4px 0 #161d6b,0 8px 16px rgba(0,0,0,.35)!important;letter-spacing:.02em}
+#screen-upgrade .game-back-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #161d6b!important}
+#screen-upgrade .balance{background:linear-gradient(180deg,#2a2f5c,#1a1e40)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important;box-shadow:0 4px 0 #0c0f26!important}
+#screen-upgrade #u2{max-width:520px;margin:0 auto;padding:12px 12px 110px;color:#eef1ff!important}
+#screen-upgrade #u2 .u2-stage{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-areas:"ring ring" "src dst"!important;gap:12px!important;padding:14px!important;border-radius:26px!important;background:linear-gradient(160deg,#1f2657,#121637 60%,#0c1028)!important;border:1px solid rgba(120,140,255,.22)!important;box-shadow:0 10px 0 #070a20,0 20px 36px rgba(0,0,0,.45)!important}
+#screen-upgrade #u2 .u2-ringwrap{grid-area:ring!important;max-width:280px!important;width:100%!important;justify-self:center!important;margin:6px auto!important;filter:drop-shadow(0 0 22px rgba(255,200,60,.28))}
+#screen-upgrade #u2 .u2-track{stroke:#2a3370!important;stroke-width:14px}
+#screen-upgrade #u2 .u2-arc{stroke:#ffc53d!important;stroke-width:14px!important}
+#screen-upgrade #u2 .u2-ringwrap.won .u2-arc{stroke:#34d399!important}
+#screen-upgrade #u2 .u2-ringwrap.lost .u2-arc{stroke:#f43f5e!important}
+#screen-upgrade #u2 .u2-pct{font-size:44px!important;font-weight:950!important;color:#fff!important;text-shadow:0 0 18px rgba(255,200,60,.5)}
+#screen-upgrade #u2 .u2-cap{font-size:11px!important;letter-spacing:.14em!important;color:#a9b4ff!important;margin-top:6px}
+#screen-upgrade #u2 .u2-rotor i{border-top-color:#fff!important}
+#screen-upgrade #u2-src{grid-area:src!important}
+#screen-upgrade #u2-dst{grid-area:dst!important}
+#screen-upgrade #u2 .u2-side{min-height:170px!important;border-radius:20px!important;background:linear-gradient(180deg,#252d63,#171d46)!important;border:1px solid rgba(120,140,255,.25)!important;box-shadow:0 6px 0 #0a0e2a,inset 0 1px 0 rgba(255,255,255,.08)!important;color:#eef1ff!important;padding:10px!important}
+#screen-upgrade #u2 .u2-lab{color:#8fa0ff!important;font-size:10px!important;letter-spacing:.14em!important}
+#screen-upgrade #u2 .u2-nm{color:#fff!important;font-size:13px!important}
+#screen-upgrade #u2 .u2-pr{color:#ffd34d!important;font-size:16px!important}
+#screen-upgrade #u2 .u2-ic{width:82px!important;height:82px!important}
+#screen-upgrade #u2 .u2-empty{color:#7f8fd6!important}
+#screen-upgrade #u2 .u2-bet button{width:30px!important;height:30px!important;border-radius:10px!important;background:linear-gradient(180deg,#3a4488,#262e66)!important;color:#fff!important;border:1px solid #4d5aa8!important;box-shadow:0 3px 0 #0b0f2c!important}
+#screen-upgrade #u2 .u2-bet input{background:#0b1030!important;color:#fff!important;border:1px solid #4d5aa8!important;border-radius:10px!important;width:78px!important;font-size:15px!important;font-weight:900!important}
+#screen-upgrade #u2 .u2-mults{background:linear-gradient(180deg,#1b2150,#121739)!important;border:1px solid rgba(120,140,255,.25)!important;border-radius:16px!important;margin:14px 0 10px!important;box-shadow:0 5px 0 #070a20}
+#screen-upgrade #u2 .u2-mults button{color:#8fa0ff!important;font-size:14px!important;font-weight:950!important}
+#screen-upgrade #u2 .u2-mults button.on{background:linear-gradient(180deg,#ffd34d,#f5a623)!important;color:#2a1a00!important;border-radius:12px!important}
+#screen-upgrade #u2 .u2-go{padding:18px!important;border:none!important;border-radius:20px!important;font-size:18px!important;font-weight:950!important;letter-spacing:.04em;color:#2a1a00!important;background:linear-gradient(180deg,#ffd84d,#f5a623)!important;box-shadow:0 7px 0 #a86a07,0 14px 22px rgba(245,166,35,.35)!important;transition:transform .08s,box-shadow .08s}
+#screen-upgrade #u2 .u2-go:active{transform:translateY(5px);box-shadow:0 2px 0 #a86a07!important}
+#screen-upgrade #u2 .u2-go:disabled{background:linear-gradient(180deg,#2a3260,#1d2448)!important;color:#6f7ec2!important;box-shadow:0 5px 0 #0b0f2c!important}
+#screen-upgrade #u2 .u2-msg{color:#8fa0ff!important}
+#screen-upgrade #u2 .u2-ch h3{color:#fff!important;font-size:15px!important}
+#screen-upgrade #u2 .u2-ch button,#screen-upgrade #u2 .u2-ch input{background:#1b2150!important;color:#c7d0ff!important;border:1px solid #3b4680!important;border-radius:12px!important}
+#screen-upgrade #u2 .u2-t{background:linear-gradient(180deg,#252d63,#171d46)!important;border:1px solid rgba(120,140,255,.25)!important;border-radius:16px!important;color:#eef1ff!important;box-shadow:0 4px 0 #0a0e2a}
+#screen-upgrade #u2 .u2-t.sel{border-color:#ffc53d!important;box-shadow:0 0 0 2px #ffc53d,0 4px 0 #0a0e2a!important}
+#screen-upgrade #u2 .u2-nm{color:#fff!important}
+</style>
 </head>
 
 <body>
