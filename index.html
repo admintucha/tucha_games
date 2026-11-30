@@ -1,3 +1,30 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -2515,6 +2542,154 @@ body.dark #screen-crash .crash-circle-val{color:#fff!important}
 body.dark #screen-crash .crash-circle-sub{color:#a9b4ff!important}
 body.dark #screen-crash .crash-history-pills .history-pill{background:rgba(255,255,255,.08)!important;color:#dbe4ff!important}
 </style>
+
+<style id="tucha-polish-v1">
+/* Общая полировка игровых экранов: чистые поверхности, современные кнопки и аккуратные состояния */
+.game-back-btn,.mx-backbtn{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:8px;
+  min-height:42px;padding:0 15px!important;border:1px solid rgba(100,116,139,.18)!important;
+  border-radius:14px!important;background:linear-gradient(180deg,#fff,#f1f5f9)!important;
+  color:#182235!important;font-size:14px!important;font-weight:900!important;letter-spacing:.1px;
+  box-shadow:0 3px 0 rgba(100,116,139,.13),0 7px 18px rgba(15,23,42,.08)!important;
+  text-shadow:none!important;transition:transform .16s,box-shadow .16s,filter .16s!important;
+}
+.game-back-btn:active,.mx-backbtn:active{transform:translateY(2px) scale(.98)!important;box-shadow:0 1px 0 rgba(100,116,139,.12)!important}
+body.dark .game-back-btn,body.dark .mx-backbtn{
+  background:linear-gradient(180deg,#283244,#1b2535)!important;color:#f8fafc!important;
+  border-color:rgba(255,255,255,.1)!important;box-shadow:0 3px 0 rgba(0,0,0,.35),0 8px 20px rgba(0,0,0,.2)!important;
+}
+#screen-crash .game-top-bar{padding:12px 16px;background:rgba(255,255,255,.84);border-bottom:1px solid rgba(148,163,184,.18);box-shadow:0 6px 22px rgba(15,23,42,.05)}
+body.dark #screen-crash .game-top-bar{background:rgba(15,23,42,.88)!important;border-color:rgba(255,255,255,.08)!important}
+#screen-crash .crash-sky{
+  min-height:clamp(330px,48vh,520px);position:relative;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 72%,rgba(255,255,255,.9),transparent 43%),
+    radial-gradient(ellipse at 82% 16%,rgba(255,255,255,.62),transparent 30%),
+    linear-gradient(155deg,#dff2ff 0%,#b9dcfa 43%,#e8f2ff 72%,#f8fbff 100%);
+}
+#screen-crash .crash-sky:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.28;
+  background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);
+  background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+#screen-crash .crash-sky:after{
+  content:"";position:absolute;width:250px;height:250px;left:50%;top:45%;transform:translate(-50%,-50%);
+  border-radius:50%;background:rgba(255,255,255,.35);filter:blur(28px);z-index:0;pointer-events:none;
+}
+body.dark #screen-crash .crash-sky{
+  background:radial-gradient(ellipse at 50% 65%,rgba(59,130,246,.25),transparent 46%),linear-gradient(160deg,#172235,#101827 55%,#0b1220)!important;
+}
+body.dark #screen-crash .crash-sky:before{opacity:.1}
+#screen-crash .cloud{filter:drop-shadow(0 8px 14px rgba(51,65,85,.12));opacity:.62}
+#screen-crash .crash-area{z-index:4;min-width:240px;min-height:230px}
+#screen-crash .crash-rocket-img{
+  width:clamp(118px,30vw,158px);height:clamp(118px,30vw,158px);position:relative;z-index:5;
+  filter:drop-shadow(0 16px 18px rgba(25,55,95,.28));transform-origin:50% 55%;
+  will-change:transform;transition:filter .25s;
+}
+#screen-crash .crash-circle-val{
+  position:relative;z-index:6;margin-top:10px;font-size:clamp(42px,11vw,58px);
+  font-variant-numeric:tabular-nums;letter-spacing:-2px;color:#172b49;
+  text-shadow:0 2px 0 rgba(255,255,255,.8),0 8px 24px rgba(15,23,42,.13);
+}
+#screen-crash .crash-circle-sub{color:#35516f;text-shadow:none;font-size:11px;letter-spacing:1.7px}
+body.dark #screen-crash .crash-circle-val{color:#fff;text-shadow:0 4px 22px rgba(59,130,246,.4)}
+body.dark #screen-crash .crash-circle-sub{color:#cbd5e1}
+.crash-flight-trail{
+  position:absolute;left:5%;bottom:22%;height:9px;width:0;opacity:0;z-index:2;pointer-events:none;
+  border-radius:999px;transform:rotate(-24deg);transform-origin:left center;
+  background:linear-gradient(90deg,transparent,rgba(96,165,250,.16),rgba(59,130,246,.7),rgba(255,255,255,.95));
+  filter:blur(1px);box-shadow:0 0 18px rgba(59,130,246,.45);transition:opacity .18s,width .18s;
+}
+#screen-crash .crash-history-pills{padding-top:12px;scroll-behavior:smooth}
+#screen-crash .history-pill{border:1px solid rgba(255,255,255,.75);box-shadow:0 4px 12px rgba(15,23,42,.09);border-radius:13px}
+#screen-crash .crash-bottom-ui{padding-top:4px;gap:10px}
+#screen-crash .btn-crash-blue{
+  position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.65)!important;border-radius:19px!important;
+  min-height:62px;padding:17px 20px!important;font-size:17px!important;font-weight:950!important;
+  letter-spacing:.25px;background:linear-gradient(180deg,#334155,#172033)!important;color:#fff!important;
+  box-shadow:0 5px 0 #0f172a,0 12px 25px rgba(15,23,42,.2),inset 0 1px 0 rgba(255,255,255,.25)!important;
+  transition:transform .15s,filter .15s,box-shadow .15s!important;
+}
+#screen-crash .btn-crash-blue:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.16) 48%,transparent 72%);
+  transform:translateX(-120%);transition:transform .55s;
+}
+#screen-crash .btn-crash-blue:not(:disabled):hover:before{transform:translateX(120%)}
+#screen-crash .btn-crash-blue:active{transform:translateY(3px) scale(.99)!important;box-shadow:0 2px 0 #0f172a,0 5px 12px rgba(15,23,42,.18)!important}
+#screen-crash .btn-crash-blue.is-cashout{
+  background:linear-gradient(180deg,#34d399,#059669)!important;color:#052e24!important;
+  box-shadow:0 5px 0 #047857,0 12px 25px rgba(5,150,105,.25),inset 0 1px 0 rgba(255,255,255,.55)!important;
+}
+#screen-crash .btn-crash-blue.is-muted{background:linear-gradient(180deg,#cbd5e1,#94a3b8)!important;color:#334155!important;box-shadow:0 4px 0 #64748b!important}
+#screen-crash .crash-players-status{border:1px solid rgba(148,163,184,.18);background:rgba(255,255,255,.72);color:#334155;box-shadow:0 5px 16px rgba(15,23,42,.05)}
+body.dark #screen-crash .crash-players-status{background:rgba(30,41,59,.82)!important;color:#e2e8f0!important;border-color:rgba(255,255,255,.08)!important}
+
+/* MINES: премиальная светлая поверхность и полноценная тёмная тема */
+#screen-mines.game-screen{background:linear-gradient(180deg,#f8fafc 0%,#eef2f7 100%)!important;color:#172033!important}
+#screen-mines .mx-top{background:rgba(255,255,255,.88)!important;border-bottom:1px solid rgba(148,163,184,.2)!important;box-shadow:0 5px 20px rgba(15,23,42,.05)}
+#screen-mines .mx-backbtn{color:#172033!important}
+#screen-mines .mx-bal{background:#fff!important;color:#172033!important;border:1px solid #e2e8f0;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+#screen-mines .mx-wrap{max-width:540px;gap:14px;padding-top:16px}
+#screen-mines .mx-banner{filter:drop-shadow(0 8px 14px rgba(15,23,42,.1))}
+#screen-mines .mx-board{
+  background:linear-gradient(145deg,#fff,#e9eef5)!important;border:1px solid #dbe3ed!important;
+  box-shadow:0 12px 28px rgba(15,23,42,.09),inset 0 1px 0 #fff!important;
+}
+#screen-mines .mx-board.mx-idle{filter:saturate(.88)}
+#screen-mines .mx-front{
+  background:linear-gradient(155deg,#fff 0%,#f1f5f9 100%)!important;
+  box-shadow:0 4px 0 #cbd5e1,0 7px 12px rgba(15,23,42,.09),inset 0 1px 0 #fff!important;
+}
+#screen-mines .mx-cell:not(:disabled):hover .mx-front{filter:brightness(1.025)!important}
+#screen-mines .mx-cell.safe .mx-back{background:linear-gradient(150deg,#bbf7d0,#4ade80)!important}
+#screen-mines .mx-cell.mine .mx-back{background:linear-gradient(150deg,#fb7185,#be123c)!important}
+#screen-mines .mx-ladder{background:#fff!important;border:1px solid #e2e8f0!important;box-shadow:0 5px 15px rgba(15,23,42,.05)}
+#screen-mines .mx-step{background:#f1f5f9!important;color:#475569!important}
+#screen-mines .mx-step.on{background:linear-gradient(180deg,#dbeafe,#93c5fd)!important;color:#172554!important;box-shadow:0 5px 14px rgba(59,130,246,.18)!important}
+#screen-mines .mx-info{background:#fff!important;color:#334155!important;border:1px solid #e2e8f0;text-shadow:none!important}
+#screen-mines .mx-info.win{background:linear-gradient(180deg,#dcfce7,#86efac)!important;color:#14532d!important}
+#screen-mines .mx-info.lose{background:linear-gradient(180deg,#ffe4e6,#fda4af)!important;color:#881337!important}
+#screen-mines .mx-btn{
+  min-height:58px;border-radius:17px!important;background:linear-gradient(180deg,#334155,#172033)!important;color:#fff!important;
+  box-shadow:0 5px 0 #0f172a,0 10px 22px rgba(15,23,42,.15)!important;
+  transition:transform .13s,filter .13s,box-shadow .13s!important;
+}
+#screen-mines .mx-btn:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #0f172a!important}
+#screen-mines .mx-btn.green{background:linear-gradient(180deg,#34d399,#059669)!important;color:#052e24!important;box-shadow:0 5px 0 #047857,0 10px 22px rgba(5,150,105,.18)!important}
+#screen-mines .mx-hint{color:#64748b!important}
+#screen-mines .mx-hist-h{color:#475569!important}
+#screen-mines .mx-row{background:#fff!important;border:1px solid #e2e8f0;box-shadow:0 4px 12px rgba(15,23,42,.045)}
+#screen-mines .mx-row b{color:#172033!important}
+#screen-mines .mx-empty{color:#64748b!important}
+#screen-mines .mx-sheet{background:#fff!important;color:#172033!important}
+#screen-mines .mx-sheet-t{color:#172033!important}
+#screen-mines .mx-size-box,#screen-mines .mx-mines-box{background:#f8fafc!important;border:1px solid #e2e8f0!important}
+#screen-mines .mx-sizes button{background:#fff!important;color:#334155!important;border:1px solid #dbe3ed!important}
+#screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#334155,#172033)!important;color:#fff!important;border-color:#172033!important}
+#screen-mines .mx-chip,#screen-mines .mx-chips button{background:#f1f5f9!important;color:#334155!important;border:1px solid #e2e8f0!important}
+body.dark #screen-mines.game-screen{background:linear-gradient(180deg,#111827,#0b1220)!important;color:#f8fafc!important}
+body.dark #screen-mines .mx-top{background:rgba(15,23,42,.88)!important;border-color:rgba(255,255,255,.08)!important}
+body.dark #screen-mines .mx-backbtn{color:#f8fafc!important}
+body.dark #screen-mines .mx-bal{background:#1e293b!important;color:#f8fafc!important;border-color:rgba(255,255,255,.1)!important}
+body.dark #screen-mines .mx-board{background:linear-gradient(145deg,#1e293b,#111827)!important;border-color:#334155!important;box-shadow:0 12px 28px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.04)!important}
+body.dark #screen-mines .mx-front{background:linear-gradient(155deg,#334155,#1e293b)!important;box-shadow:0 4px 0 #0f172a,0 7px 12px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08)!important}
+body.dark #screen-mines .mx-ladder,body.dark #screen-mines .mx-info,body.dark #screen-mines .mx-row{background:#1e293b!important;border-color:#334155!important;color:#e2e8f0!important}
+body.dark #screen-mines .mx-step{background:#273449!important;color:#cbd5e1!important}
+body.dark #screen-mines .mx-step.on{background:linear-gradient(180deg,#1d4ed8,#1e40af)!important;color:#fff!important}
+body.dark #screen-mines .mx-info{color:#e2e8f0!important}
+body.dark #screen-mines .mx-hint,body.dark #screen-mines .mx-hist-h,body.dark #screen-mines .mx-empty{color:#94a3b8!important}
+body.dark #screen-mines .mx-row b{color:#f8fafc!important}
+body.dark #screen-mines .mx-sheet{background:#172033!important;color:#f8fafc!important}
+body.dark #screen-mines .mx-sheet-t{color:#f8fafc!important}
+body.dark #screen-mines .mx-size-box,body.dark #screen-mines .mx-mines-box{background:#1e293b!important;border-color:#334155!important}
+body.dark #screen-mines .mx-sizes button,body.dark #screen-mines .mx-chips button{background:#273449!important;color:#e2e8f0!important;border-color:#334155!important}
+body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3b82f6,#1d4ed8)!important;color:#fff!important}
+@media(max-width:380px){#screen-mines .mx-board{gap:6px!important;padding:9px!important}#screen-mines .mx-front,#screen-mines .mx-back{border-radius:11px!important}}
+@media(prefers-reduced-motion:reduce){#screen-crash .btn-crash-blue,#screen-mines .mx-btn{transition:none!important}}
+</style>
+
 </head>
 
 <body>
@@ -2709,6 +2884,7 @@ body.dark #screen-crash .crash-history-pills .history-pill{background:rgba(255,2
         <div class="cloud cloud-2">☁️</div>
         <div class="cloud cloud-3">☁️</div>
         
+        <div class="crash-flight-trail" id="crash-flight-trail"></div>
         <div class="crash-area">
             <img id="crash-rocket-img" class="crash-rocket-img" src="./rocket.png" alt="Ракетка">
             <div id="crash-val" class="crash-circle-val">1.00x</div>
@@ -2818,7 +2994,7 @@ body.dark #screen-crash .crash-history-pills .history-pill{background:rgba(255,2
         <div id="mx-ladder" class="mx-ladder"></div>
         <div id="mx-info" class="mx-info"></div>
         <button id="mx-main" class="mx-btn" onclick="minesMainBtn()"><span id="mx-main-t">Сделать ставку</span></button>
-        <div class="mx-hint">🔒 Мины и выплаты считает сервер — результат подделать нельзя</div>
+        <div class="mx-hint">🔒 Раунд, мины и выплата проверяются Google Apps Script</div>
         <div class="mx-hist-h"><span>МОИ ИГРЫ</span><span>ПОСЛЕДНИЕ</span></div>
         <div id="mx-hist" class="mx-hist"></div>
     </div>
@@ -3208,10 +3384,6 @@ function displayGiftName(value, imagePath = "") {
 }
 
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz4L4uFeBBGDb9hxCjAuc6L9YHv-IT77kz6sWEJEYyvKURRojhb8SjjBOS4ViCnK_af/exec";
-// Сервер «Мин» на Render. Если адрес твоего сервиса другой — поменяй здесь (без / в конце).
-const MINES_URL = "https://tucha-mines.onrender.com";
-
-
 const userId = telegramUser ? String(telegramUser.id) : "demo_user";
 const userName = telegramUser?.first_name || "Игрок";
 let balance = 0.10;
@@ -3315,7 +3487,6 @@ function renderGameLevels() {
 }
 
 function openGameScreen(gameId) {
-    if (gameId === "mines" && typeof minesWarm === "function") minesWarm();
     if (SOON_GAMES[gameId]) { try { alert("🚀 «Ракетка» скоро откроется. Следи за обновлениями!"); } catch (e) {} haptic("light"); return; }
     if (GAME_LEVELS[gameId] && !gameUnlocked(gameId)) { lockedToast(gameId); return; }
     $("main-nav").style.display = "none";
@@ -3341,33 +3512,10 @@ function closeGameScreen(gameId) {
 function isDBConnected() { return SCRIPT_URL && SCRIPT_URL.startsWith("http"); }
 function updateBalanceUI() { document.querySelectorAll('.global-balance').forEach(el => el.textContent = money(balance)); }
 function getStartParam() { return String(tg?.initDataUnsafe?.start_param || ""); }
-let _minesWarmAt = 0;
-function minesWarm() {            // Render усыпляет бесплатные сервисы: будим заранее (ответ нам не нужен)
-    if (Date.now() - _minesWarmAt < 120000) return;
-    _minesWarmAt = Date.now();
-    try { fetch(MINES_URL + "/", { mode: "no-cors", cache: "no-store" }).catch(function () {}); } catch (e) {}
-}
-setTimeout(minesWarm, 1500);
+// Мины работают через тот же Google Apps Script, что и баланс/остальные режимы.
+// Никакого отдельного Render URL, холодного старта или второго API.
 async function minesPost(payload) {
-    const body = JSON.stringify({ ...payload, initData: tg?.initData || "" });
-    let lastErr;
-    for (let a = 0; a < 3; a++) {
-        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 55000);
-        try {
-            const response = await fetch(MINES_URL + "/mines", { method: "POST", body: body, signal: ctl.signal });
-            const text = await response.text();
-            let data; try { data = JSON.parse(text); } catch (e) { throw new Error("Сервер мин ответил не так, как ожидалось. Попробуй ещё раз."); }
-            if (!data || typeof data !== "object") throw new Error("Сервер мин вернул пустой ответ.");
-            return data;
-        } catch (e) {
-            const net = e && (e.name === "AbortError" || e instanceof TypeError);   // запрос не дошёл до игры
-            lastErr = net ? new Error("Сервер мин просыпается. Подожди 30–60 секунд и нажми ещё раз.") : e;
-            if (!net || a === 2) break;
-            try { if (typeof minesToast === "function") minesToast("Будим сервер мин…", "это занимает до минуты"); } catch (x) {}
-            await new Promise(r => setTimeout(r, 4000 * (a + 1)));
-        } finally { clearTimeout(to); }
-    }
-    throw lastErr;
+    return apiPost(payload);
 }
 async function apiPost(payload) {
     const body = JSON.stringify({ ...payload, initData: tg?.initData || "", userid: payload.userid || userId, username: payload.username || userName });
@@ -3543,7 +3691,10 @@ function crashNow() { return Date.now() + crashOffset; }
 function crashBtnSet(text, bg, disabled) {
     const b = $("btn-crash-action");
     if (!b) return;
-    b.textContent = text; b.style.background = bg; b.disabled = !!disabled;
+    b.textContent = text;
+    b.classList.toggle("is-cashout", String(text).indexOf("ЗАБРАТЬ") >= 0);
+    b.classList.toggle("is-muted", !!disabled);
+    b.disabled = !!disabled;
 }
 function crashPushHist(point, id) {
     if (crashSeenHist[id]) return;
@@ -3599,6 +3750,7 @@ function crashRender() {
     if (r.phase === "countdown") {
         stopCrashFrame();
         const s = Math.max(0, Math.ceil(r.remain_ms / 1000));
+        const trail = $("crash-flight-trail"); if (trail) { trail.style.width = "0%"; trail.style.opacity = "0"; }
         if (rocket && !crashAnimating) {
             rocket.src = "./rocket.png";
             rocket.style.transition = "transform .3s ease-out, opacity .3s";
@@ -3649,7 +3801,19 @@ function startCrashFrame() {
         const val = $("crash-val");
         if (val) val.textContent = m.toFixed(2) + "x";
         const img = $("crash-rocket-img");
-        if (img && !crashAnimating) img.style.transform = "translateY(" + (Math.sin(Date.now() / 150) * 8) + "px)";
+        if (img && !crashAnimating) {
+            const elapsed = Math.max(0, crashNow() - r.start_at);
+            const progress = 1 - Math.exp(-elapsed / 5200);
+            const x = -18 + Math.min(190, progress * 255);
+            const y = -Math.min(235, progress * 310) + Math.sin(Date.now() / 115) * 4;
+            const tilt = -8 - Math.min(22, progress * 26);
+            img.style.transform = "translate3d(" + x + "px," + y + "px,0) rotate(" + tilt + "deg) scale(" + (1 + progress * .12) + ")";
+            const trail = $("crash-flight-trail");
+            if (trail) {
+                trail.style.width = Math.min(66, 10 + progress * 66) + "%";
+                trail.style.opacity = String(.25 + progress * .65);
+            }
+        }
         if (crashMyBet && crashMyBet.round_id === r.id && crashMyBet.status === "open") {
             const b = $("btn-crash-action");
             if (b && !b.disabled) b.textContent = "ЗАБРАТЬ $" + money(crashMyBet.bet * m);
@@ -3665,6 +3829,7 @@ function crashBoom(point) {
     const img = $("crash-rocket-img"), val = $("crash-val"), sub = $("crash-sub");
     const sky = document.querySelector("#screen-crash .crash-sky");
     stopCrashFrame();
+    const trail = $("crash-flight-trail"); if (trail) { trail.style.width = "0%"; trail.style.opacity = "0"; }
     crashAnimating = true;
     if (val) { val.textContent = Number(point).toFixed(2) + "x"; val.style.color = "#e11d48"; }
     if (sub) sub.textContent = "КРАШ 💥";
@@ -3743,11 +3908,11 @@ setInterval(() => {
     if (sc && sc.classList.contains("active") && !crashPollT && !crashPollBusy) crashPoll();
 }, 1000);
 
-/* MINES v5 — игру считает сервер. Клетка открывается ТОЛЬКО после ответа сервера:
+/* MINES v6 — Google Apps Script считает игру. Клетка открывается ТОЛЬКО после ответа сервера:
    никакого «сначала зелёная, потом мина». Поля 3×3 / 5×5 / 7×7 / 10×10, звуки, иконка. */
 let minesState="idle", minesBusy=false, minesWait=false, minesGame=null, minesMaxBet=100, minesHist=[], minesRound=0, minesWinTimer=null, minesToastTimer=null, minesSize=5;
 // n — сторона поля, cells — клеток, min/max — сколько мин можно выбрать (должно совпадать с server.js)
-const MX_RTP=0.92; // должно совпадать с MINES_RTP в server.js на Render
+const MX_RTP=0.92; // должно совпадать с MINES_RTP в Code.gs
 const MX_SIZES={3:{cells:9,min:1,max:8},5:{cells:25,min:1,max:24},7:{cells:49,min:2,max:40},10:{cells:100,min:3,max:50}};
 const MX_STAR=`<svg viewBox="0 0 24 24" width="54%" height="54%"><path d="M17.5 18C19.985 18 22 15.985 22 13.5C22 11.156 20.206 9.231 17.9 9.024C17.434 5.587 14.484 3 10.9 3C7.034 3 3.9 6.134 3.9 10C3.9 10.238 3.912 10.474 3.935 10.706C2.236 11.355 1 12.988 1 14.9C1 17.164 2.836 19 5.1 19H17.5Z" fill="#bfe0fa" stroke="#8ec2ee" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
 const MX_CHEST=`<div class="mx-chest"><i class="mx-burst"></i><svg class="mx-body" viewBox="0 0 64 64"><rect x="8" y="30" width="48" height="27" rx="4" fill="#a8581f" stroke="#4a2208" stroke-width="2"/><rect x="10" y="32" width="44" height="7" rx="2" fill="#c8762f"/><rect x="8" y="40" width="48" height="5" fill="#ffd45e" stroke="#4a2208" stroke-width="1"/><rect x="14" y="30" width="6" height="27" fill="#ffd45e" stroke="#4a2208" stroke-width="1"/><rect x="44" y="30" width="6" height="27" fill="#ffd45e" stroke="#4a2208" stroke-width="1"/><rect x="28" y="29" width="8" height="11" rx="2" fill="#ffe27a" stroke="#4a2208" stroke-width="1.5"/><circle cx="32" cy="33.5" r="1.7" fill="#4a2208"/></svg><svg class="mx-lid" viewBox="0 0 64 64"><path d="M8 32V25Q8 11 32 11Q56 11 56 25V32Z" fill="#d98a3a" stroke="#4a2208" stroke-width="2"/><path d="M12 30V26Q12 17 24 14Q15 20 17 30Z" fill="#f4b266" opacity=".7"/><rect x="14" y="12" width="6" height="20" fill="#ffd45e" stroke="#4a2208" stroke-width="1"/><rect x="44" y="12" width="6" height="20" fill="#ffd45e" stroke="#4a2208" stroke-width="1"/><rect x="8" y="27" width="48" height="5" fill="#ffd45e" stroke="#4a2208" stroke-width="1"/></svg></div>`;
@@ -3755,6 +3920,7 @@ const MX_GEM=MX_CHEST;
 const MX_MINE=`<div class="mx-bomb-gif" aria-label="Бомба">💣</div>`;
 
 function mxN(){ return (minesGame&&minesGame.size)||minesSize; }
+function mxRequestId(){ return "mx_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,12); }
 // Превью лесенки до старта (настоящие значения приходят с сервера)
 function minesLadderLocal(mines,size){
     const cells=MX_SIZES[size||minesSize].cells, out=[]; let prob=1;
@@ -3965,7 +4131,7 @@ async function minesStart(){
     minesBusy=true; $("mx-start").disabled=true; $("mx-start").classList.add("loading");
     let resync=false;
     try{
-        const d=await minesPost({action:"mines_start",bet:bet,mines:mines,size:size});
+        const d=await minesPost({action:"mines_start",request_id:mxRequestId(),bet:bet,mines:mines,size:size});
         if(d.status!=="success") throw new Error(d.message||"Сервер не принял ставку.");
         balance=Number(d.balance)||0; updateBalanceUI(); saveLocal();
         minesState="playing"; minesGame=d.active; minesGame.size=minesGame.size||size;
@@ -3985,7 +4151,7 @@ async function minesOpen(i){
     minesWait=true; c.classList.add("pending"); $("mx-board").classList.add("mx-wait"); mxTap(); haptic("light");
     const token=minesRound;
     try{
-        const d=await minesPost({action:"mines_open",cell:i});
+        const d=await minesPost({action:"mines_open",request_id:mxRequestId(),cell:i});
         if(token!==minesRound) return;
         if(d.status!=="success") throw new Error(d.message||"Ошибка хода.");
         c.classList.remove("pending");
@@ -4014,7 +4180,7 @@ async function minesCashout(){
     if(minesBusy||minesWait||minesState!=="playing") return;
     minesBusy=true; $("mx-main").disabled=true; $("mx-main").classList.add("loading");
     try{
-        const d=await minesPost({action:"mines_cashout"});
+        const d=await minesPost({action:"mines_cashout",request_id:mxRequestId()});
         if(d.status!=="success") throw new Error(d.message||"Не удалось забрать выигрыш.");
         minesWin(d);
     }catch(e){ alert(e.message||"Ошибка."); minesBusy=false; minesSync(); return; }
@@ -7876,3 +8042,7 @@ body:not(.dark) #screen-upgrade #u2 .u2-t.sel{border-color:#f59e0b!important;box
 </style>
 </body>
 </html>
+
+
+
+
