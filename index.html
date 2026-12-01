@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -2818,7 +2816,7 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
 </div>
 <button type="button" class="prof-row" onclick="toggleTheme()"><span class="pi">🌗</span><span class="pt">Тёмная / Светлая тема</span><span class="prof-sw"></span></button>
 <button type="button" class="prof-row" onclick="try{Telegram.WebApp.openTelegramLink('https://t.me/tuchasupport_bot')}catch(e){window.open('https://t.me/tuchasupport_bot')}"><span class="pi">🛟</span><span class="pt">Поддержка</span><span class="pc">›</span></button>
-<button type="button" class="prof-row" onclick="openAdminPanel()"><span class="pi">⚙️</span><span class="pt">Админ-панель</span><span class="pc">›</span></button>
+<button type="button" id="admin-row" class="prof-row" style="display:none" onclick="openAdminPanel()"><span class="pi">⚙️</span><span class="pt">Админ-панель</span><span class="pc">›</span></button>
             </div>
         </div>
     </section>
@@ -3573,6 +3571,7 @@ function loadUserData() {
     .then(res => res.json()).then(data => {
         if(data.status === "success") {
             balance = parseFloat(data.balance); applyTurnover(data);
+            try{ const ar=document.getElementById("admin-row"); if(ar) ar.style.display = data.is_admin ? "" : "none"; }catch(e){}
             let removedTorchFromServer = false;
             if (data.inventory !== undefined) {
                 try {
@@ -8017,7 +8016,3 @@ body:not(.dark) #screen-upgrade #u2 .u2-t.sel{border-color:#f59e0b!important;box
 </style>
 </body>
 </html>
-
-
-
-
