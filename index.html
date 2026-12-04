@@ -8247,6 +8247,15 @@ html body:not(.dark) #screen-mines .mx-bal i{display:grid!important;place-items:
   background:linear-gradient(145deg,#6ee7b7,#16a56d)!important;color:#fff!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
 html body:not(.dark) #screen-pvp .ia-top-title{flex:1;text-align:center;margin:0!important;font-size:15px!important;font-weight:800!important;color:#14284d!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
+<style id="tucha-v36-hub">
+/* Ice Arena: иконка в натуральный размер картинки (по центру, не растягивается и не режется) */
+html body #tab-games .hub-banner.hub-pvp-banner{width:fit-content!important;max-width:100%!important;margin:0 auto 14px!important;display:block!important}
+html body #tab-games .hub-banner.hub-pvp-banner img{width:auto!important;max-width:100%!important;height:auto!important;margin:0 auto!important;object-fit:contain!important}
+/* остальные игры крупнее: 2 в ряд, третья по центру такого же размера */
+html body #tab-games .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;justify-items:stretch}
+html body #tab-games .games-grid .game-card{border-radius:28px!important}
+html body #tab-games .games-grid .game-card:last-child:nth-child(odd){grid-column:1 / -1;width:calc(50% - 7px);justify-self:center}
+</style>
 <script id="prime-js">
 (function(){
 "use strict";
