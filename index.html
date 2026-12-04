@@ -8106,6 +8106,147 @@ html body .snk-ov{background:rgba(227,243,255,.88)!important;color:var(--p-ink)!
 html body .snk-board{background:rgba(255,255,255,.55)!important;border:1.5px solid var(--p-edge)!important;border-radius:26px!important}
 
 </style>
+<style id="tucha-v33">
+/* =====================================================================
+   TUCHA v33 — главная, кейсы, апгрейд (светлая голубая тема)
+   ===================================================================== */
+:root{--v-ink:#14284d;--v-mute:#5d79a6;--v-acc:#3b6fd0;--v-acc2:#72a9f2;--v-glass:rgba(255,255,255,.66);--v-edge:rgba(255,255,255,.95);--v-sh:0 10px 28px rgba(60,110,200,.18)}
+
+/* ---------- 1. ГЛАВНАЯ: баннеры без обрезки, ровная сетка игр ---------- */
+html body #tab-games{padding-bottom:8px}
+html body #tab-games .hub-label{display:flex;align-items:center;gap:6px;margin:16px 4px 10px!important;font-size:12px!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--v-mute)!important}
+html body #tab-games .hub-banner,html body #tab-games .hub-hero{height:auto!important;min-height:0!important;aspect-ratio:auto!important;margin:0 0 14px!important;padding:0!important;border-radius:28px!important;overflow:hidden!important;background:var(--v-glass)!important;border:2px solid var(--v-edge)!important;box-shadow:var(--v-sh)!important;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+html body #tab-games .hub-banner:active,html body #tab-games .hub-hero:active{transform:scale(.985);box-shadow:0 5px 14px rgba(60,110,200,.2)!important}
+html body #tab-games .hub-banner img,html body #tab-games .hub-hero img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+html body #tab-games .games-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:start!important;margin:0 0 6px!important}
+html body #tab-games .game-card{aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important;border-radius:24px!important;overflow:hidden!important;background:var(--v-glass)!important;border:2px solid var(--v-edge)!important;box-shadow:var(--v-sh)!important;cursor:pointer;transition:transform .15s ease;-webkit-tap-highlight-color:transparent}
+html body #tab-games .game-card:active{transform:scale(.96)}
+html body #tab-games .game-card img{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important}
+
+/* ---------- 2. КЕЙСЫ: новое оформление ---------- */
+html body #tab-cases .cs-sub{margin:0 4px 14px!important;padding:10px 14px;border-radius:16px;background:var(--v-glass);border:1.5px solid var(--v-edge);color:var(--v-mute)!important;font-size:12px!important;font-weight:800!important;line-height:1.35;text-align:center}
+html body #tab-cases .cs-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;padding:2px 2px 8px}
+html body #tab-cases .cs-card{position:relative;display:flex!important;flex-direction:column;align-items:center;gap:6px;padding:16px 10px 14px!important;border-radius:28px!important;overflow:hidden;text-align:center;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(222,238,255,.85) 100%)!important;border:2px solid #fff!important;box-shadow:0 12px 26px rgba(60,110,200,.2),inset 0 -4px 0 rgba(120,170,235,.25)!important;transition:transform .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+html body #tab-cases .cs-card::before{content:"";position:absolute;left:50%;top:6px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(circle,rgba(114,169,242,.55),rgba(114,169,242,0) 70%);pointer-events:none}
+html body #tab-cases .cs-card:active{transform:scale(.97);box-shadow:0 5px 12px rgba(60,110,200,.22)!important}
+html body #tab-cases .cs-card .cs-ic{position:relative;z-index:1;width:100%;height:112px;display:flex;align-items:center;justify-content:center;font-size:62px;line-height:1}
+html body #tab-cases .cs-card .cs-ic img{max-width:100%;max-height:112px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(40,90,180,.35));transition:transform .2s}
+html body #tab-cases .cs-card:hover .cs-ic img{transform:translateY(-3px) scale(1.04)}
+html body #tab-cases .cs-card .cs-name{position:relative;z-index:1;font-size:15px!important;font-weight:900!important;color:var(--v-ink)!important;letter-spacing:.01em}
+html body #tab-cases .cs-card .cs-price{position:relative;z-index:1;margin-top:2px;padding:6px 18px;border-radius:999px;font-size:15px!important;font-weight:900!important;color:#fff!important;background:linear-gradient(180deg,var(--v-acc2),var(--v-acc));box-shadow:0 5px 12px rgba(59,111,208,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+html body #tab-cases .cs-card .cs-range{position:relative;z-index:1;font-size:11px!important;font-weight:800!important;color:var(--v-mute)!important}
+
+/* экран кейса */
+html body #tab-cases .cs3-top{gap:10px;margin-bottom:12px}
+html body #tab-cases .cs3-top .case-back,html body #tab-cases #cs-turbo{width:44px;height:44px;flex:none;border-radius:16px!important;background:var(--v-glass)!important;color:var(--v-acc)!important;border:1.5px solid var(--v-edge)!important;box-shadow:0 5px 12px rgba(60,110,200,.16)!important;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0}
+html body #tab-cases #cs-turbo.active{background:linear-gradient(180deg,var(--v-acc2),var(--v-acc))!important;color:#fff!important}
+html body #tab-cases .cs3-top #cs-title{color:var(--v-ink)!important;font-size:18px;font-weight:900}
+html body #tab-cases .cs3-top #cs-title small{color:var(--v-acc)!important;font-size:13px;font-weight:900;margin-top:1px}
+html body #tab-cases .cs3-stage{border-radius:26px!important;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(205,227,251,.8))!important;border:2px solid #fff!important;box-shadow:var(--v-sh),inset 0 0 0 1px rgba(120,170,235,.25)!important}
+html body #tab-cases .cs3-it,html body #tab-cases .cs3-hit{background:#fff!important;border:1.5px solid rgba(120,170,235,.4)!important;box-shadow:0 4px 10px rgba(60,110,200,.12)}
+html body #tab-cases .cs3-it b,html body #tab-cases .cs3-hit b{color:var(--v-acc)!important}
+html body #tab-cases .cs3-it.win,html body #tab-cases .cs3-hit.win{border-color:var(--v-acc)!important;box-shadow:0 0 16px rgba(59,111,208,.55)!important}
+html body #tab-cases .cs3-line{background:var(--v-acc)!important;box-shadow:0 0 10px rgba(59,111,208,.7)!important}
+html body #tab-cases .cs3-line::before{border-left-color:var(--v-acc)!important}
+html body #tab-cases .cs3-line::after{border-right-color:var(--v-acc)!important}
+html body #tab-cases .cs3-ptr.t{border-top-color:var(--v-acc)!important}
+html body #tab-cases .cs3-ptr.b{border-bottom-color:var(--v-acc)!important}
+html body #tab-cases .cs3-ctrl{gap:10px;margin:12px 0}
+html body #tab-cases .cs3-side{border-radius:22px!important;background:var(--v-glass)!important;border:1.5px solid var(--v-edge)!important;box-shadow:var(--v-sh)!important}
+html body #tab-cases .cs3-mode{border-radius:14px!important;background:rgba(255,255,255,.7);border:1.5px solid rgba(120,170,235,.4)!important}
+html body #tab-cases .cs3-mode button{color:var(--v-mute)!important}
+html body #tab-cases .cs3-mode button.on{background:linear-gradient(180deg,var(--v-acc2),var(--v-acc))!important;color:#fff!important}
+html body #tab-cases #cs-qty button{border-radius:11px;border:1.5px solid rgba(120,170,235,.45);background:rgba(255,255,255,.85);color:var(--v-acc);font-weight:900;font-size:12px;padding:8px 0}
+html body #tab-cases #cs-qty button.active{background:linear-gradient(180deg,var(--v-acc2),var(--v-acc))!important;color:#fff!important;border-color:transparent}
+html body #tab-cases #cs-open{border-radius:22px!important;font-size:17px!important;font-weight:900!important;min-height:64px}
+html body #tab-cases .cs-msg{color:var(--v-mute)!important}
+html body #tab-cases .cs3-sub{color:var(--v-mute)!important;font-size:12px;margin:18px 0 10px}
+html body #tab-cases .cs3-grid{gap:10px}
+html body #tab-cases .cs3-p{border-radius:20px!important;padding:12px 4px 10px!important;background:linear-gradient(180deg,#fff,rgba(222,238,255,.9))!important;border:1.5px solid rgba(120,170,235,.4)!important;box-shadow:0 6px 14px rgba(60,110,200,.14)!important}
+html body #tab-cases .cs3-p b{color:var(--v-ink)!important}
+html body #tab-cases .cs3-p .nm,html body #tab-cases .cs3-p em{color:var(--v-mute)!important}
+html body .cs-modal-box{background:linear-gradient(180deg,#fff,#dcecff)!important;color:var(--v-ink)!important;border:2px solid #fff!important;border-radius:28px!important;box-shadow:0 20px 50px rgba(30,70,150,.35)!important}
+html body .cs-modal-head,html body .cs-modal-total{color:var(--v-ink)!important}
+
+/* ---------- 3. АПГРЕЙД: убраны тёмные куски, всё в голубой теме ---------- */
+html body:not(.dark) #screen-upgrade #u2 .u2-stage{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(190,218,248,.85) 60%,rgba(150,195,242,.85))!important;border:2px solid #fff!important;box-shadow:0 10px 0 rgba(89,155,230,.55),0 18px 34px rgba(19,85,160,.2)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-ringwrap::before{background:radial-gradient(circle,var(--u2-glow) 0%,rgba(255,255,255,.35) 62%,transparent 76%)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-track{stroke:#c3dcf6!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-center{background:radial-gradient(circle at 50% 38%,#ffffff,#e4f0ff 78%)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 -6px 14px rgba(110,160,230,.25),0 6px 16px rgba(60,110,200,.22)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-pct{color:var(--v-ink)!important;text-shadow:none!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-cap{color:var(--v-acc)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-rotor i{border-top-color:var(--v-acc)!important;filter:drop-shadow(0 2px 3px rgba(40,90,180,.45))!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-side{background:linear-gradient(180deg,#fff,#e6f1ff)!important;border:1.5px solid rgba(120,170,235,.5)!important;box-shadow:0 6px 0 rgba(89,155,230,.5)!important;color:var(--v-ink)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-nm{color:var(--v-ink)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-pr{color:var(--v-acc)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-lab{color:var(--v-mute)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-mults{background:var(--v-glass)!important;border:1.5px solid var(--v-edge)!important;box-shadow:0 5px 0 rgba(89,155,230,.45)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-mults button{color:var(--v-mute)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-mults button.on{background:linear-gradient(180deg,var(--v-acc2),var(--v-acc))!important;color:#fff!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-go{background:linear-gradient(180deg,var(--v-acc2),var(--v-acc))!important;color:#fff!important;box-shadow:0 7px 0 #2a56a8,0 14px 22px rgba(59,111,208,.35)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-go:disabled{background:linear-gradient(180deg,#d4e4f8,#b4cdee)!important;color:#7f9cc6!important;box-shadow:0 5px 0 #9bb8e0!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-msg{color:var(--v-mute)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-msg.ok{color:#16a34a!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-msg.bad{color:#e11d48!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-ch h3{color:var(--v-ink)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-ch button,html body:not(.dark) #screen-upgrade #u2 .u2-ch input{background:rgba(255,255,255,.9)!important;color:var(--v-ink)!important;border:1.5px solid rgba(120,170,235,.5)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-t{background:linear-gradient(180deg,#fff,#e9f3ff)!important;color:var(--v-ink)!important;border:1.5px solid rgba(120,170,235,.45)!important;box-shadow:0 4px 0 rgba(89,155,230,.4)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-t.sel,html body:not(.dark) #screen-upgrade #u2 .u2-t.selected{border-color:var(--v-acc)!important;box-shadow:0 0 0 2px var(--v-acc),0 4px 0 rgba(89,155,230,.4)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-t *{color:inherit}
+html body:not(.dark) #screen-upgrade #u2 .u2-t .u2-pr{color:var(--v-acc)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-bet button{background:#fff!important;color:var(--v-ink)!important;border:1.5px solid rgba(120,170,235,.55)!important;box-shadow:0 3px 0 rgba(89,155,230,.5)!important}
+html body:not(.dark) #screen-upgrade #u2 .u2-bet input{background:#fff!important;color:var(--v-ink)!important}
+</style>
+<style id="tucha-v34-gamebar">
+/* v35: на экране игры одна общая шапка: [← назад] ........ [$ баланс] */
+html body:has(.game-screen.active) header#main-header{display:none!important}
+html body:not(.dark) #screen-crash.game-screen,
+html body:not(.dark) #screen-pvp.game-screen,
+html body:not(.dark) #screen-mines.game-screen,
+html body:not(.dark) #screen-upgrade.game-screen,
+html body:not(.dark) #screen-roulette.game-screen,
+html body:not(.dark) #screen-snake.game-screen{top:0!important;bottom:0!important;padding-top:0!important;background:linear-gradient(180deg,#e3f3ff 0%,#b9dcf8 50%,#8fbff0 100%)!important;background-image:linear-gradient(180deg,#e3f3ff 0%,#b9dcf8 50%,#8fbff0 100%)!important}
+html body:not(.dark) #screen-crash .game-top-bar,
+html body:not(.dark) #screen-pvp .game-top-bar,
+html body:not(.dark) #screen-mines .game-top-bar,
+html body:not(.dark) #screen-upgrade .game-top-bar,
+html body:not(.dark) #screen-roulette .game-top-bar,
+html body:not(.dark) #screen-snake .game-top-bar,
+html body:not(.dark) #screen-mines .mx-top,
+html body:not(.dark) #screen-pvp .ia-top{position:sticky!important;top:8px!important;z-index:30!important;box-sizing:border-box;flex:none;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+  height:60px!important;min-height:60px!important;margin:8px 12px 12px!important;padding:0 8px 0 6px!important;border-radius:24px!important;
+  background:rgba(255,255,255,.62)!important;border:1.5px solid rgba(255,255,255,.95)!important;box-shadow:0 10px 30px rgba(60,110,200,.18)!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+html body:not(.dark) #screen-crash .game-back-btn,
+html body:not(.dark) #screen-pvp .game-back-btn,
+html body:not(.dark) #screen-mines .game-back-btn,
+html body:not(.dark) #screen-upgrade .game-back-btn,
+html body:not(.dark) #screen-roulette .game-back-btn,
+html body:not(.dark) #screen-snake .game-back-btn,
+html body:not(.dark) #screen-mines .mx-backbtn{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;height:44px;padding:0 14px!important;border-radius:18px!important;
+  font-size:16px!important;font-weight:800!important;line-height:1;color:#14284d!important;text-shadow:none!important;white-space:nowrap;
+  background:transparent!important;border:0!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+html body:not(.dark) .game-screen .game-back-btn:active,html body:not(.dark) #screen-mines .mx-backbtn:active{transform:scale(.96)!important;opacity:.8}
+html body:not(.dark) #screen-crash .game-top-bar .balance,
+html body:not(.dark) #screen-pvp .game-top-bar .balance,
+html body:not(.dark) #screen-mines .game-top-bar .balance,
+html body:not(.dark) #screen-upgrade .game-top-bar .balance,
+html body:not(.dark) #screen-roulette .game-top-bar .balance,
+html body:not(.dark) #screen-snake .game-top-bar .balance,
+html body:not(.dark) #screen-mines .mx-bal{display:flex!important;align-items:center!important;gap:8px!important;height:44px;padding:4px 14px 4px 6px!important;margin:0!important;border-radius:22px!important;
+  background:rgba(255,255,255,.9)!important;border:1.5px solid rgba(255,255,255,.95)!important;box-shadow:0 4px 14px rgba(60,110,200,.14)!important;
+  color:#14284d!important;font-size:15px!important;font-weight:900!important;pointer-events:none;cursor:default}
+html body:not(.dark) #screen-crash .game-top-bar .balance-icon,
+html body:not(.dark) #screen-pvp .game-top-bar .balance-icon,
+html body:not(.dark) #screen-mines .game-top-bar .balance-icon,
+html body:not(.dark) #screen-upgrade .game-top-bar .balance-icon,
+html body:not(.dark) #screen-roulette .game-top-bar .balance-icon,
+html body:not(.dark) #screen-snake .game-top-bar .balance-icon,
+html body:not(.dark) #screen-mines .mx-bal i{display:grid!important;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-size:17px;font-weight:900;
+  background:linear-gradient(145deg,#6ee7b7,#16a56d)!important;color:#fff!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
+html body:not(.dark) #screen-pvp .ia-top-title{flex:1;text-align:center;margin:0!important;font-size:15px!important;font-weight:800!important;color:#14284d!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
 <script id="prime-js">
 (function(){
 "use strict";
