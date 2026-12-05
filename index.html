@@ -2415,8 +2415,7 @@ body.dark #screen-pvp.game-screen .game-top-bar, body.dark #screen-pvp.ia-screen
 </style>
 
 <style id="snk-mini-css">
-.snk-mini{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,40,.55);font-size:20px;z-index:50;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
-.snk-mini:active{transform:scale(.92)}
+/* плавающая кнопка Змейки убрана из меню — стиль оставлен пустым на случай, если класс где-то ещё ссылается */
 </style>
 <style id="upg-v3">
 /* ===== АПГРЕЙД v3: большое колесо сверху, карточки под ним, единая тёмная тема ===== */
@@ -2700,7 +2699,6 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
         <div class="hub-hero hub-banner hub-pvp-banner" onclick="openGameScreen('pvp')"><img src="./icearena.png" alt="PvP"></div>
         <div class="hub-label">🎲 Все игры</div>
         <div class="games-grid">
-            <div class="game-card" data-game="crash" onclick="openGameScreen('crash')"><img src="./ikonkaraket.png" alt="Ракетка"></div>
             <div class="game-card" data-game="roulette" onclick="openGameScreen('roulette')"><img src="./rulet.png" alt="Рулетка"></div>
             <div class="game-card" data-game="upgrade" onclick="openGameScreen('upgrade')"><img src="./apgre.png" alt="Апгрейд"></div>
         </div>
@@ -3935,6 +3933,25 @@ function mxBoom(){                                                              
     mxBeep(150,.4,"sawtooth",.09,0,40);
 }
 function minesSpark(c){ for(let k=0;k<9;k++){ const p=document.createElement("b"); p.className="mx-spark"; const a=k/9*6.283; p.style.setProperty("--dx",Math.cos(a)*38+"px"); p.style.setProperty("--dy",Math.sin(a)*38+"px"); c.appendChild(p); setTimeout(()=>p.remove(),800); } }
+// Взрыв мины: вспышка + огненные/дымные частицы + ударное кольцо — всё рисуется CSS, без внешних файлов
+function mxExplode(c){
+    if(!c) return;
+    const flash=document.createElement("b"); flash.className="mx-boom-flash"; c.appendChild(flash); setTimeout(()=>flash.remove(),420);
+    const ring=document.createElement("b"); ring.className="mx-boom-ring"; c.appendChild(ring); setTimeout(()=>ring.remove(),650);
+    const N=16;
+    for(let k=0;k<N;k++){
+        const a=(k/N)*6.283 + Math.random()*0.4, dist=30+Math.random()*34, isSmoke=k%3===0;
+        const p=document.createElement("b");
+        p.className="mx-boom-part"+(isSmoke?" smoke":"");
+        p.style.setProperty("--dx",Math.cos(a)*dist+"px");
+        p.style.setProperty("--dy",Math.sin(a)*dist+"px");
+        p.style.setProperty("--rot",(Math.random()*360-180)+"deg");
+        p.style.setProperty("--sz",(isSmoke?10+Math.random()*8:4+Math.random()*5)+"px");
+        p.style.animationDelay=(Math.random()*40)+"ms";
+        c.appendChild(p);
+        setTimeout(()=>p.remove(),isSmoke?900:700);
+    }
+}
 function mxEnterAnim(){
     if(minesState==="playing") return;
     const n=mxN();
@@ -4039,7 +4056,7 @@ function minesLose(d,hit){
     const bet=minesGame.bet;
     minesState="finished";
     const board=$("mx-board"); board.classList.remove("mx-idle"); board.classList.add("mx-lose");
-    minesFlip(hit,"mine"); mxCell(hit).classList.add("hit"); mxBoom();
+    minesFlip(hit,"mine"); mxCell(hit).classList.add("hit"); mxBoom(); mxExplode(mxCell(hit));
     board.classList.add("mx-shake"); setTimeout(()=>board.classList.remove("mx-shake"),600);
     minesRevealRest(d.mines||[]);
     minesRecord(bet,0,0);
@@ -5699,12 +5716,14 @@ header::after{background:
 .top-profile{position:relative;overflow:visible}
 .top-profile::after{content:"";position:absolute;left:-4px;top:-10px;width:26px;height:22px;transform:rotate(-18deg);z-index:2;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'><path d='M4 28C6 10 18 2 34 6 30 8 28 14 30 22Z' fill='%23e5283a'/><rect x='2' y='24' width='30' height='8' rx='4' fill='%23fff'/><circle cx='34' cy='6' r='4.5' fill='%23fff'/></svg>") center/contain no-repeat;pointer-events:none}
-/* сугробы на баннерах */
+/* сугробы на баннерах — мягкий сплошной сугроб вместо «зубчиков» */
 .hub-hero{position:relative}
-.hub-hero::after{content:"";position:absolute;left:0;right:0;top:0;height:16px;z-index:3;pointer-events:none;
-  background:radial-gradient(circle at 14px 0,#ffffff 0 11px,transparent 12px) 0 0/28px 16px repeat-x,
-             radial-gradient(circle at 30px 0,#eaf6ff 0 8px,transparent 9px) 0 0/44px 12px repeat-x;
-  filter:drop-shadow(0 2px 2px rgba(120,170,210,.35))}
+.hub-hero::after{content:"";position:absolute;left:-3%;right:-3%;top:-9px;height:20px;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(ellipse 62% 100% at 18% 65%,#ffffff 58%,transparent 100%) 0 2px/58px 18px repeat-x,
+    radial-gradient(ellipse 52% 95% at 62% 72%,#f2f9ff 55%,transparent 100%) 18px 4px/76px 16px repeat-x,
+    linear-gradient(#ffffff,#ffffff) 0 15px/100% 7px no-repeat;
+  filter:blur(1.1px) drop-shadow(0 3px 3px rgba(110,160,210,.4))}
 /* кнопка снега */
 #ny-toggle{position:fixed;left:8px;top:96px;z-index:9999;width:30px;height:30px;border-radius:50%;border:1px solid rgba(120,180,230,.5);
   background:rgba(255,255,255,.75);backdrop-filter:blur(6px);font-size:15px;line-height:1;padding:0;opacity:.8}
@@ -5761,10 +5780,23 @@ header::after{background:
     raf=requestAnimationFrame(tick);var dt=Math.min(40,t-last)/16.7;last=t;
     cx.clearRect(0,0,W,H);
     for(var i=0;i<fl.length;i++){var f=fl[i];
-      f.y+=f.v*dt;f.ph+=.012*dt;f.x+=Math.sin(f.ph)*f.sw*.5*dt;
+      f.y+=f.v*dt;f.ph+=.012*dt;f.x+=Math.sin(f.ph)*f.sw*.5*dt;f.rot=(f.rot||0)+.01*dt;
       if(f.y>H+6||f.x<-10||f.x>W+10){fl[i]=mk(false);fl[i].x=Math.random()*W;continue;}
-      cx.globalAlpha=f.o;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);
-      cx.fillStyle=f.r>2?"#ffffff":"#eef8ff";cx.shadowColor="rgba(120,180,230,.8)";cx.shadowBlur=f.r>2?4:2;cx.fill();}
+      cx.globalAlpha=f.o;
+      var grd=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);
+      grd.addColorStop(0,"#ffffff");grd.addColorStop(.6,"rgba(255,255,255,.75)");grd.addColorStop(1,"rgba(230,245,255,0)");
+      cx.shadowColor="rgba(140,190,235,.55)";cx.shadowBlur=f.r>2.4?5:2.5;
+      if(f.r>2.4){
+        /* крупный хлопик — мягкая шестилучевая снежинка */
+        cx.save();cx.translate(f.x,f.y);cx.rotate(f.rot);
+        cx.strokeStyle="rgba(255,255,255,.85)";cx.lineWidth=Math.max(.6,f.r*.22);cx.lineCap="round";
+        for(var k=0;k<6;k++){cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,f.r*1.8);cx.stroke();cx.rotate(1.0472);}
+        cx.restore();
+        cx.fillStyle=grd;cx.beginPath();cx.arc(f.x,f.y,f.r*.95,0,6.283);cx.fill();
+      }else{
+        cx.fillStyle=grd;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();
+      }
+    }
     cx.globalAlpha=1;cx.shadowBlur=0;
   }
   function start(){if(!raf&&on&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick);}}
@@ -7974,7 +8006,6 @@ bind();
 })();
 
 </script>
-<button class="snk-mini" onclick="openGameScreen('snake')" aria-label="Змейка">🐍</button>
 <style id="fix-v30">
 /* === Тёмная тема: нижняя часть экрана (под коротким содержимым) тоже тёмная === */
 html.dark,html:has(body.dark){background:#171c23!important;background-image:none!important}
@@ -8247,10 +8278,10 @@ html body:not(.dark) #screen-mines .mx-bal i{display:grid!important;place-items:
   background:linear-gradient(145deg,#6ee7b7,#16a56d)!important;color:#fff!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
 html body:not(.dark) #screen-pvp .ia-top-title{flex:1;text-align:center;margin:0!important;font-size:15px!important;font-weight:800!important;color:#14284d!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
-<style id="tucha-v36-hub">
-/* Ice Arena: иконка на всю ширину, как баннер Мин (не растягивается и не режется) */
-html body #tab-games .hub-banner.hub-pvp-banner{width:100%!important;max-width:100%!important;margin:0 0 14px!important;display:block!important}
-html body #tab-games .hub-banner.hub-pvp-banner img{width:100%!important;max-width:100%!important;height:auto!important;margin:0!important;object-fit:contain!important}
+<style id="tucha-v37-hub">
+/* Ice Arena: тот же формат баннера, что у Мин — ширина 100%, фикс. пропорция, картинка кадрируется по центру без искажений */
+html body #tab-games .hub-banner.hub-pvp-banner{width:100%!important;max-width:100%!important;margin:0 0 14px!important;display:block!important;aspect-ratio:2138/735!important;overflow:hidden!important}
+html body #tab-games .hub-banner.hub-pvp-banner img{width:100%!important;max-width:100%!important;height:100%!important;margin:0!important;object-fit:cover!important;object-position:center!important}
 /* остальные игры крупнее: 2 в ряд, третья по центру такого же размера */
 html body #tab-games .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;justify-items:stretch}
 html body #tab-games .games-grid .game-card{border-radius:28px!important}
@@ -8292,13 +8323,16 @@ setTimeout(window.sndSync,800);
 })();
 
 </script>
-<style id="tucha-snow-v2">
-/* ===== Снег: лежит на кнопках и над балансом ===== */
-:root{--snow-cap:radial-gradient(ellipse 8px 7px at 9px 100%,#fff 0 96%,transparent 100%) 0 0/20px 100% repeat-x,radial-gradient(ellipse 5px 5px at 21px 100%,#eef8ff 0 96%,transparent 100%) 0 0/34px 70% repeat-x,linear-gradient(#fff,#fff) 0 100%/100% 4px no-repeat}
-html body .top-balance,html body .top-withdraw,html body .game-top-bar .balance,html body .ia-add,html body .ia-card,html body .ia-mini,html body nav#main-nav,html body .hub-hero.hub-banner,html body .game-card,html body .btn-crash-blue,html body .ia-confirm,html body .pv-go{position:relative}
+<style id="tucha-snow-v3">
+/* ===== Снег: лежит на кнопках и над балансом — гладкий сплошной сугроб ===== */
+:root{--snow-cap:
+  radial-gradient(ellipse 60% 100% at 22% 68%,#ffffff 58%,transparent 100%) 0 1px/26px 15px repeat-x,
+  radial-gradient(ellipse 48% 90% at 68% 74%,#eef8ff 55%,transparent 100%) 9px 3px/36px 13px repeat-x,
+  linear-gradient(#fff,#fff) 0 100%/100% 5px no-repeat}
+html body .top-balance,html body .top-withdraw,html body .game-top-bar .balance,html body .ia-add,html body .ia-card,html body .ia-mini,html body nav#main-nav,html body .hub-hero.hub-banner,html body .game-card,html body .btn-crash-blue,html body .ia-confirm,html body .pv-go,html body .mx-btn{position:relative}
 html body nav#main-nav{position:fixed!important}
-html body .top-balance::before,html body .top-withdraw::before,html body .game-top-bar .balance::before,html body .ia-add::before,html body .ia-card::before,html body .ia-mini::before,html body nav#main-nav::before,html body .btn-crash-blue::before,html body .ia-confirm::before,html body .pv-go::before{
-  content:"";position:absolute;left:8%;right:8%;top:-9px;height:13px;z-index:6;pointer-events:none;background:var(--snow-cap);filter:drop-shadow(0 1px 1px rgba(80,130,190,.5))}
+html body .top-balance::before,html body .top-withdraw::before,html body .game-top-bar .balance::before,html body .ia-add::before,html body .ia-card::before,html body .ia-mini::before,html body nav#main-nav::before,html body .btn-crash-blue::before,html body .ia-confirm::before,html body .pv-go::before,html body .mx-btn::before{
+  content:"";position:absolute;left:8%;right:8%;top:-9px;height:13px;z-index:6;pointer-events:none;background:var(--snow-cap);filter:blur(.6px) drop-shadow(0 1px 1px rgba(80,130,190,.5))}
 /* над балансом снега побольше и по центру, как сугроб */
 html body .top-balance::before,html body .game-top-bar .balance::before{left:4%;right:4%;top:-10px;height:15px}
 html body .top-balance,html body .game-top-bar .balance{overflow:visible!important}
@@ -8307,6 +8341,55 @@ html body .top-balance,html body .game-top-bar .balance{overflow:visible!importa
 html body .top-balance::after{content:"";position:absolute;left:18%;top:2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:26px -2px 0 -1px #fff,52px 1px 0 -1px #eaf6ff,70px -1px 0 -1px #fff;pointer-events:none;z-index:7;opacity:.9}
 html body.dark .top-balance::before,html body.dark .game-top-bar .balance::before,html body.dark .ia-add::before,html body.dark nav#main-nav::before{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
 @media(prefers-reduced-motion:reduce){#ny-snow{display:none!important}}
+</style>
+<style id="tucha-mines-boom-and-btn">
+/* ===== МИНЫ: взрыв на мине ===== */
+.mx-cell{overflow:visible!important}
+.mx-boom-flash{position:absolute;inset:-6px;border-radius:50%;z-index:5;pointer-events:none;
+  background:radial-gradient(circle,#fff7cc 0%,#ffcf4d 30%,#ff7a1a 55%,rgba(255,90,20,0) 78%);
+  animation:mxFlash .42s ease-out forwards}
+@keyframes mxFlash{0%{opacity:0;transform:scale(.2)}18%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.7)}}
+.mx-boom-ring{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;z-index:4;pointer-events:none;
+  border:3px solid rgba(255,140,40,.9);box-shadow:0 0 14px rgba(255,120,30,.7);
+  animation:mxBoomRing .6s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes mxBoomRing{0%{width:14px;height:14px;margin:-7px 0 0 -7px;opacity:1}100%{width:120%;height:120%;margin:-60% 0 0 -60%;opacity:0}}
+.mx-boom-part{position:absolute;left:50%;top:50%;width:var(--sz,5px);height:var(--sz,5px);margin:calc(var(--sz,5px) / -2) 0 0 calc(var(--sz,5px) / -2);
+  border-radius:50%;z-index:5;pointer-events:none;background:radial-gradient(circle,#fff6d6,#ffb13d 45%,#e8431c 80%);
+  box-shadow:0 0 6px rgba(255,120,30,.8);
+  animation:mxBoomPart .65s cubic-bezier(.15,.7,.3,1) forwards}
+.mx-boom-part.smoke{background:radial-gradient(circle,rgba(170,170,180,.85),rgba(90,90,100,.5) 60%,rgba(90,90,100,0) 85%);box-shadow:none}
+@keyframes mxBoomPart{0%{transform:translate(0,0) scale(1) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(var(--rot));opacity:0}}
+.mx-boom-part.smoke{animation-name:mxBoomSmoke}
+@keyframes mxBoomSmoke{0%{transform:translate(0,0) scale(.5) rotate(0);opacity:.85}100%{transform:translate(var(--dx),calc(var(--dy) - 18px)) scale(1.8) rotate(var(--rot));opacity:0}}
+@media(prefers-reduced-motion:reduce){.mx-boom-flash,.mx-boom-ring,.mx-boom-part{animation:none!important;display:none!important}}
+
+/* ===== МИНЫ: главная кнопка — чугунный люк под снегом ===== */
+html body .mx-btn,html body .mx-btn.green{
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255,255,255,.26), transparent 56%),
+    repeating-radial-gradient(circle at 50% 130%, rgba(0,0,0,.16) 0 2px, transparent 2px 11px),
+    linear-gradient(180deg,#8089a0,#454d60 55%,#1e222c)!important;
+  border:3px solid #10131a!important;
+  border-radius:20px!important;
+  color:#f5f7fb!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.65)!important;
+  box-shadow:
+    0 6px 0 #10131a,
+    0 14px 24px rgba(0,0,0,.4),
+    inset 0 2px 0 rgba(255,255,255,.22),
+    inset 0 -7px 11px rgba(0,0,0,.45)!important;
+}
+html body .mx-btn.green{
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255,255,255,.32), transparent 56%),
+    repeating-radial-gradient(circle at 50% 130%, rgba(0,50,20,.2) 0 2px, transparent 2px 11px),
+    linear-gradient(180deg,#3fe0a0,#0e9f63 55%,#065f3f)!important;
+  border-color:#043d28!important;
+  box-shadow:0 6px 0 #043d28,0 14px 24px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.38),inset 0 -7px 11px rgba(0,0,0,.3)!important;
+}
+html body .mx-btn:active{transform:translateY(4px)!important;box-shadow:0 1px 0 #10131a,0 4px 10px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.18)!important}
+html body .mx-btn.green:active{box-shadow:0 1px 0 #043d28,0 4px 10px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.25)!important}
+html body .mx-btn:disabled{opacity:.6!important}
 </style>
 </body>
 </html>
