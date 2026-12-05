@@ -8473,5 +8473,23 @@ body.dark #screen-mines.game-screen{background:linear-gradient(180deg,#14233d,#0
 @media(prefers-reduced-motion:reduce){.hz-lid,.hz-bird,.hz-bird svg{animation:none!important}}
 </style>
 
+<style id="tucha-snow-smooth">
+/* ===== Снег v4: гладкие округлые сугробы (SVG вместо рваных градиентов) ===== */
+:root{--snow-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16' viewBox='0 0 44 16'%3E%3Cg fill='%23bcd8f2'%3E%3Cellipse cx='11' cy='11.5' rx='11' ry='7'/%3E%3Cellipse cx='33' cy='11' rx='11' ry='9'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Cellipse cx='11' cy='10' rx='11' ry='7'/%3E%3Cellipse cx='33' cy='9.5' rx='11' ry='9'/%3E%3Crect x='0' y='10' width='44' height='6'/%3E%3C/g%3E%3C/svg%3E")}
+html body .top-balance::before,html body .top-withdraw::before,html body .game-top-bar .balance::before,html body .ia-add::before,html body .ia-card::before,html body .ia-mini::before,html body nav#main-nav::before,html body .btn-crash-blue::before,html body .ia-confirm::before,html body .pv-go::before,html body .mx-btn::before{
+  content:"";position:absolute;left:12px;right:12px;top:-11px;height:16px;z-index:6;pointer-events:none;
+  background:var(--snow-tile) repeat-x left bottom/auto 16px;
+  border-radius:12px 12px 0 0;filter:drop-shadow(0 1px 1px rgba(80,130,190,.4))}
+html body .top-balance::before,html body .game-top-bar .balance::before{left:8px;right:8px;top:-12px}
+html body .hub-hero::after,html body .game-card:not(.soon):not(.locked)::after{
+  content:"";position:absolute;left:10px;right:10px;top:-11px;height:16px;z-index:3;pointer-events:none;border-radius:12px 12px 0 0;
+  background:var(--snow-tile) repeat-x left bottom/auto 16px;filter:drop-shadow(0 2px 2px rgba(110,160,210,.35))}
+html body.dark .hub-hero::after,html body.dark .game-card:not(.soon):not(.locked)::after{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+/* кнопка Мин: сугроб из общего слоя, свои капли убираем */
+#screen-mines .mx-btn{overflow:visible!important;padding:18px 16px!important;background:linear-gradient(180deg,#5eaaf2,#2f6fd0)!important}
+#screen-mines .mx-btn.green{background:linear-gradient(180deg,#3ed6a0,#12a574)!important}
+#screen-mines .mx-btn::before{display:block!important}
+</style>
+
 </body>
 </html>
