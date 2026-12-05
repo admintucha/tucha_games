@@ -3485,7 +3485,7 @@ function updateBalanceUI() { document.querySelectorAll('.global-balance').forEac
 function getStartParam() { return String(tg?.initDataUnsafe?.start_param || ""); }
 // Мины работают через тот же Google Apps Script, что и баланс/остальные режимы.
 // Никакого отдельного Render URL, холодного старта или второго API.
-const MINES_URL = "https://ТВОЙ-СЕРВИС.onrender.com"; // <-- вставь адрес своего сервиса на Render
+const MINES_URL = "https://tucha-mines.onrender.com"; // <-- вставь адрес своего сервиса на Render
 async function minesPost(payload) {
     if (!/^https?:\/\//.test(MINES_URL) || MINES_URL.indexOf("ТВОЙ-СЕРВИС") >= 0) throw new Error("Не указан адрес сервера Мин (MINES_URL в index.html).");
     const body = JSON.stringify({ ...payload, initData: tg?.initData || "" });
