@@ -2912,7 +2912,7 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
 
         <div class="ia-help-card" id="ia-help" hidden>
             Каждый ставит, и его зона на арене занимает долю банка, равную доле ставки.
-            Против тебя всегда играет «Туча бот»: он сразу повторяет каждую твою ставку, поэтому раунд стартует сразу. Ставки от $0.20 до $1. Появляется шарик со стрелкой: стрелка быстро крутится, шарик летит туда, куда она показала,
+            Каждую 3-ю игру в арену заходит «Туча бот» со ставкой от $0.10 до $2.00. В остальных играх раунд стартует, когда ставят двое игроков. Ставки от $0.20 до $200. Появляется шарик со стрелкой: стрелка быстро крутится, шарик летит туда, куда она показала,
             рикошетит от стен и за 7 секунд постепенно останавливается в одной из зон. Владелец зоны забирает банк за вычетом комиссии.
             Шанс победы равен твоей доле в банке.
         </div>
@@ -2948,8 +2948,8 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
         <div class="ia-sheet">
             <div class="ia-sheet-h"><b>Сделать ставку</b><button onclick="iaCloseBet()" aria-label="Закрыть">✕</button></div>
             <input id="ia-bet-input" type="text" inputmode="decimal" value="0.20" oninput="pvUI()">
-            <div class="ia-quick"><button onclick="pvSet(0.2)">0.20</button><button onclick="pvSet(0.4)">0.40</button><button onclick="pvSet(0.6)">0.60</button><button onclick="pvSet(0.8)">0.80</button><button onclick="pvSet(1)">1.00</button></div>
-            <div class="ia-min">Ставка от $0.20 до $1.00 · «Туча бот» ставит столько же</div>
+            <div class="ia-quick"><button onclick="pvSet(0.2)">0.20</button><button onclick="pvSet(1)">1</button><button onclick="pvSet(5)">5</button><button onclick="pvSet(25)">25</button><button onclick="pvSet(100)">100</button><button onclick="pvSet(200)">MAX</button></div>
+            <div class="ia-min">Ставка от $0.20 до $200 · «Туча бот» заходит каждую 3-ю игру</div>
             <button class="ia-confirm" id="ia-go" onclick="pvBet()">ПОДТВЕРДИТЬ</button>
         </div>
     </div>
@@ -3485,20 +3485,20 @@ function closeGameScreen(gameId) {
 function isDBConnected() { return SCRIPT_URL && SCRIPT_URL.startsWith("http"); }
 function updateBalanceUI() { document.querySelectorAll('.global-balance').forEach(el => el.textContent = money(balance)); }
 function getStartParam() { return String(tg?.initDataUnsafe?.start_param || ""); }
-// Мины работают на отдельном сервере Render (деньги проходят через Google Apps Script).
-const MINES_URL = "https://tucha-mines.onrender.com";
+// Мины работают через тот же Google Apps Script, что и баланс/остальные режимы.
+// Никакого отдельного Render URL, холодного старта или второго API.
 async function minesPost(payload) {
-    return apiPost(payload, MINES_URL, 45000);   // 45 с: запас на «пробуждение» Render после простоя
+    return apiPost(payload);
 }
-async function apiPost(payload, url, timeoutMs) {
+async function apiPost(payload) {
     const body = JSON.stringify({ ...payload, initData: tg?.initData || "", userid: payload.userid || userId, username: payload.username || userName });
     // Повтор безопасен только для операций с request_id: сервер вернёт тот же результат, ставка не задвоится.
     const tries = payload.request_id ? 3 : 1;
     let lastErr;
     for (let a = 0; a < tries; a++) {
-        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), timeoutMs || 25000);
+        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 25000);
         try {
-            const response = await fetch(url || SCRIPT_URL, { method: "POST", body: body, signal: ctl.signal });
+            const response = await fetch(SCRIPT_URL, { method: "POST", body: body, signal: ctl.signal });
             const text = await response.text();
             let data; try { data = JSON.parse(text); } catch (e) { throw new Error("Сервер ответил не так, как ожидалось. Попробуй ещё раз."); }
             if (!data || typeof data !== "object") throw new Error("Сервер вернул пустой ответ.");
@@ -5680,7 +5680,7 @@ body .game-screen,body #screen-pvp{background-color:rgba(238,240,242,.90)!import
 
 <style id="ny26">
 /* ===== NEW YEAR 26: снег, гирлянда, полировка игр ===== */
-#ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998}
+#ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10001}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9997;
   box-shadow:inset 0 0 70px rgba(170,220,255,.38),inset 0 0 150px rgba(255,255,255,.22)}
 /* гирлянда под шапкой */
@@ -5754,7 +5754,7 @@ header::after{background:
   var cv=document.createElement("canvas");cv.id="ny-snow";document.body.appendChild(cv);
   var cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),fl=[],on=true,raf=0,last=0;
   function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.max(22,Math.min(55,Math.round(W/9)));if(reduce)n=14;
+    var n=Math.max(70,Math.min(150,Math.round(W/3)));if(reduce)n=14;
     while(fl.length<n)fl.push(mk(true));fl.length=n;}
   function mk(init){var r=.8+Math.random()*2.2;return{x:Math.random()*W,y:init?Math.random()*H:-6,r:r,v:.25+r*.28,ph:Math.random()*6.28,sw:.4+Math.random()*.9,o:.45+Math.random()*.5};}
   function tick(t){
@@ -6967,7 +6967,7 @@ html body.dark .games-header::before{content:"❄ ";color:#8fc4ff}html body.dark
   background:radial-gradient(circle at 12px 0,#ffffff 0 9px,transparent 10px) 0 0/24px 13px repeat-x,radial-gradient(circle at 26px 0,#eaf6ff 0 7px,transparent 8px) 0 0/38px 10px repeat-x}
 /* плавающие кнопки снега/музыки и сам снег не мешают играм */
 body:has(.game-screen.active) #ny-toggle,body:has(.game-screen.active) #ny-music{display:none!important}
-body:has(#screen-snake.active) #ny-snow{display:none!important}
+
 /* баннер Змейки: запасной вид, пока нет картинки snake.png */
 .hub-hero.hub-banner.snk-nobanner{background:linear-gradient(135deg,#14b86a,#0a6b45 60%,#0e3f5c)!important}
 .hub-hero.hub-banner.snk-nobanner::before{display:flex!important;content:"🐍  ЗМЕЙКА · лови яблоки, забирай $";position:absolute;inset:0;align-items:center;justify-content:center;color:#ffffff;font-weight:950;font-size:clamp(15px,4.6vw,22px);text-shadow:0 2px 8px rgba(0,0,0,.4);z-index:2}
@@ -7378,7 +7378,7 @@ bind();
   }
   function setBet(v) {
     const inp = $i("ia-bet-input"); if (!inp) return;
-    inp.value = money(clamp(v, 0.2, 1));
+    inp.value = money(clamp(v, 0.2, 200));
     renderPanel(); hapt("light");
   }
   function setBusy(v) {
@@ -7405,7 +7405,7 @@ bind();
     if (A.busy || !A.ready || !A.ws || A.ws.readyState !== 1) return;
     const a = getBet();
     if (!(a >= 0.2)) return status("Минимальная ставка — $0.20", "lose");
-    if (a > 1) return status("Максимум $1 за раунд", "lose");
+    if (a > 200) return status("Максимум $200 за раунд", "lose");
     if (a > balance) return status("Недостаточно средств", "lose");
     setBusy(true); iaCloseBet(); renderPanel(); hapt("medium");
     A.ws.send(JSON.stringify({type: "bet", amount: a}));
@@ -8248,9 +8248,9 @@ html body:not(.dark) #screen-mines .mx-bal i{display:grid!important;place-items:
 html body:not(.dark) #screen-pvp .ia-top-title{flex:1;text-align:center;margin:0!important;font-size:15px!important;font-weight:800!important;color:#14284d!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <style id="tucha-v36-hub">
-/* Ice Arena: иконка в натуральный размер картинки (по центру, не растягивается и не режется) */
-html body #tab-games .hub-banner.hub-pvp-banner{width:fit-content!important;max-width:100%!important;margin:0 auto 14px!important;display:block!important}
-html body #tab-games .hub-banner.hub-pvp-banner img{width:auto!important;max-width:100%!important;height:auto!important;margin:0 auto!important;object-fit:contain!important}
+/* Ice Arena: иконка на всю ширину, как баннер Мин (не растягивается и не режется) */
+html body #tab-games .hub-banner.hub-pvp-banner{width:100%!important;max-width:100%!important;margin:0 0 14px!important;display:block!important}
+html body #tab-games .hub-banner.hub-pvp-banner img{width:100%!important;max-width:100%!important;height:auto!important;margin:0!important;object-fit:contain!important}
 /* остальные игры крупнее: 2 в ряд, третья по центру такого же размера */
 html body #tab-games .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;justify-items:stretch}
 html body #tab-games .games-grid .game-card{border-radius:28px!important}
@@ -8292,5 +8292,21 @@ setTimeout(window.sndSync,800);
 })();
 
 </script>
+<style id="tucha-snow-v2">
+/* ===== Снег: лежит на кнопках и над балансом ===== */
+:root{--snow-cap:radial-gradient(ellipse 8px 7px at 9px 100%,#fff 0 96%,transparent 100%) 0 0/20px 100% repeat-x,radial-gradient(ellipse 5px 5px at 21px 100%,#eef8ff 0 96%,transparent 100%) 0 0/34px 70% repeat-x,linear-gradient(#fff,#fff) 0 100%/100% 4px no-repeat}
+html body .top-balance,html body .top-withdraw,html body .game-top-bar .balance,html body .ia-add,html body .ia-card,html body .ia-mini,html body nav#main-nav,html body .hub-hero.hub-banner,html body .game-card,html body .btn-crash-blue,html body .ia-confirm,html body .pv-go{position:relative}
+html body nav#main-nav{position:fixed!important}
+html body .top-balance::before,html body .top-withdraw::before,html body .game-top-bar .balance::before,html body .ia-add::before,html body .ia-card::before,html body .ia-mini::before,html body nav#main-nav::before,html body .btn-crash-blue::before,html body .ia-confirm::before,html body .pv-go::before{
+  content:"";position:absolute;left:8%;right:8%;top:-9px;height:13px;z-index:6;pointer-events:none;background:var(--snow-cap);filter:drop-shadow(0 1px 1px rgba(80,130,190,.5))}
+/* над балансом снега побольше и по центру, как сугроб */
+html body .top-balance::before,html body .game-top-bar .balance::before{left:4%;right:4%;top:-10px;height:15px}
+html body .top-balance,html body .game-top-bar .balance{overflow:visible!important}
+/* баннеры и карточки игр: сугроб уже внутри (hub-hero::after / game-card::after) */
+/* маленькие снежинки-капли, свисающие с сугроба на балансе */
+html body .top-balance::after{content:"";position:absolute;left:18%;top:2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:26px -2px 0 -1px #fff,52px 1px 0 -1px #eaf6ff,70px -1px 0 -1px #fff;pointer-events:none;z-index:7;opacity:.9}
+html body.dark .top-balance::before,html body.dark .game-top-bar .balance::before,html body.dark .ia-add::before,html body.dark nav#main-nav::before{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+@media(prefers-reduced-motion:reduce){#ny-snow{display:none!important}}
+</style>
 </body>
 </html>
