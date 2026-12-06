@@ -2965,17 +2965,16 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
             <div class="mw-arcwrap">
                 <div class="mw-arc"><div id="mw-wheel" class="mw-wheel"></div></div>
                 <div id="mw-ptr" class="mw-ptr"></div>
+                <div id="mw-pop" class="mw-pop">
+                    <div class="mw-pslot"><div class="mw-pview"><div id="mw-tstrip" class="mw-xstrip"></div></div></div>
+                    <div class="mw-pslot"><div class="mw-pview"><div id="mw-xstrip" class="mw-xstrip"></div></div></div>
+                </div>
             </div>
             <div id="mw-bars" class="mw-bars"></div>
             <div id="mw-center" class="mw-center">
-                <div id="mw-pop" class="mw-pop">
-                    <div class="mw-pslot"><b id="mw-psec" class="mw-psec q">?</b></div>
-                    <div class="mw-pslot"><div class="mw-pview"><div id="mw-xstrip" class="mw-xstrip"></div></div></div>
-                </div>
                 <div id="mw-big" class="mw-big">—</div>
                 <div id="mw-sub" class="mw-sub">Подключаемся…</div>
             </div>
-            <div id="mw-prog" class="mw-prog"><i id="mw-progbar"></i></div>
         </div>
         <div class="mw-panel">
             <div class="mw-lab">СТАВКА</div>
@@ -2992,7 +2991,7 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
         </div>
         <div id="mw-cells" class="mw-cells"></div>
         <div id="mw-msg" class="mw-msg"></div>
-        <div class="mw-hint">Ставь на сектор · колесо выбирает сектор, доп. колесо — множитель x2–x10, x1 (без множителя) или «—» (проигрыш) · на сектор до $10 · итог до x50</div>
+        <div class="mw-hint">Колесо выбирает сектор, доп. рулетка — множитель x2–x10 или «—» (без множителя, ставка множится только на сектор) · до $10 на сектор · итог до x50</div>
     </div>
     <div id="mw-toast"></div>
 </div>
@@ -8888,119 +8887,102 @@ if(rst&&wrap){
 </script>
 
 <style id="mw-style">
-/* ===== МЕГА КОЛЕСО ===== */
-body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6 45%,#1b4fa8 100%)!important;color:#fff!important;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif}
+/* ===== МЕГА КОЛЕСО (тёмный полноэкранный вид) ===== */
+html body #screen-mw.game-screen{background:radial-gradient(120% 60% at 50% 0%,#141a2a 0%,#0a0d15 55%,#07090e 100%)!important;color:#fff!important;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif}
 #screen-mw *{box-sizing:border-box}
-#screen-mw .mw-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(12,48,112,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.16)}
-#screen-mw .mw-back{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff!important;font:800 14px Montserrat,system-ui,sans-serif;border-radius:12px;padding:8px 12px;cursor:pointer}
-#screen-mw .mw-bal{display:flex;align-items:center;gap:5px;background:#fff!important;color:#14284d!important;font:900 15px Montserrat,system-ui,sans-serif;border-radius:20px;padding:7px 13px;box-shadow:0 4px 12px rgba(8,30,80,.25);cursor:pointer}
-#screen-mw .mw-bal i{font-style:normal;color:#2a8c5a}
-#screen-mw .mw-bal span{color:#14284d!important}
-#screen-mw .mw-wrap{width:100%;max-width:520px;margin:0 auto;padding:12px 12px 44px}
-#screen-mw .mw-stage{position:relative;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,#14479a 0%,#0c2f6e 55%,#081f4c 100%);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 28px rgba(7,28,76,.45),inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden;padding:6px 0 12px}
-#screen-mw .mw-arcwrap{position:relative;height:100px}
-#screen-mw .mw-arc{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 50% 150% at 50% 0%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 50% 150% at 50% 0%,#000 52%,transparent 100%)}
-#screen-mw .mw-wheel{position:absolute;left:50%;top:350px;width:0;height:0;transform-origin:0 0;will-change:transform}
-#screen-mw .mw-t{position:absolute;width:60px;height:34px;left:-30px;top:-347px;transform-origin:30px 347px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:italic 900 16px/1 Montserrat,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -3px 0 rgba(0,0,0,.2),0 2px 5px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.22);transition:filter .5s ease,box-shadow .5s ease,opacity .5s ease}
-#screen-mw .t2{background:linear-gradient(180deg,#5cc0ff,#1f80e8)}
-#screen-mw .t3{background:linear-gradient(180deg,#ffc650,#ee8a14)}
-#screen-mw .t5{background:linear-gradient(180deg,#5de070,#22a448)}
-#screen-mw .t50{background:linear-gradient(180deg,#f2566f,#bd1f42)}
-#screen-mw .mw-t.win{filter:brightness(1.28);box-shadow:0 0 0 2px #fff,0 0 16px 5px rgba(255,255,255,.65)}
-#screen-mw .mw-t.lost{filter:grayscale(.85) brightness(.75);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
-#screen-mw .mw-ptr{position:absolute;left:50%;top:41px;margin-left:-8px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:12px solid currentColor;color:#fff;transition:color .5s ease;filter:drop-shadow(0 0 5px currentColor);transform-origin:50% 100%}
-#screen-mw .mw-ptr.tick{animation:mwTick .13s ease-out}
+#screen-mw .mw-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:8px 14px 8px}
+#screen-mw .mw-back{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;color:#fff!important;font:800 13px Montserrat,system-ui,sans-serif;border-radius:12px;padding:8px 12px;cursor:pointer}
+#screen-mw .mw-bal{display:flex;align-items:center;gap:5px;background:#151a26!important;border:1px solid rgba(255,255,255,.1);color:#fff!important;font:900 14px Montserrat,system-ui,sans-serif;border-radius:20px;padding:7px 13px;cursor:pointer}
+#screen-mw .mw-bal i{font-style:normal;color:#4fdc68}
+#screen-mw .mw-bal span{color:#fff!important}
+#screen-mw .mw-wrap{width:100%;max-width:560px;margin:0 auto;padding:0 12px calc(36px + env(safe-area-inset-bottom))}
+#screen-mw .mw-stage{position:relative;margin:0 -12px 0;padding:0 0 10px;overflow:hidden}
+#screen-mw .mw-arcwrap{position:relative;height:122px}
+#screen-mw .mw-arc{position:absolute;left:0;right:0;top:0;height:118px;overflow:hidden}
+#screen-mw .mw-wheel{position:absolute;left:50%;top:457px;width:0;height:0;transform-origin:0 0;will-change:transform}
+#screen-mw .mw-t{position:absolute;height:38px;top:-447px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:italic 900 16px/1 Montserrat,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -3px 0 rgba(0,0,0,.22),0 3px 6px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
+#screen-mw .t2{background:linear-gradient(180deg,#52b4ff,#1d63d6)}
+#screen-mw .t3{background:linear-gradient(180deg,#ffc04a,#e4780f)}
+#screen-mw .t5{background:linear-gradient(180deg,#58e374,#16984a)}
+#screen-mw .t50{background:linear-gradient(180deg,#ff5f78,#be1b3f)}
+#screen-mw .mw-t.win{filter:brightness(1.3);box-shadow:0 0 0 2px #fff,0 0 16px 5px rgba(255,255,255,.55)}
+#screen-mw .mw-t.lost{filter:grayscale(.85) brightness(.7)}
+#screen-mw .mw-ptr{position:absolute;left:50%;top:52px;margin-left:-8px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:12px solid currentColor;color:#e8ecf4;transition:color .25s ease;filter:drop-shadow(0 0 5px currentColor);transform-origin:50% 100%;z-index:3}
+#screen-mw .mw-ptr.tick{animation:mwTick .12s ease-out}
 @keyframes mwTick{0%{transform:rotate(0)}35%{transform:rotate(-16deg)}100%{transform:rotate(0)}}
-#screen-mw .mw-center{position:relative;height:70px;text-align:center}
-#screen-mw .mw-big{font:900 36px/1.1 Montserrat,system-ui,sans-serif;color:#fff;padding-top:8px;letter-spacing:-.5px;transition:color .4s ease}
-#screen-mw .mw-sub{font:700 11px/1.3 Montserrat,system-ui,sans-serif;color:#a9c6f2;margin-top:2px;padding:0 10px}
-#screen-mw .mw-big.sm{font-size:22px;padding-top:16px}
-#screen-mw .mw-big.gold{color:#ffcf4a;text-shadow:0 0 18px rgba(255,200,60,.45)}
-#screen-mw .mw-big.c2{color:#6cc6ff}#screen-mw .mw-big.c3{color:#ffbf45}#screen-mw .mw-big.c5{color:#5ee27a}#screen-mw .mw-big.c50{color:#ff6a85}#screen-mw .mw-big.c0{color:#ff8da0}
-#screen-mw .mw-sub b{color:#5ee2a0}
-#screen-mw .mw-big.pop,#screen-mw .mw-sub.pop{animation:mwPop .38s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes mwPop{0%{opacity:0;transform:translateY(7px) scale(.94)}100%{opacity:1;transform:none}}
-#screen-mw .mw-prog{height:4px;margin:2px 18px 0;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;transition:opacity .5s ease}
-#screen-mw .mw-prog.off{opacity:0}
-#screen-mw .mw-prog i{display:block;height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#ffcf4a,#ff9d2e);border-radius:2px;will-change:transform}
+#screen-mw .mw-bars{display:flex;justify-content:center;align-items:flex-end;gap:3px;height:28px;margin:0 14px;overflow:hidden}
+#screen-mw .mw-b{flex:0 1 5px;min-width:2px;border-radius:2px;transform-origin:50% 100%}
+#screen-mw .mw-b.lost{opacity:.4}
+#screen-mw .mw-b.new{animation:mwGrow .6s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes mwGrow{0%{transform:scaleY(0);opacity:0}100%{transform:scaleY(1);opacity:1}}
+#screen-mw .mw-center{position:relative;height:78px;margin-top:4px;text-align:center}
+#screen-mw .mw-center.hold .mw-big,#screen-mw .mw-center.hold .mw-sub{opacity:0}
+#screen-mw .mw-big{font:900 44px/1.1 Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.5px;transition:color .3s ease}
+#screen-mw .mw-sub{font:700 12px/1.3 Montserrat,system-ui,sans-serif;color:#7d8798;margin-top:2px;padding:0 10px}
+#screen-mw .mw-sub b{color:#5ee2a0}
+#screen-mw .mw-big.gold{color:#ffc83d;text-shadow:0 0 20px rgba(255,190,50,.5);font-size:38px}
+#screen-mw .mw-big.c2{color:#5cb8ff}#screen-mw .mw-big.c3{color:#ffb73a}#screen-mw .mw-big.c5{color:#4fe06c}#screen-mw .mw-big.c50{color:#ff5f78}#screen-mw .mw-big.c0{color:#ff7d92}
+#screen-mw .mw-big.pop,#screen-mw .mw-sub.pop{animation:mwPop .38s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes mwPop{0%{opacity:0;transform:translateY(7px) scale(.92)}100%{opacity:1;transform:none}}
+/* доп. рулетка: маленькое окошко с двумя быстрыми барабанами */
+#screen-mw .mw-pop{position:absolute;left:50%;top:68px;width:196px;height:52px;margin-left:-98px;display:flex;border-radius:15px;background:linear-gradient(180deg,#0b0f1a,#04060b);border:2px solid #d9a93f;box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 16px rgba(217,169,63,.3),inset 0 0 12px rgba(0,0,0,.7);opacity:0;transform:scale(.6) translateY(-8px);pointer-events:none;z-index:4;overflow:hidden;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.9,.3,1.25),border-color .3s,box-shadow .3s}
+#screen-mw .mw-pop.on{opacity:1;transform:none}
+#screen-mw .mw-pop.win{border-color:#5ee27a;box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 20px rgba(94,226,122,.55),inset 0 0 12px rgba(0,0,0,.7)}
+#screen-mw .mw-pop.lose{border-color:#ff5f78;box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 18px rgba(255,95,120,.45),inset 0 0 12px rgba(0,0,0,.7)}
+#screen-mw .mw-pslot{flex:1;position:relative;overflow:hidden}
+#screen-mw .mw-pslot+.mw-pslot{border-left:2px solid rgba(217,169,63,.7)}
+#screen-mw .mw-pview{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+#screen-mw .mw-xstrip{position:absolute;left:0;right:0;top:50%;display:flex;flex-direction:column;will-change:transform}
+#screen-mw .mw-xi{flex:none;height:40px;display:flex;align-items:center;justify-content:center}
+#screen-mw .mw-xi b{width:68px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:italic 900 17px/1 Montserrat,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.22);transition:transform .35s cubic-bezier(.2,.9,.3,1.3),filter .35s ease}
+#screen-mw .mw-xi .x0{background:linear-gradient(180deg,#d2415a,#8f1a31);font-style:normal;font-size:19px}
+#screen-mw .mw-xi .x1{background:linear-gradient(180deg,#2b3347,#1a2031);color:#9aa6bf;font-style:normal;font-size:22px;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#screen-mw .mw-xi .xm{background:linear-gradient(180deg,#ffd66b,#e8901c)}
+#screen-mw .mw-xi .xm.hi{background:linear-gradient(180deg,#c28bff,#7a3fd8)}
+#screen-mw .mw-xi b.hit{transform:scale(1.08);filter:brightness(1.2)}
 #screen-mw .mw-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 #screen-mw .mw-fx s{position:absolute;left:50%;top:150px;width:7px;height:11px;border-radius:2px;opacity:0;animation:mwFx 1.3s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes mwFx{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
-#screen-mw .mw-panel{margin-top:10px;background:rgba(9,38,95,.78);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:10px 12px;box-shadow:0 6px 18px rgba(7,28,76,.3)}
-#screen-mw .mw-lab{font:800 10px/1 Montserrat,system-ui,sans-serif;letter-spacing:.8px;color:#8fb3ea}
+/* ставка */
+#screen-mw .mw-panel{margin-top:8px;background:#0f131c;border:1px solid #1b2230;border-radius:16px;padding:10px 12px}
+#screen-mw .mw-lab{font:800 10px/1 Montserrat,system-ui,sans-serif;letter-spacing:.8px;color:#667085}
 #screen-mw .mw-row{display:flex;align-items:center;gap:8px;margin-top:7px}
-#screen-mw .mw-sq{width:36px;height:34px;flex:none;border-radius:10px;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;font:900 20px/1 Montserrat,system-ui,sans-serif;cursor:pointer;padding:0}
-#screen-mw .mw-sq:active{transform:scale(.94)}
+#screen-mw .mw-sq{width:36px;height:34px;flex:none;border-radius:10px;background:#171c28!important;border:1px solid #232b3c!important;color:#fff!important;font:900 20px/1 Montserrat,system-ui,sans-serif;cursor:pointer;padding:0}
+#screen-mw .mw-sq:active,#screen-mw .mw-chips button:active{transform:scale(.94)}
 #screen-mw .mw-in{flex:1;min-width:0;text-align:center;background:transparent!important;border:0!important;outline:0;color:#fff!important;font:900 20px/1 Montserrat,system-ui,sans-serif;padding:4px 0;-webkit-appearance:none;appearance:none}
 #screen-mw .mw-chips{display:flex;gap:8px;margin-top:8px}
-#screen-mw .mw-chips button{flex:1;height:36px;border-radius:11px;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.2)!important;color:#d6e6ff!important;font:900 12px Montserrat,system-ui,sans-serif;cursor:pointer}
-#screen-mw .mw-chips button:active{transform:scale(.96)}
-#screen-mw .mw-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+#screen-mw .mw-chips button{flex:1;height:36px;border-radius:11px;background:#131824!important;border:1px solid #1f2736!important;color:#aab6cc!important;font:900 12px Montserrat,system-ui,sans-serif;cursor:pointer}
+#screen-mw .mw-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 #screen-mw .mw-col{min-width:0}
-#screen-mw .mw-cell{position:relative;width:100%;height:52px;border-radius:15px;border:1px solid rgba(255,255,255,.3)!important;color:#fff!important;font:italic 900 19px/1 Montserrat,system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.2),0 5px 12px rgba(5,24,70,.4);cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.2),filter .5s ease,box-shadow .5s ease;padding:0}
+#screen-mw .mw-cell{position:relative;width:100%;height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;font:italic 900 21px/1 Montserrat,system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -4px 0 rgba(0,0,0,.2),0 5px 12px rgba(0,0,0,.45);cursor:pointer;transition:transform .2s ease,filter .3s ease,box-shadow .3s ease}
 #screen-mw .mw-cell:active{transform:scale(.95)}
-#screen-mw .mw-col.dim .mw-cell{filter:brightness(.5) saturate(.7);pointer-events:none}
-#screen-mw .mw-col.off .mw-cell{pointer-events:none}
-#screen-mw .mw-col.pick .mw-cell{filter:none;pointer-events:none;transform:scale(1.03);box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 14px 2px rgba(255,255,255,.35)}
-#screen-mw .mw-col.win .mw-cell{filter:none;transform:scale(1.05);box-shadow:0 0 0 3px #fff,0 0 22px 6px rgba(255,255,255,.6)}
-#screen-mw .mw-mine{position:absolute;top:-8px;right:-4px;display:none;background:#fff;color:#0a2a63;font:900 10px/1 Montserrat,system-ui,sans-serif;border-radius:9px;padding:3px 6px;font-style:normal;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#screen-mw .mw-col.dim .mw-cell{filter:brightness(.45) saturate(.7);pointer-events:none}
+#screen-mw .mw-col.pick .mw-cell{filter:none;pointer-events:none;transform:scale(1.03);box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 14px 2px rgba(255,255,255,.3)}
+#screen-mw .mw-col.win .mw-cell{filter:none;transform:scale(1.05);box-shadow:0 0 0 2px #fff,0 0 22px 6px rgba(255,255,255,.5)}
+#screen-mw .mw-mine{position:absolute;top:-8px;right:-4px;display:none;background:#fff;color:#0a1020;font:900 10px/1 Montserrat,system-ui,sans-serif;border-radius:9px;padding:3px 6px;font-style:normal;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 #screen-mw .mw-mine.on{display:block}
-#screen-mw .mw-tot{margin-top:6px;text-align:center;font:800 10px/1.2 Montserrat,system-ui,sans-serif;color:#a9c6f2;min-height:12px}
+#screen-mw .mw-tot{margin-top:6px;text-align:center;font:800 10px/1.2 Montserrat,system-ui,sans-serif;color:#7d8798;min-height:12px}
 #screen-mw .mw-list{margin-top:4px;display:flex;flex-direction:column;gap:3px}
-#screen-mw .mw-p{display:flex;align-items:center;gap:4px;padding:3px 4px;border-radius:9px;background:rgba(255,255,255,.08);font:700 10px/1 Montserrat,system-ui,sans-serif;color:#e6f0ff;min-width:0}
-#screen-mw .mw-p.me{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+#screen-mw .mw-p{display:flex;align-items:center;gap:4px;padding:3px 4px;border-radius:9px;background:#10151f;font:700 10px/1 Montserrat,system-ui,sans-serif;color:#d5deee;min-width:0}
+#screen-mw .mw-p.me{background:#1b2436;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 #screen-mw .mw-av{flex:none;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 9px/1 Montserrat,system-ui,sans-serif;color:#fff;overflow:hidden;background-size:cover;background-position:center}
 #screen-mw .mw-pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #screen-mw .mw-p b{flex:none;font-weight:900;color:#fff}
-#screen-mw .mw-more{text-align:center;font:700 10px/1 Montserrat,system-ui,sans-serif;color:#8fb3ea;padding:2px}
-#screen-mw .mw-msg{margin-top:10px;text-align:center;font:700 11px/1.35 Montserrat,system-ui,sans-serif;color:#ffd7dd;min-height:14px}
-#screen-mw .mw-hint{margin-top:6px;text-align:center;font:700 10px/1.4 Montserrat,system-ui,sans-serif;color:rgba(255,255,255,.65)}
-#mw-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:400;max-width:88vw;background:rgba(9,30,76,.96);color:#fff;font:800 13px/1.35 Montserrat,system-ui,sans-serif;padding:10px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+#screen-mw .mw-more{text-align:center;font:700 10px/1 Montserrat,system-ui,sans-serif;color:#667085;padding:2px}
+#screen-mw .mw-msg{margin-top:10px;text-align:center;font:700 11px/1.35 Montserrat,system-ui,sans-serif;color:#ff9aaa;min-height:14px}
+#screen-mw .mw-hint{margin-top:6px;text-align:center;font:700 10px/1.4 Montserrat,system-ui,sans-serif;color:#566074}
+#mw-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:400;max-width:88vw;background:rgba(14,18,28,.97);color:#fff;font:800 13px/1.35 Montserrat,system-ui,sans-serif;padding:10px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
 #mw-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* --- v2: крупное колесо на всю ширину, мини-окно доп. колеса, история-полоски --- */
-#screen-mw .mw-stage{margin:-12px -12px 0;border-radius:0 0 24px 24px;border-left:0;border-right:0;padding:0 0 12px}
-#screen-mw .mw-arcwrap{height:114px}
-#screen-mw .mw-arc{-webkit-mask-image:none;mask-image:none}
-#screen-mw .mw-wheel{top:374px}
-#screen-mw .mw-t{height:48px;top:-364px;border-radius:14px;font-size:21px}
-#screen-mw .mw-ptr{top:66px}
-#screen-mw .mw-bars{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:36px;margin:2px 14px 0;overflow:hidden}
-#screen-mw .mw-b{flex:0 1 7px;min-width:3px;border-radius:3px 3px 2px 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);transform-origin:50% 100%}
-#screen-mw .mw-b.lost{opacity:.38}
-#screen-mw .mw-b.new{animation:mwGrow .6s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 0 8px 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.4)}
-#screen-mw .mw-center{height:74px;margin-top:6px}
-#screen-mw .mw-center.hold .mw-big,#screen-mw .mw-center.hold .mw-sub{visibility:hidden}
-#screen-mw .mw-pop{position:absolute;left:50%;top:5px;width:212px;height:64px;margin-left:-106px;display:flex;border-radius:17px;background:linear-gradient(180deg,#0c2250,#050f2c);border:2px solid #e8b44a;box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 18px rgba(232,180,74,.35),inset 0 0 14px rgba(0,0,0,.6);opacity:0;transform:scale(.55) translateY(-8px);pointer-events:none;z-index:4;overflow:hidden;transition:opacity .2s ease,transform .34s cubic-bezier(.2,.9,.3,1.25),border-color .4s ease,box-shadow .4s ease}
-#screen-mw .mw-pop.on{opacity:1;transform:none}
-#screen-mw .mw-pop.win{border-color:#5ee27a;box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 22px rgba(94,226,122,.55),inset 0 0 14px rgba(0,0,0,.6)}
-#screen-mw .mw-pop.lose{border-color:#8fa0c0;box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 0 14px rgba(0,0,0,.6)}
-#screen-mw .mw-pslot{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#screen-mw .mw-pslot+.mw-pslot{border-left:2px solid rgba(232,180,74,.65)}
-#screen-mw .mw-psec{width:78px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:italic 900 20px/1 Montserrat,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.2);transition:filter .4s ease}
-#screen-mw .mw-psec.q{background:rgba(255,255,255,.08);color:#6d7fa6;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);animation:mwQ .7s ease-in-out infinite alternate}
-#screen-mw .mw-psec.gray{filter:grayscale(.85) brightness(.7)}
-@keyframes mwQ{from{opacity:.45}to{opacity:1}}
-#screen-mw .mw-pview{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent)}
-#screen-mw .mw-xstrip{position:absolute;left:0;right:0;top:50%;display:flex;flex-direction:column;will-change:transform}
-#screen-mw .mw-xi{flex:none;height:44px;display:flex;align-items:center;justify-content:center}
-#screen-mw .mw-xi b{width:78px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:italic 900 19px/1 Montserrat,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.9,.3,1.3),filter .45s ease}
-#screen-mw .mw-xi .x0{background:linear-gradient(180deg,#2a3a60,#18233f);color:#9fb0d4;font-style:normal;font-size:24px;text-shadow:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-#screen-mw .mw-xi .x1{background:linear-gradient(180deg,#3d5f9c,#27447a);color:#cfe0ff;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.2)}
-#screen-mw .mw-xi .xm{background:linear-gradient(180deg,#ffd66b,#e8901c);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2)}
-#screen-mw .mw-xi .xm.hi{background:linear-gradient(180deg,#c28bff,#7a3fd8)}
-#screen-mw .mw-xi b.hit{transform:scale(1.1);filter:brightness(1.2)}
 </style>
 
 <script id="mw-script">
 /* ===== МЕГА КОЛЕСО: клиент ===== */
 (function () {
-    const R = 340, HH = 24;              // радиус колеса и половина высоты плитки, px (CSS: top:-(R+HH) = -364px, .mw-wheel top = 374px)
-    const PAD = 6;                       // запас ячеек по краям ленты доп. колеса (бесшовный круг)
-    const XH = 44;                       // высота ячейки доп. колеса, px (вертикальная лента в мини-окне)
+    const R = 428, HH = 19;              // радиус колеса и половина высоты плитки, px (CSS: top:-(R+HH) = -364px, .mw-wheel top = 374px)
+    const PAD = 6, TT = 38, HOLD = 1700, XPOW = 3;                       // запас ячеек по краям ленты доп. колеса (бесшовный круг)
+    const XH = 40;                       // высота ячейки доп. колеса, px (вертикальная лента в мини-окне)
     let cfg = null, st = null, off = 0, open = false, raf = 0, pollT = 0, built = false;
-    let curId = null, pend = {}, tiles = [], N = 32, STEP = 360 / 32, M = 30, strip = null;
+    let curId = null, pend = {}, tiles = [], N = 64, STEP = 360 / 64, M = 30, strip = null, tstrip = null;
     let lastDone = null, lastRes = null, sig = {}, txt = {}, tTimer = 0;
     let tileState = "", hitFor = null, hitEls = [], fxFor = null;
     let lastTick = null, lastTickT = 0, lastPm = 0, lastN = 0, spd = 0, heldPrev = false;
@@ -9032,10 +9014,14 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
     }
 
     // ---------- построение ----------
+    function strips(host, arr, mk) {
+        let h = ""; const L = arr.length;
+        for (let j = 0; j < L + PAD * 2; j++) h += '<div class="mw-xi">' + mk(arr[(((j - PAD) % L) + L) % L]) + '</div>';
+        host.innerHTML = h;
+    }
     function build() {
         N = cfg.wheel.length; STEP = 360 / N; M = cfg.reel.length;
-        // главное колесо: только выигрышные сектора, ширина плитки подгоняется под число секторов
-        const W = Math.max(30, Math.floor(2 * Math.PI * R * STEP / 360) - 6);
+        const W = Math.max(24, Math.floor(2 * Math.PI * R * STEP / 360) - 4);
         const w = el("mw-wheel"); w.innerHTML = ""; tiles = [];
         cfg.wheel.forEach((t, i) => {
             const d = document.createElement("div");
@@ -9044,13 +9030,9 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
             d.style.transform = "rotate(" + (i * STEP).toFixed(3) + "deg)";
             w.appendChild(d); tiles.push(d);
         });
-        // доп. колесо: бесшовная лента (хвост повторяет начало, голова — конец)
-        strip = el("mw-xstrip"); let h = "";
-        for (let j = 0; j < M + PAD * 2; j++) {
-            const v = cfg.reel[(((j - PAD) % M) + M) % M];
-            h += '<div class="mw-xi"><b class="' + (v === 0 ? "x0" : v === 1 ? "x1" : "xm" + (v >= 7 ? " hi" : "")) + '">' + (v === 0 ? "—" : "x" + v) + '</b></div>';
-        }
-        strip.innerHTML = h;
+        tstrip = el("mw-tstrip"); strip = el("mw-xstrip");
+        strips(tstrip, cfg.wheel, t => '<b class="' + TYPE_CLS[t] + '">x' + t + '</b>');
+        strips(strip, cfg.reel, v => v === 0 ? '<b class="x0">\u2715</b>' : v === 1 ? '<b class="x1">\u2014</b>' : '<b class="xm' + (v >= 7 ? " hi" : "") + '">x' + v + '</b>');
         const c = el("mw-cells"); c.innerHTML = "";
         cfg.cells.forEach(x => {
             const col = document.createElement("div"); col.className = "mw-col"; col.id = "mw-col" + x;
@@ -9102,13 +9084,13 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
     function clearHit() { hitEls.forEach(e => e.classList.remove("hit")); hitEls = []; hitFor = null; }
     function markHit(r) {
         if (hitFor === r.id) return; hitFor = r.id;
-        const idx = ((Math.round(r.x.pe) % M) + M) % M;
-        [PAD + idx, PAD + idx + M].forEach(j => { const e = strip.children[j]; if (e) { const b = e.firstChild; b.classList.add("hit"); hitEls.push(b); } });
+        const a = r.seg, b = ((Math.round(r.x.pe) % M) + M) % M;
+        [[tstrip, a, N], [strip, b, M]].forEach(p => [PAD + p[1], PAD + p[1] + p[2]].forEach(j => { const e = p[0].children[j]; if (e) { const x = e.firstChild; x.classList.add("hit"); hitEls.push(x); } }));
     }
     function roundReset() {
         pend = {}; txt = {}; sig = {};
         tileState = ""; setTile("", -1); clearHit(); lastTick = null; spd = 0;
-        el("mw-ptr").style.color = "#fff";
+        el("mw-ptr").style.color = "#e8ecf4";
     }
 
     function burst() {
@@ -9120,85 +9102,85 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
         }
     }
 
+    // доп. рулетка: быстрый разгон и резкое торможение (≈1.8 с), позиции считаются по данным сервера
+    function xPos(n) {
+        const r = st.round, T = r.x.dur, q = Math.max(0, Math.min(1, (n - r.betEnd) / T)), e = 1 - Math.pow(1 - q, XPOW);
+        return { x: r.x.ps + (r.x.pe - r.x.ps) * e, t: r.seg - TT * (1 - e), q: q, v: (r.x.pe - r.x.ps) * XPOW * Math.pow(1 - q, XPOW - 1) / (T / 1000) };
+    }
     // ---------- кадр ----------
     function frame() {
         if (!open) return;
         raf = requestAnimationFrame(frame);
         if (!st || !built) return;
         const n = now(), r = st.round, ph = phase();
-        const pm = trackPos(r.m, n), px = trackPos(r.x, n);
+        const pm = trackPos(r.m, n);
         el("mw-wheel").style.transform = "rotate(" + (-(((pm % N) + N) % N) * STEP).toFixed(3) + "deg)";
-        strip.style.transform = "translate3d(0," + (-(PAD + (((px % M) + M) % M) + 0.5) * XH).toFixed(2) + "px,0)";
 
         const have = r.m.pe !== undefined;
         const mainStopped = have && n >= r.betEnd + r.m.dur;
-        const xStopped = have && n >= r.spinEnd;
         const extra = r.extra;
+        const done = ph === "result" || ph === "next";
         const mult = !have ? 0 : (r.mult !== undefined ? r.mult : (extra === 0 ? 0 : Math.min(cfg.max_mult, r.type * extra)));
 
-        // «тики» указателя, пока колесо крутится
+        // барабаны доп. рулетки
+        let xStopped = false, popOn = false;
+        if (have) {
+            const p = xPos(n); xStopped = p.q >= 1;
+            const mod = (v, L) => ((v % L) + L) % L;
+            tstrip.style.transform = "translate3d(0," + (-(PAD + mod(p.t, N) + 0.5) * XH).toFixed(2) + "px,0)";
+            strip.style.transform = "translate3d(0," + (-(PAD + mod(p.x, M) + 0.5) * XH).toFixed(2) + "px,0)";
+            const bl = xStopped ? "none" : "blur(" + Math.min(3.2, p.v / 45).toFixed(2) + "px)";
+            if (txt.bl !== bl) { txt.bl = bl; tstrip.style.filter = bl; strip.style.filter = bl; }
+            popOn = n >= r.betEnd && n < r.betEnd + r.x.dur + HOLD;
+        }
+        let xc = "mw-pop" + (popOn ? " on" : "");
+        if (xStopped) xc += extra === 0 ? " lose" : (extra > 1 ? " win" : "");
+        setCls("mw-pop", xc);
+        if (xStopped) markHit(r);
+        setCls("mw-center", "mw-center" + (popOn ? " hold" : ""));
+        if (heldPrev && !popOn) { pop("mw-big"); pop("mw-sub"); }
+        heldPrev = popOn;
+
+        // указатель: белый на ставках, во время вращения цвет плитки под ним; «тики»
+        const ti = Math.floor(pm + 0.5);
         if (n > lastN) spd = Math.abs(pm - lastPm) / ((n - lastN) / 1000);
         lastPm = pm; lastN = n;
-        const ti = Math.floor(pm + 0.5);
-        if (ph === "spin" && !mainStopped && lastTick !== null && ti !== lastTick && n - lastTickT >= 75 && spd < 30) {
+        if (ph === "spin" && !mainStopped && lastTick !== null && ti !== lastTick && n - lastTickT >= 75 && spd < 14) {
             const p = el("mw-ptr"); p.classList.remove("tick"); void p.offsetWidth; p.classList.add("tick");
             haptic("light"); lastTickT = n;
         }
         lastTick = ti;
-
-        // главное колесо: подсветка выпавшего сектора, указатель
         if (mainStopped) {
-            const lost = (ph === "result" || ph === "next") && extra === 0;
+            const lost = done && extra === 0;
             setTile(lost ? "lost" : "win", r.seg);
             el("mw-ptr").style.color = lost ? "#8fa0c0" : PTR[r.type];
-        } else setTile("", -1);
+        } else {
+            setTile("", -1);
+            el("mw-ptr").style.color = ph === "spin" ? PTR[cfg.wheel[((ti % N) + N) % N]] : "#e8ecf4";
+        }
 
-        // мини-окно доп. колеса: выезжает при старте вращения, остаётся ещё на секунду после остановки
-        const popOn = n >= r.betEnd && n < r.spinEnd + 1100;
-        let xc = "mw-pop" + (popOn ? " on" : "");
-        if (ph === "result" || ph === "next") xc += extra === 0 ? " lose" : (extra > 1 ? " win" : "");
-        setCls("mw-pop", xc);
-        setCls("mw-psec", "mw-psec " + (mainStopped ? TYPE_CLS[r.type] + ((ph === "result" || ph === "next") && extra === 0 ? " gray" : "") : "q"));
-        setTxt("mw-psec", mainStopped ? "x" + r.type : "?");
-        setCls("mw-center", "mw-center" + (popOn ? " hold" : ""));
-        if (heldPrev && !popOn) { pop("mw-big"); pop("mw-sub"); }
-        heldPrev = popOn;
-        if (xStopped) markHit(r);
-
-        // шкала времени ставок
-        if (ph === "bet") el("mw-progbar").style.transform = "scaleX(" + Math.max(0, Math.min(1, (r.betEnd - n) / (r.betEnd - r.S))).toFixed(4) + ")";
-        setCls("mw-prog", "mw-prog" + (ph === "bet" ? "" : " off"));
-
-        // центр: крупный текст
+        // центр, как в референсе: таймер → (окошко) → «Удачи!» → итог
         let big, bcls, sub, html = false, key;
-        if (ph === "bet") { key = "bet"; big = Math.max(0, (r.betEnd - n) / 1000).toFixed(1); bcls = "mw-big"; sub = "До начала осталось"; }
-        else if (ph === "wait") { key = "wait"; big = "Ставки закрыты"; bcls = "mw-big gold sm"; sub = "Запускаем колесо…"; }
-        else if (ph === "spin") {
-            if (!mainStopped) { key = "spin"; big = "Крутим!"; bcls = "mw-big gold"; sub = "Колесо и доп. колесо вращаются"; }
-            else { key = "main"; big = "x" + r.type; bcls = "mw-big c" + r.type; sub = "Сектор выпал · ждём доп. колесо…"; }
-        } else if (ph === "result") {
+        if (ph === "bet" || ph === "wait") { key = "bet"; big = Math.max(0, (r.betEnd - n) / 1000).toFixed(1); bcls = "mw-big"; sub = "До начала осталось"; }
+        else if (ph === "spin") { key = "spin"; big = "Удачи!"; bcls = "mw-big gold"; sub = "Колесо крутится"; }
+        else if (ph === "result") {
             const me = st.me, pay = me && me.payout > 0 ? ' · <b>+$' + money(me.payout) + '</b>' : "";
             html = true;
-            if (extra === 0) { key = "lose"; big = "Проигрыш"; bcls = "mw-big c0 sm"; sub = "Доп. колесо: «—» · выпал x" + r.type + ", но выигрыша нет"; }
-            else { key = "win"; big = "x" + mult; bcls = "mw-big c" + r.type; sub = "Сектор x" + r.type + (extra > 1 ? " × доп. x" + extra : " · доп. x1") + pay; }
-        } else { key = "next"; big = "Новый раунд…"; bcls = "mw-big gold sm"; sub = ""; html = true; }
+            if (extra === 0) { key = "lose"; big = "\u2715"; bcls = "mw-big c0"; sub = "Раунд завершён · проигрыш"; }
+            else { key = "win"; big = "x" + mult; bcls = "mw-big c" + r.type; sub = "Раунд завершён" + (extra > 1 ? " · x" + r.type + " × x" + extra : "") + pay; }
+        } else { key = "next"; big = "Новый раунд…"; bcls = "mw-big gold"; sub = ""; html = true; }
         if (txt.key !== key) { txt.key = key; pop("mw-big"); pop("mw-sub"); }
         setCls("mw-big", bcls + (el("mw-big").classList.contains("pop") ? " pop" : ""));
         setTxt("mw-big", big); setTxt("mw-sub", sub, html);
 
-        // победный салют
         if (ph === "result" && mult > 0 && fxFor !== r.id && (mult >= 10 || (st.me && st.me.payout > 0))) { fxFor = r.id; burst(); }
-        if (ph === "result" && lastRes !== r.id) {
-            lastRes = r.id;
-            if (mult > 0) haptic("heavy"); else haptic("light");
-        }
+        if (ph === "result" && lastRes !== r.id) { lastRes = r.id; haptic(mult > 0 ? "heavy" : "light"); }
 
-        // подсветка кнопок
         cfg.cells.forEach(x => {
             let c = "mw-col";
             if (ph === "bet") c += "";
-            else if ((ph === "result" || ph === "next") && extra > 0 && r.type === x) c += " win";
-            else if (ph !== "result" && ph !== "next" && mainStopped && r.type === x) c += " pick";
+            else if (done && extra > 0 && r.type === x) c += " win";
+            else if (!done && mainStopped && r.type === x) c += " pick";
             else c += " dim";
             setCls("mw-col" + x, c);
         });
@@ -9237,9 +9219,9 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
         const all = st.history || [], key = JSON.stringify(all);
         if (sig.h === key) return;
         const first = sig.h === undefined; sig.h = key;
-        const h = all.slice(-30);
+        const h = all.slice(-40);
         el("mw-bars").innerHTML = h.map((x, i) => {
-            const m = x.m || 0, hh = m <= 0 ? 7 : Math.min(34, 11 + 23 * Math.log(m) / Math.log(50));
+            const m = x.m || 0, hh = m <= 0 ? 4 : Math.min(26, 8 + 18 * Math.log(m) / Math.log(50));
             const isNew = !first && i === h.length - 1;
             return '<div class="mw-b' + (isNew ? " new" : "") + (m <= 0 ? " lost" : "") + '" title="' + (m <= 0 ? "x" + x.t + " · проигрыш" : "x" + x.t + " · итог x" + m) + '" style="height:' + hh.toFixed(1) + 'px;background:' + (BAR[x.t] || "#4fb4ff") + '"></div>';
         }).join("");
@@ -9322,7 +9304,7 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
     // ---------- вход / выход ----------
     window.mwOpen = function () {
         open = true; st = null; lastRes = null; lastN = 0;
-        setTxt("mw-big", "—"); setTxt("mw-sub", "Подключаемся…");
+        setTxt("mw-big", "—"); setTxt("mw-sub", "Подключаемся…"); roundReset(); curId = null;
         poll(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
     };
     window.mwClose = function () { open = false; clearTimeout(pollT); cancelAnimationFrame(raf); };
