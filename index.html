@@ -8307,7 +8307,7 @@ html body #tab-games .games-grid .game-card:last-child:nth-child(odd){grid-colum
 "use strict";
 function $(i){return document.getElementById(i);}
 /* тёмной темы больше нет */
-function light(){document.body.classList.remove("dark");document.documentElement.classList.remove("dark");}
+function light(){if(document.body.classList.contains("dark"))document.body.classList.remove("dark");if(document.documentElement.classList.contains("dark"))document.documentElement.classList.remove("dark");}
 light();
 new MutationObserver(light).observe(document.body,{attributes:true,attributeFilter:["class"]});
 window.toggleTheme=function(){light();};
