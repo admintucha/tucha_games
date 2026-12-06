@@ -4125,7 +4125,11 @@ async function minesSync(){
         minesMaxBet=Number(d.max_bet)||100;
         if(d.active){ minesState="playing"; minesGame=d.active; minesGame.size=minesGame.size||5; minesSize=minesGame.size; minesCloseSheet(); minesPaint(false); }
         else { minesState="idle"; minesGame=null; minesPaint(false); minesOpenSheet(); }
-    }catch(e){ alert(e.message||"Ошибка загрузки."); }
+    }catch(e){
+        minesState="idle"; minesGame=null;
+        try{ minesPaint(false); mxSliderUi(); minesInfo("Нет связи с сервером Мин. Закрой и открой Мины ещё раз.","lose"); }catch(_){}
+        alert(e.message||"Ошибка загрузки.");
+    }
     finally{ minesBusy=false; }
 }
 let mxChain=Promise.resolve(), mxGen=0;
@@ -8494,6 +8498,144 @@ html body.dark .hub-hero::after,html body.dark .game-card:not(.soon):not(.locked
 #screen-mines .mx-btn.green{background:linear-gradient(180deg,#3ed6a0,#12a574)!important}
 #screen-mines .mx-btn::before{display:block!important}
 </style>
+
+<style id="winter2-ui">
+/* ===== WINTER 2.0: единый слой оформления (поверх существующего, логику игр не трогает) ===== */
+:root{--w2-ice:#eaf5ff;--w2-sky:#9fcdf4;--w2-deep:#2f6fd0;--w2-ink:#16345f;--w2-shadow:0 8px 20px rgba(32,86,160,.18)}
+
+/* 1. Фон чуть насыщеннее и глубже */
+html body{background:linear-gradient(180deg,#c3e1fb 0%,#a4cdf2 48%,#8bbbe9 100%) fixed!important}
+
+/* 2. Белые «зубчатые» полоски убраны полностью */
+html body .top-balance::before,html body .top-withdraw::before,html body .game-top-bar .balance::before,html body .ia-add::before,html body .ia-card::before,html body .ia-mini::before,html body nav#main-nav::before,html body .btn-crash-blue::before,html body .ia-confirm::before,html body .pv-go::before,html body .mx-btn::before,
+#screen-mines .mx-btn::before{content:none!important;display:none!important;background:none!important}
+
+/* 3. Кнопки и карточки: ровные края, мягкие тени, объём */
+#screen-mines .mx-btn{padding:17px 16px!important;background:linear-gradient(180deg,#6db6f7 0%,#3a82e0 55%,#2a66c4 100%)!important;box-shadow:0 5px 0 #1d4f9f,0 12px 22px rgba(30,80,170,.32),inset 0 2px 0 rgba(255,255,255,.45)!important}
+#screen-mines .mx-btn.green{background:linear-gradient(180deg,#52e0b0 0%,#19b383 55%,#0f9068 100%)!important;box-shadow:0 5px 0 #0a6d4f,0 12px 22px rgba(10,120,80,.3),inset 0 2px 0 rgba(255,255,255,.45)!important}
+html body .hub-quick button{background:linear-gradient(180deg,#ffffff,#e3f1ff)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:var(--w2-shadow),inset 0 1px 0 #fff!important;color:var(--w2-ink)!important;transition:transform .15s,box-shadow .15s}
+html body .hub-label{color:#1f4f8a!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+html body .games-header{color:#15386a!important}
+
+/* 4. Плавность: нажатия и переходы экранов */
+.primary,.hub-quick button,.cs-open,.mx-chips button,.mx-sizes button{transition:transform .14s cubic-bezier(.2,.8,.2,1),box-shadow .14s,filter .14s;-webkit-tap-highlight-color:transparent}
+.primary:not(:disabled):active,.hub-quick button:active,.cs-open:not(:disabled):active,.mx-chips button:active,.mx-sizes button:active{transform:scale(.96)}
+.game-screen.active{animation:w2ScrIn .34s cubic-bezier(.2,.8,.2,1)}
+.tab.active{animation:w2TabIn .28s ease-out}
+@keyframes w2ScrIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes w2TabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 5. Баннеры игр: лёгкое «дыхание» картинки и блик */
+html body .hub-banner,html body .game-card:not(.soon):not(.locked){position:relative;overflow:hidden;box-shadow:0 12px 26px rgba(30,80,160,.25)!important;transition:transform .16s}
+html body .hub-banner:active,html body .game-card:active{transform:scale(.975)}
+html body .hub-banner img,html body .game-card img{display:block;animation:w2Breath 6s ease-in-out infinite;will-change:transform}
+html body .hub-banner::before,html body .game-card:not(.soon):not(.locked)::before{content:none!important}
+html body .hub-banner::after,html body .game-card:not(.soon):not(.locked)::after{content:""!important;position:absolute!important;top:0!important;bottom:0!important;left:-60%!important;right:auto!important;width:40%!important;height:auto!important;border-radius:0!important;pointer-events:none;z-index:3;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.42),transparent)!important;filter:none!important;transform:skewX(-18deg);animation:w2Shine 6.5s ease-in-out infinite}
+html body .game-card:nth-child(2)::after{animation-delay:1.6s}
+@keyframes w2Breath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes w2Shine{0%,62%{left:-60%}100%{left:130%}}
+
+/* 6. Live-лента */
+.lf{display:flex;align-items:center;gap:8px;margin:6px 0 12px;order:-1;padding:7px 8px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(226,240,255,.78));box-shadow:var(--w2-shadow),inset 0 1px 0 #fff;overflow:hidden}
+.lf-head{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:900;line-height:1;color:#d23a4a;letter-spacing:.5px}
+.lf-head span.lf-live{display:flex;align-items:center;gap:4px}
+.lf-dot{width:7px;height:7px;border-radius:50%;background:#e8344a;box-shadow:0 0 0 0 rgba(232,52,74,.6);animation:w2Pulse 1.6s infinite}
+.lf-demo{font-size:8px;font-weight:900;color:#fff;background:#6f86a8;border-radius:6px;padding:2px 4px;letter-spacing:.4px}
+.lf-track{flex:1;min-width:0;display:flex;gap:7px;overflow:hidden;mask-image:linear-gradient(90deg,#000 80%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.lf-card{flex:none;display:flex;align-items:center;gap:6px;padding:5px 9px 5px 5px;border-radius:15px;background:#fff;box-shadow:0 3px 8px rgba(30,80,160,.14);animation:w2LfIn .5s cubic-bezier(.2,1.1,.3,1)}
+.lf-av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.lf-tx{display:flex;flex-direction:column;gap:1px;max-width:104px}
+.lf-tx b{font-size:11px;color:var(--w2-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lf-tx small{font-size:10px;color:#5a779c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lf-card img{width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.lf-tag{font-style:normal;font-size:8px;font-weight:900;color:#6f86a8;border:1px solid #b9cbe2;border-radius:5px;padding:1px 3px}
+@keyframes w2LfIn{from{opacity:0;transform:translateX(-24px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes w2Pulse{70%{box-shadow:0 0 0 6px rgba(232,52,74,0)}100%{box-shadow:0 0 0 0 rgba(232,52,74,0)}}
+
+/* 7. Кейсы: редкость + блёстки */
+.cs-tile{position:relative;border-radius:18px!important;transition:transform .2s}
+.cs-tile.cs-r-rare{box-shadow:0 0 0 2px #5aa8f5,0 0 18px rgba(90,168,245,.55)!important}
+.cs-tile.cs-r-epic{box-shadow:0 0 0 2px #a76cf0,0 0 22px rgba(167,108,240,.6)!important}
+.cs-tile.cs-r-legend{box-shadow:0 0 0 2px #ffc23a,0 0 28px rgba(255,194,58,.75)!important;animation:w2Legend 1.6s ease-in-out infinite}
+@keyframes w2Legend{50%{transform:scale(1.04)}}
+.cs-modal.active .cs-modal-box{animation:w2Pop .5s cubic-bezier(.2,1.4,.3,1)}
+@keyframes w2Pop{from{opacity:0;transform:scale(.7) translateY(30px)}to{opacity:1;transform:none}}
+.w2-spark{position:absolute;left:50%;top:38%;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9;background:radial-gradient(circle,#fff,rgba(255,255,255,0) 70%);animation:w2Spark 1.1s ease-out forwards}
+@keyframes w2Spark{from{opacity:1;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.8)}}
+
+@media(prefers-reduced-motion:reduce){html body .hub-banner img,html body .game-card img,.hub-banner::after,.game-card::after,.cs-tile.cs-r-legend,.lf-dot{animation:none!important}}
+</style>
+<script id="winter2-js">
+(function(){
+"use strict";
+/* ---------- Live-лента ---------- */
+var AV=["#ffd9a8","#c8e6ff","#d9f2c4","#f6c9e6","#ffe29a","#cdd6ff"],EM=["🙂","😎","🦊","🐧","🐻","⛄","🎿","🧊"];
+var NAMES=["SnowFox","IceKid","Frosty","Nord","Aurora","BlueJay","Polar","Mitten","Glacier","Crystal"];
+var ITEMS=[{n:"Мишку",i:"./bear.png"},{n:"Бокс",i:"./box.png"},{n:"Кубок",i:"./trofei.png"},{n:"Ракетку",i:"./rocket.png"}];
+var CASES=["Фарм кейс","Лайт кейс","Весёлый кейс"];
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function ensure(){
+  var tab=document.getElementById("tab-games");if(!tab)return null;
+  var f=document.getElementById("lf");if(f)return f;
+  f=document.createElement("div");f.id="lf";f.className="lf";
+  f.innerHTML='<div class="lf-head"><span class="lf-live"><i class="lf-dot"></i>LIVE</span><span class="lf-demo">ДЕМО</span></div><div class="lf-track" id="lf-track"></div>';
+  var lbl=tab.querySelector(".hub-label");
+  if(lbl)lbl.parentNode.insertBefore(f,lbl);else tab.appendChild(f);
+  return f;
+}
+/* Публичный вход для РЕАЛЬНЫХ событий (только игроки, согласившиеся на показ):
+   TuchaLive.push({name:"Ник", text:"получил Мишку", img:"./bear.png"})  — без метки ДЕМО */
+function push(o){
+  var f=ensure();if(!f)return;var tr=document.getElementById("lf-track");if(!tr)return;
+  var c=document.createElement("div");c.className="lf-card";
+  c.innerHTML='<span class="lf-av" style="background:'+(o.color||pick(AV))+'">'+(o.emoji||pick(EM))+'</span>'+
+    '<span class="lf-tx"><b>'+esc(o.name)+'</b><small>'+esc(o.text)+'</small></span>'+
+    (o.img?'<img src="'+esc(o.img)+'" alt="" onerror="this.style.display=\'none\'">':'')+
+    (o.demo?'<em class="lf-tag">ДЕМО</em>':'');
+  tr.insertBefore(c,tr.firstChild);
+  while(tr.children.length>10)tr.removeChild(tr.lastChild);
+}
+window.TuchaLive={push:function(o){o=o||{};o.demo=false;push(o);}};
+function demoTick(){
+  var tab=document.getElementById("tab-games");
+  if(document.hidden||!tab||!tab.classList.contains("active"))return;
+  var it=pick(ITEMS),r=Math.random(),o={name:pick(NAMES)+Math.floor(Math.random()*90+10),demo:true};
+  if(r<.6){o.text="открыл "+pick(CASES);o.img=it.i;}
+  else if(r<.85){o.text="улучшил до "+it.n.replace(/у$/,"а");o.img=it.i;}
+  else{o.text="достижение: 10 игр";o.emoji="🏆";}
+  push(o);
+}
+function initFeed(){ensure();  /* стартовые карточки показываем всегда, даже если вкладка не активна */
+  var tr=document.getElementById("lf-track");if(tr&&!tr.children.length){for(var k=0;k<4;k++){var it=pick(ITEMS);push({name:pick(NAMES)+Math.floor(Math.random()*90+10),text:"открыл "+pick(CASES),img:it.i,demo:true});}}
+  setInterval(demoTick,3400);}
+
+/* ---------- Кейсы: редкость и блёстки ---------- */
+function rarity(v){v=Number(v)||0;return v>=20?"cs-r-legend":v>=5?"cs-r-epic":v>=1?"cs-r-rare":"";}
+var baseTile=window.csTile;
+if(typeof baseTile==="function"){
+  window.csTile=function(p){
+    var h=baseTile(p),r=rarity(p&&p.value);
+    return r?h.replace('class="cs-tile"','class="cs-tile '+r+'"'):h;
+  };
+}
+function burst(){
+  var box=document.querySelector("#cs-modal .cs-modal-box");if(!box)return;
+  for(var i=0;i<18;i++){
+    var s=document.createElement("i");s.className="w2-spark";
+    var a=Math.random()*6.283,d=60+Math.random()*110;
+    s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+    s.style.animationDelay=(Math.random()*.25)+"s";
+    box.appendChild(s);setTimeout(function(n){return function(){if(n.parentNode)n.parentNode.removeChild(n);};}(s),1600);
+  }
+}
+var cm=document.getElementById("cs-modal");
+if(cm){var was=false;new MutationObserver(function(){var on=cm.classList.contains("active");if(on&&!was)burst();was=on;}).observe(cm,{attributes:true,attributeFilter:["class"]});}
+
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initFeed);else initFeed();
+})();
+</script>
 
 </body>
 </html>
