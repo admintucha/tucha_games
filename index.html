@@ -2961,19 +2961,23 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
     </div>
     <div class="mw-wrap">
         <div class="mw-stage">
+            <div id="mw-fx" class="mw-fx"></div>
             <div class="mw-arcwrap">
                 <div class="mw-arc"><div id="mw-wheel" class="mw-wheel"></div></div>
                 <div id="mw-ptr" class="mw-ptr"></div>
             </div>
-            <div id="mw-bars" class="mw-bars"></div>
             <div class="mw-center">
                 <div id="mw-big" class="mw-big">—</div>
                 <div id="mw-sub" class="mw-sub">Подключаемся…</div>
-                <div id="mw-slot" class="mw-slot">
-                    <div class="mw-win" id="mw-win-l"><div class="mw-strip" id="mw-strip-l"></div></div>
-                    <div class="mw-win" id="mw-win-r"><div class="mw-strip" id="mw-strip-r"></div></div>
-                </div>
             </div>
+            <div id="mw-prog" class="mw-prog"><i id="mw-progbar"></i></div>
+            <div class="mw-xlab"><span>ДОП. КОЛЕСО</span><em>✕ — проигрыш · x2–x10 — умножает выигрыш</em></div>
+            <div id="mw-xwrap" class="mw-xwrap">
+                <div class="mw-xview"><div id="mw-xstrip" class="mw-xstrip"></div></div>
+                <div class="mw-xmark"></div>
+            </div>
+            <div class="mw-bars-h">ИСТОРИЯ РАУНДОВ</div>
+            <div id="mw-bars" class="mw-bars"></div>
         </div>
         <div class="mw-panel">
             <div class="mw-lab">СТАВКА</div>
@@ -2990,7 +2994,7 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
         </div>
         <div id="mw-cells" class="mw-cells"></div>
         <div id="mw-msg" class="mw-msg"></div>
-        <div class="mw-hint">Нажми на сектор, чтобы поставить · на сектор не больше $10 · итоговый множитель до x50</div>
+        <div class="mw-hint">Ставь на сектор · колесо выбирает сектор, доп. колесо — множитель или ✕ · на сектор до $10 · итог до x50</div>
     </div>
     <div id="mw-toast"></div>
 </div>
@@ -8895,38 +8899,59 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
 #screen-mw .mw-bal i{font-style:normal;color:#2a8c5a}
 #screen-mw .mw-bal span{color:#14284d!important}
 #screen-mw .mw-wrap{width:100%;max-width:520px;margin:0 auto;padding:12px 12px 44px}
-#screen-mw .mw-stage{position:relative;border-radius:22px;background:linear-gradient(180deg,#0f3b86,#0a2a63);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 28px rgba(7,28,76,.45);overflow:hidden;padding-top:6px}
+#screen-mw .mw-stage{position:relative;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,#14479a 0%,#0c2f6e 55%,#081f4c 100%);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 28px rgba(7,28,76,.45),inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden;padding:6px 0 12px}
 #screen-mw .mw-arcwrap{position:relative;height:100px}
-#screen-mw .mw-arc{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+#screen-mw .mw-arc{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 50% 150% at 50% 0%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 50% 150% at 50% 0%,#000 52%,transparent 100%)}
 #screen-mw .mw-wheel{position:absolute;left:50%;top:350px;width:0;height:0;transform-origin:0 0;will-change:transform}
-#screen-mw .mw-t{position:absolute;width:36px;height:34px;left:-18px;top:-347px;transform-origin:18px 347px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:italic 900 14px/1 Montserrat,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -3px 0 rgba(0,0,0,.2),0 2px 5px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.22)}
+#screen-mw .mw-t{position:absolute;width:60px;height:34px;left:-30px;top:-347px;transform-origin:30px 347px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:italic 900 16px/1 Montserrat,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -3px 0 rgba(0,0,0,.2),0 2px 5px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.22);transition:filter .5s ease,box-shadow .5s ease,opacity .5s ease}
 #screen-mw .t2{background:linear-gradient(180deg,#5cc0ff,#1f80e8)}
 #screen-mw .t3{background:linear-gradient(180deg,#ffc650,#ee8a14)}
 #screen-mw .t5{background:linear-gradient(180deg,#5de070,#22a448)}
 #screen-mw .t50{background:linear-gradient(180deg,#f2566f,#bd1f42)}
-#screen-mw .t0{background:linear-gradient(180deg,#7283a8,#46567a);font-style:normal}
-#screen-mw .mw-t.win{filter:brightness(1.25);box-shadow:0 0 0 2px #fff,0 0 14px 4px rgba(255,255,255,.7)}
-#screen-mw .mw-ptr{position:absolute;left:50%;top:41px;margin-left:-7px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:11px solid var(--pc,#fff);filter:drop-shadow(0 0 4px var(--pc,#fff))}
-#screen-mw .mw-bars{display:flex;justify-content:center;align-items:flex-end;gap:3px;height:26px;margin-top:2px;padding:0 10px}
-#screen-mw .mw-bars i{display:block;width:4px;border-radius:2px;min-height:3px}
-#screen-mw .mw-center{position:relative;height:84px;text-align:center}
-#screen-mw .mw-big{font:900 38px/1.1 Montserrat,system-ui,sans-serif;color:#fff;padding-top:6px;letter-spacing:-.5px}
-#screen-mw .mw-sub{font:700 11px/1.3 Montserrat,system-ui,sans-serif;color:#a9c6f2;margin-top:2px}
-#screen-mw .mw-big.sm{font-size:22px;padding-top:14px}
+#screen-mw .mw-t.win{filter:brightness(1.28);box-shadow:0 0 0 2px #fff,0 0 16px 5px rgba(255,255,255,.65)}
+#screen-mw .mw-t.lost{filter:grayscale(.85) brightness(.75);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+#screen-mw .mw-ptr{position:absolute;left:50%;top:41px;margin-left:-8px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:12px solid currentColor;color:#fff;transition:color .5s ease;filter:drop-shadow(0 0 5px currentColor);transform-origin:50% 100%}
+#screen-mw .mw-ptr.tick{animation:mwTick .13s ease-out}
+@keyframes mwTick{0%{transform:rotate(0)}35%{transform:rotate(-16deg)}100%{transform:rotate(0)}}
+#screen-mw .mw-center{position:relative;height:70px;text-align:center}
+#screen-mw .mw-big{font:900 36px/1.1 Montserrat,system-ui,sans-serif;color:#fff;padding-top:8px;letter-spacing:-.5px;transition:color .4s ease}
+#screen-mw .mw-sub{font:700 11px/1.3 Montserrat,system-ui,sans-serif;color:#a9c6f2;margin-top:2px;padding:0 10px}
+#screen-mw .mw-big.sm{font-size:22px;padding-top:16px}
 #screen-mw .mw-big.gold{color:#ffcf4a;text-shadow:0 0 18px rgba(255,200,60,.45)}
-#screen-mw .mw-big.c2{color:#6cc6ff}#screen-mw .mw-big.c3{color:#ffbf45}#screen-mw .mw-big.c5{color:#5ee27a}#screen-mw .mw-big.c50{color:#ff6a85}#screen-mw .mw-big.c0{color:#9fb0cf}
+#screen-mw .mw-big.c2{color:#6cc6ff}#screen-mw .mw-big.c3{color:#ffbf45}#screen-mw .mw-big.c5{color:#5ee27a}#screen-mw .mw-big.c50{color:#ff6a85}#screen-mw .mw-big.c0{color:#ff8da0}
 #screen-mw .mw-sub b{color:#5ee2a0}
-#screen-mw .mw-slot{position:absolute;left:50%;top:4px;transform:translateX(-50%);display:none;width:236px;height:50px;border:2px solid #e8b44a;border-radius:16px;background:#071e4a;overflow:hidden;box-shadow:0 0 18px rgba(232,180,74,.35),inset 0 0 14px rgba(0,0,0,.5)}
-#screen-mw .mw-slot.on{display:flex}
-#screen-mw .mw-win{position:relative;flex:1;height:100%;overflow:hidden}
-#screen-mw .mw-win+.mw-win{border-left:2px solid #e8b44a}
-#screen-mw .mw-win.hit{animation:mwHit .7s ease 2}
-@keyframes mwHit{50%{background:rgba(255,205,80,.28)}}
-#screen-mw .mw-strip{position:absolute;left:0;right:0;top:0;will-change:transform}
-#screen-mw .mw-it{height:46px;margin:0;display:flex;align-items:center;justify-content:center}
-#screen-mw .mw-it .mw-st{width:84px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:italic 900 19px/1 Montserrat,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.2)}
-#screen-mw .mw-it .mw-sx{font:italic 900 22px/1 Montserrat,system-ui,sans-serif;color:#ffcf4a;text-shadow:0 0 10px rgba(255,200,60,.5)}
-#screen-mw .mw-it .mw-sx.none{color:#6d7fa6;text-shadow:none}
+#screen-mw .mw-big.pop,#screen-mw .mw-sub.pop{animation:mwPop .38s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes mwPop{0%{opacity:0;transform:translateY(7px) scale(.94)}100%{opacity:1;transform:none}}
+#screen-mw .mw-prog{height:4px;margin:2px 18px 0;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;transition:opacity .5s ease}
+#screen-mw .mw-prog.off{opacity:0}
+#screen-mw .mw-prog i{display:block;height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#ffcf4a,#ff9d2e);border-radius:2px;will-change:transform}
+#screen-mw .mw-xlab{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 18px;margin-top:10px;font:800 9.5px/1 Montserrat,system-ui,sans-serif;letter-spacing:.8px;color:#8fb3ea}
+#screen-mw .mw-xlab em{font-style:normal;font-weight:700;letter-spacing:0;opacity:.75;text-align:right}
+#screen-mw .mw-xwrap{position:relative;margin:7px 12px 0;height:58px;border-radius:17px;background:linear-gradient(180deg,#06173a,#0a2a63);border:1.5px solid rgba(232,180,74,.3);box-shadow:inset 0 0 18px rgba(0,0,0,.55);transition:box-shadow .5s ease,border-color .5s ease}
+#screen-mw .mw-xwrap.spin{border-color:#e8b44a;box-shadow:0 0 20px rgba(232,180,74,.38),inset 0 0 18px rgba(0,0,0,.55)}
+#screen-mw .mw-xwrap.win{border-color:#5ee27a;box-shadow:0 0 24px 2px rgba(94,226,122,.5),inset 0 0 18px rgba(0,0,0,.55)}
+#screen-mw .mw-xwrap.lose{border-color:#ff6a85;box-shadow:0 0 24px 2px rgba(255,90,120,.45),inset 0 0 18px rgba(0,0,0,.55)}
+#screen-mw .mw-xview{position:absolute;inset:0;overflow:hidden;border-radius:15px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+#screen-mw .mw-xstrip{position:absolute;left:50%;top:0;height:100%;display:flex;will-change:transform}
+#screen-mw .mw-xi{flex:none;width:64px;height:100%;display:flex;align-items:center;justify-content:center}
+#screen-mw .mw-xi b{width:54px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font:italic 900 18px/1 Montserrat,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.9,.3,1.3),filter .45s ease,opacity .45s ease}
+#screen-mw .mw-xi .x0{background:linear-gradient(180deg,#f2566f,#a8183a);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.25)}
+#screen-mw .mw-xi .x1{background:rgba(255,255,255,.07);color:#6d7fa6;text-shadow:none;font-style:normal;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#screen-mw .mw-xi .xm{background:linear-gradient(180deg,#ffd66b,#e8901c);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.2)}
+#screen-mw .mw-xi .xm.hi{background:linear-gradient(180deg,#c28bff,#7a3fd8)}
+#screen-mw .mw-xi b.hit{transform:scale(1.14);filter:brightness(1.2)}
+#screen-mw .mw-xi b.faded{opacity:.45}
+#screen-mw .mw-xmark{position:absolute;left:50%;top:-2px;bottom:-2px;width:64px;margin-left:-32px;border:2px solid #ffd66b;border-radius:15px;box-shadow:0 0 14px rgba(255,214,107,.5),inset 0 0 10px rgba(255,214,107,.18);pointer-events:none}
+#screen-mw .mw-bars-h{margin-top:12px;padding:0 18px;font:800 9.5px/1 Montserrat,system-ui,sans-serif;letter-spacing:.8px;color:#8fb3ea}
+#screen-mw .mw-bars{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:54px;margin-top:6px;padding:0 10px}
+#screen-mw .mw-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;width:12px;transform-origin:50% 100%}
+#screen-mw .mw-b span{font:800 7.5px/1 Montserrat,system-ui,sans-serif;color:#cfe0ff;white-space:nowrap;letter-spacing:-.3px}
+#screen-mw .mw-b i{display:block;width:9px;border-radius:3px 3px 2px 2px;min-height:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#screen-mw .mw-b.new{animation:mwGrow .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes mwGrow{0%{transform:scaleY(0);opacity:0}100%{transform:scaleY(1);opacity:1}}
+#screen-mw .mw-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#screen-mw .mw-fx s{position:absolute;left:50%;top:150px;width:7px;height:11px;border-radius:2px;opacity:0;animation:mwFx 1.3s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes mwFx{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
 #screen-mw .mw-panel{margin-top:10px;background:rgba(9,38,95,.78);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:10px 12px;box-shadow:0 6px 18px rgba(7,28,76,.3)}
 #screen-mw .mw-lab{font:800 10px/1 Montserrat,system-ui,sans-serif;letter-spacing:.8px;color:#8fb3ea}
 #screen-mw .mw-row{display:flex;align-items:center;gap:8px;margin-top:7px}
@@ -8938,10 +8963,11 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
 #screen-mw .mw-chips button:active{transform:scale(.96)}
 #screen-mw .mw-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 #screen-mw .mw-col{min-width:0}
-#screen-mw .mw-cell{position:relative;width:100%;height:52px;border-radius:15px;border:1px solid rgba(255,255,255,.3)!important;color:#fff!important;font:italic 900 19px/1 Montserrat,system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.2),0 5px 12px rgba(5,24,70,.4);cursor:pointer;transition:transform .12s,filter .25s,box-shadow .25s;padding:0}
+#screen-mw .mw-cell{position:relative;width:100%;height:52px;border-radius:15px;border:1px solid rgba(255,255,255,.3)!important;color:#fff!important;font:italic 900 19px/1 Montserrat,system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.2),0 5px 12px rgba(5,24,70,.4);cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.2),filter .5s ease,box-shadow .5s ease;padding:0}
 #screen-mw .mw-cell:active{transform:scale(.95)}
 #screen-mw .mw-col.dim .mw-cell{filter:brightness(.5) saturate(.7);pointer-events:none}
 #screen-mw .mw-col.off .mw-cell{pointer-events:none}
+#screen-mw .mw-col.pick .mw-cell{filter:none;pointer-events:none;transform:scale(1.03);box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 14px 2px rgba(255,255,255,.35)}
 #screen-mw .mw-col.win .mw-cell{filter:none;transform:scale(1.05);box-shadow:0 0 0 3px #fff,0 0 22px 6px rgba(255,255,255,.6)}
 #screen-mw .mw-mine{position:absolute;top:-8px;right:-4px;display:none;background:#fff;color:#0a2a63;font:900 10px/1 Montserrat,system-ui,sans-serif;border-radius:9px;padding:3px 6px;font-style:normal;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 #screen-mw .mw-mine.on{display:block}
@@ -8963,13 +8989,17 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
 /* ===== МЕГА КОЛЕСО: клиент ===== */
 (function () {
     const R = 330;                       // радиус колеса, px (должен совпадать с CSS: top:-347px = -(R+17))
+    const PAD = 6;                       // запас ячеек по краям ленты доп. колеса (бесшовный круг)
+    const XW = 64;                       // ширина ячейки доп. колеса, px
     let cfg = null, st = null, off = 0, open = false, raf = 0, pollT = 0, built = false;
-    let curId = null, pend = {}, tiles = [], N = 54, STEP = 360 / 54;
-    let slotFor = null, lastDone = null, lastRes = null, sig = {}, txt = {}, tTimer = 0, winTile = -1;
-    const TYPE_CLS = {0: "t0", 2: "t2", 3: "t3", 5: "t5", 50: "t50"};
-    const PTR = {0: "#9fb0cf", 2: "#4fb4ff", 3: "#ffb53a", 5: "#4fdc68", 50: "#ff5470"};
+    let curId = null, pend = {}, tiles = [], N = 32, STEP = 360 / 32, M = 30, strip = null;
+    let lastDone = null, lastRes = null, sig = {}, txt = {}, tTimer = 0;
+    let tileState = "", hitFor = null, hitEls = [], fxFor = null;
+    let lastTick = null, lastTickT = 0, lastPm = 0, lastN = 0, spd = 0;
+    const TYPE_CLS = {2: "t2", 3: "t3", 5: "t5", 50: "t50"};
+    const PTR = {2: "#4fb4ff", 3: "#ffb53a", 5: "#4fdc68", 50: "#ff5470"};
     const el = id => document.getElementById(id);
-    const lab = t => t === 0 ? "✕" : "x" + t;
+    const lab = t => "x" + t;
 
     function toast(m) {
         const t = el("mw-toast"); t.textContent = m; t.classList.add("on");
@@ -8995,14 +9025,24 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
 
     // ---------- построение ----------
     function build() {
-        N = cfg.wheel.length; STEP = 360 / N;
+        N = cfg.wheel.length; STEP = 360 / N; M = cfg.reel.length;
+        // главное колесо: только выигрышные сектора, ширина плитки подгоняется под число секторов
+        const W = Math.max(30, Math.floor(2 * Math.PI * (R + 17) * STEP / 360) - 6);
         const w = el("mw-wheel"); w.innerHTML = ""; tiles = [];
         cfg.wheel.forEach((t, i) => {
             const d = document.createElement("div");
             d.className = "mw-t " + TYPE_CLS[t]; d.textContent = lab(t);
+            d.style.width = W + "px"; d.style.left = (-W / 2) + "px"; d.style.transformOrigin = (W / 2) + "px " + (R + 17) + "px";
             d.style.transform = "rotate(" + (i * STEP).toFixed(3) + "deg)";
             w.appendChild(d); tiles.push(d);
         });
+        // доп. колесо: бесшовная лента (хвост повторяет начало, голова — конец)
+        strip = el("mw-xstrip"); let h = "";
+        for (let j = 0; j < M + PAD * 2; j++) {
+            const v = cfg.reel[(((j - PAD) % M) + M) % M];
+            h += '<div class="mw-xi"><b class="' + (v === 0 ? "x0" : v === 1 ? "x1" : "xm" + (v >= 7 ? " hi" : "")) + '">' + (v === 0 ? "✕" : v === 1 ? "—" : "x" + v) + '</b></div>';
+        }
+        strip.innerHTML = h;
         const c = el("mw-cells"); c.innerHTML = "";
         cfg.cells.forEach(x => {
             const col = document.createElement("div"); col.className = "mw-col"; col.id = "mw-col" + x;
@@ -9013,54 +9053,63 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
         built = true;
     }
 
-    // ---------- состояние раунда ----------
+    // ---------- движение (те же формулы, что и на сервере) ----------
+    function driftMs(t) {
+        const Rm = cfg.motion.ramp;
+        if (t <= 0) return 0;
+        if (t >= Rm) return t - Rm / 2;
+        const x = t / Rm; return Rm * (x * x * x - x * x * x * x / 2);
+    }
+    // позиция «колеса» pl в момент n: плавный дрейф → плавный разгон → долгое мягкое торможение
+    function trackPos(pl, n) {
+        const r = st.round;
+        if (pl.pe === undefined || n < r.betEnd) return pl.p0 + pl.idle * driftMs(n - r.S) / 1000;
+        const t = (n - r.betEnd) / 1000, T = pl.dur / 1000;
+        if (t >= T) return pl.pe;
+        const v0 = pl.idle, Tu = cfg.motion.tu, k = cfg.motion.k, D = pl.pe - pl.ps;
+        const vmax = (D - v0 * Tu / 2) / (Tu / 2 + (T - Tu) / (k + 1));
+        if (t < Tu) { const x = t / Tu; return pl.ps + v0 * t + (vmax - v0) * Tu * (x * x * x - x * x * x * x / 2); }
+        const p1 = pl.ps + v0 * Tu / 2 + vmax * Tu / 2, q = (t - Tu) / (T - Tu);
+        return p1 + vmax * (T - Tu) / (k + 1) * (1 - Math.pow(1 - q, k + 1));
+    }
     function phase() {
         const r = st.round, n = now();
         if (n < r.betEnd) return "bet";
-        if (r.seg === undefined) return "wait";                 // ставки закрыты, ждём данные вращения
-        if (n < r.spinEnd) return "spin";
-        if (n < r.extraEnd) return r.extra === undefined ? "spin" : "extra";
-        if (n < r.endAt) return r.mult === undefined ? (r.extra === undefined ? "spin" : "extra") : "result";
-        return "wait";
-    }
-    function posAt(n) {
-        const r = st.round;
-        if (r.seg === undefined || n < r.betEnd) return r.pos0 + r.idle * (n - r.S) / 1000;
-        if (n >= r.spinEnd) return r.posEnd;
-        const p = (n - r.betEnd) / (r.spinEnd - r.betEnd), e = 1 - Math.pow(1 - p, 3.2);
-        return r.pss + (r.posEnd - r.pss) * e;
+        if (n < r.spinEnd) return r.m.pe === undefined ? "wait" : "spin";
+        if (n < r.endAt) return "result";
+        return "next";
     }
     function setTxt(id, v, html) { if (txt[id] !== v) { txt[id] = v; if (html) el(id).innerHTML = v; else el(id).textContent = v; } }
     function setCls(id, v) { if (txt["c" + id] !== v) { txt["c" + id] = v; el(id).className = v; } }
+    function pop(id) { const e = el(id); e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); }
 
+    function setTile(state, seg) {
+        if (tileState === state + seg) return;
+        tileState = state + seg;
+        tiles.forEach((t, i) => {
+            t.classList.toggle("win", state === "win" && i === seg);
+            t.classList.toggle("lost", state === "lost" && i === seg);
+        });
+    }
+    function clearHit() { hitEls.forEach(e => e.classList.remove("hit")); hitEls = []; hitFor = null; }
+    function markHit(r) {
+        if (hitFor === r.id) return; hitFor = r.id;
+        const idx = ((Math.round(r.x.pe) % M) + M) % M;
+        [PAD + idx, PAD + idx + M].forEach(j => { const e = strip.children[j]; if (e) { const b = e.firstChild; b.classList.add("hit"); hitEls.push(b); } });
+    }
     function roundReset() {
-        pend = {}; slotFor = null; txt = {}; sig = {};
-        if (winTile >= 0 && tiles[winTile]) tiles[winTile].classList.remove("win");
-        winTile = -1; el("mw-slot").classList.remove("on");
-        el("mw-ptr").style.setProperty("--pc", "#fff");
+        pend = {}; txt = {}; sig = {};
+        tileState = ""; setTile("", -1); clearHit(); lastTick = null; spd = 0;
+        el("mw-ptr").style.color = "#fff";
     }
 
-    // ---------- слот доп. множителя ----------
-    function buildSlot(r) {
-        const types = [2, 3, 5, 50, 0], ex = cfg.extra, L = [], Rr = [];
-        for (let i = 0; i < 20; i++) L.push(types[Math.floor(Math.random() * types.length)]);
-        L.push(r.type);
-        for (let i = 0; i < 26; i++) Rr.push(ex[Math.floor(Math.random() * ex.length)]);
-        Rr.push(r.extra);
-        el("mw-strip-l").innerHTML = L.map(t => '<div class="mw-it"><div class="mw-st ' + TYPE_CLS[t] + '">' + lab(t) + '</div></div>').join("");
-        el("mw-strip-r").innerHTML = Rr.map(t => '<div class="mw-it"><div class="mw-sx' + (t === 1 ? " none" : "") + '">' + (t === 1 ? "—" : "x" + t) + '</div></div>').join("");
-        el("mw-strip-l").dataset.n = L.length - 1; el("mw-strip-r").dataset.n = Rr.length - 1;
-        el("mw-win-l").classList.remove("hit"); el("mw-win-r").classList.remove("hit");
-        slotFor = r.id;
-    }
-    function slotFrame(r, n) {
-        const t = n - r.spinEnd, H = 46;
-        const a = Math.min(1, t / 1700), b = Math.min(1, Math.max(0, (t - 300) / 2700));
-        const ea = 1 - Math.pow(1 - a, 3), eb = 1 - Math.pow(1 - b, 3);
-        const sl = el("mw-strip-l"), sr = el("mw-strip-r");
-        sl.style.transform = "translateY(" + (-ea * Number(sl.dataset.n) * H + 2) + "px)";
-        sr.style.transform = "translateY(" + (-eb * Number(sr.dataset.n) * H + 2) + "px)";
-        if (b >= 1 && r.extra > 1) el("mw-win-r").classList.add("hit");
+    function burst() {
+        const host = el("mw-fx"), cols = ["#ffd66b", "#ff8a3d", "#5ee27a", "#6cc6ff", "#ff6a85", "#ffffff"];
+        for (let i = 0; i < 32; i++) {
+            const s = document.createElement("s"), a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 140;
+            s.style.cssText = "--dx:" + (Math.cos(a) * d).toFixed(0) + "px;--dy:" + (Math.sin(a) * d * 0.8 + 70).toFixed(0) + "px;--rot:" + (Math.random() * 720 - 360).toFixed(0) + "deg;background:" + cols[i % cols.length] + ";animation-delay:" + (Math.random() * 0.12).toFixed(2) + "s";
+            host.appendChild(s); setTimeout(() => s.remove(), 1700);
+        }
     }
 
     // ---------- кадр ----------
@@ -9069,50 +9118,75 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
         raf = requestAnimationFrame(frame);
         if (!st || !built) return;
         const n = now(), r = st.round, ph = phase();
-        el("mw-wheel").style.transform = "rotate(" + (-posAt(n) * STEP).toFixed(3) + "deg)";
-        const stopped = r.seg !== undefined && n >= r.spinEnd;
-        el("mw-ptr").style.setProperty("--pc", stopped ? PTR[r.type] : "#fff");
-        if (stopped && winTile !== r.seg) { winTile = r.seg; tiles[r.seg].classList.add("win"); }
+        const pm = trackPos(r.m, n), px = trackPos(r.x, n);
+        el("mw-wheel").style.transform = "rotate(" + (-(((pm % N) + N) % N) * STEP).toFixed(3) + "deg)";
+        strip.style.transform = "translate3d(" + (-(PAD + (((px % M) + M) % M) + 0.5) * XW).toFixed(2) + "px,0,0)";
 
-        const slot = el("mw-slot");
-        if (ph === "extra") {
-            if (slotFor !== r.id) buildSlot(r);
-            slot.classList.add("on"); slotFrame(r, n);
-            setTxt("mw-big", ""); setTxt("mw-sub", "");
-            el("mw-big").style.display = "none"; el("mw-sub").style.display = "none";
-        } else {
-            slot.classList.remove("on");
-            el("mw-big").style.display = ""; el("mw-sub").style.display = "";
+        const have = r.m.pe !== undefined;
+        const mainStopped = have && n >= r.betEnd + r.m.dur;
+        const xStopped = have && n >= r.spinEnd;
+        const extra = r.extra;
+        const mult = !have ? 0 : (r.mult !== undefined ? r.mult : (extra === 0 ? 0 : Math.min(cfg.max_mult, r.type * extra)));
+
+        // «тики» указателя, пока колесо крутится
+        if (n > lastN) spd = Math.abs(pm - lastPm) / ((n - lastN) / 1000);
+        lastPm = pm; lastN = n;
+        const ti = Math.floor(pm + 0.5);
+        if (ph === "spin" && !mainStopped && lastTick !== null && ti !== lastTick && n - lastTickT >= 75 && spd < 30) {
+            const p = el("mw-ptr"); p.classList.remove("tick"); void p.offsetWidth; p.classList.add("tick");
+            haptic("light"); lastTickT = n;
         }
-        if (ph === "bet") {
-            setTxt("mw-big", Math.max(0, (r.betEnd - n) / 1000).toFixed(1)); setCls("mw-big", "mw-big");
-            setTxt("mw-sub", "До начала осталось");
-        } else if (ph === "wait") {
-            setTxt("mw-big", "Ставки закрыты"); setCls("mw-big", "mw-big gold sm"); setTxt("mw-sub", "Ждём результат…");
-        } else if (ph === "spin") {
-            setTxt("mw-big", "Удачи!"); setCls("mw-big", "mw-big gold"); setTxt("mw-sub", "Колесо крутится");
+        lastTick = ti;
+
+        // главное колесо: подсветка выпавшего сектора, указатель
+        if (mainStopped) {
+            const lost = (ph === "result" || ph === "next") && extra === 0;
+            setTile(lost ? "lost" : "win", r.seg);
+            el("mw-ptr").style.color = lost ? "#8fa0c0" : PTR[r.type];
+        } else setTile("", -1);
+
+        // доп. колесо
+        let xc = "mw-xwrap";
+        if (ph === "spin") xc += " spin";
+        else if (ph === "result" || ph === "next") xc += extra === 0 ? " lose" : (extra > 1 ? " win" : "");
+        setCls("mw-xwrap", xc);
+        if (xStopped) markHit(r);
+
+        // шкала времени ставок
+        if (ph === "bet") el("mw-progbar").style.transform = "scaleX(" + Math.max(0, Math.min(1, (r.betEnd - n) / (r.betEnd - r.S))).toFixed(4) + ")";
+        setCls("mw-prog", "mw-prog" + (ph === "bet" ? "" : " off"));
+
+        // центр: крупный текст
+        let big, bcls, sub, html = false, key;
+        if (ph === "bet") { key = "bet"; big = Math.max(0, (r.betEnd - n) / 1000).toFixed(1); bcls = "mw-big"; sub = "До начала осталось"; }
+        else if (ph === "wait") { key = "wait"; big = "Ставки закрыты"; bcls = "mw-big gold sm"; sub = "Запускаем колесо…"; }
+        else if (ph === "spin") {
+            if (!mainStopped) { key = "spin"; big = "Крутим!"; bcls = "mw-big gold"; sub = "Колесо и доп. колесо вращаются"; }
+            else { key = "main"; big = "x" + r.type; bcls = "mw-big c" + r.type; sub = "Сектор выпал · ждём доп. колесо…"; }
         } else if (ph === "result") {
-            if (r.type === 0) {
-                setTxt("mw-big", "✕"); setCls("mw-big", "mw-big c0"); setTxt("mw-sub", "Пустой сектор — выигрыша нет");
-            } else {
-                setTxt("mw-big", "x" + r.mult); setCls("mw-big", "mw-big c" + r.type);
-                let s = "Раунд завершён" + (r.extra > 1 ? " · x" + r.type + " × " + r.extra : "");
-                const me = st.me;
-                if (me && me.payout > 0) s += ' · <b>+$' + money(me.payout) + '</b>';
-                setTxt("mw-sub", s, true);
-            }
-            if (lastRes !== r.id) {
-                lastRes = r.id;
-                const me = st.me;
-                if (me && me.payout > 0) haptic("heavy");
-            }
+            const me = st.me, pay = me && me.payout > 0 ? ' · <b>+$' + money(me.payout) + '</b>' : "";
+            html = true;
+            if (extra === 0) { key = "lose"; big = "✕"; bcls = "mw-big c0"; sub = "Доп. колесо: ✕ · выпал x" + r.type + ", но выигрыша нет"; }
+            else { key = "win"; big = "x" + mult; bcls = "mw-big c" + r.type; sub = "Сектор x" + r.type + (extra > 1 ? " × доп. x" + extra : " · доп. множитель не выпал") + pay; }
+        } else { key = "next"; big = "Новый раунд…"; bcls = "mw-big gold sm"; sub = ""; html = true; }
+        if (txt.key !== key) { txt.key = key; pop("mw-big"); pop("mw-sub"); }
+        setCls("mw-big", bcls + (el("mw-big").classList.contains("pop") ? " pop" : ""));
+        setTxt("mw-big", big); setTxt("mw-sub", sub, html);
+
+        // победный салют
+        if (ph === "result" && mult > 0 && fxFor !== r.id && (mult >= 10 || (st.me && st.me.payout > 0))) { fxFor = r.id; burst(); }
+        if (ph === "result" && lastRes !== r.id) {
+            lastRes = r.id;
+            if (mult > 0) haptic("heavy"); else haptic("light");
         }
+
         // подсветка кнопок
         cfg.cells.forEach(x => {
             let c = "mw-col";
             if (ph === "bet") c += "";
-            else if (ph === "result" && r.type === x) c += " win";
-            else if (ph === "result" || ph === "extra" || ph === "spin" || ph === "wait") c += (stopped && r.type === x) ? " win" : " dim";
+            else if ((ph === "result" || ph === "next") && extra > 0 && r.type === x) c += " win";
+            else if (ph !== "result" && ph !== "next" && mainStopped && r.type === x) c += " pick";
+            else c += " dim";
             setCls("mw-col" + x, c);
         });
     }
@@ -9143,13 +9217,18 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
             if (v > 0.0001) { m.textContent = "$" + money(v); m.classList.add("on"); } else m.classList.remove("on");
         });
     }
+    // история: столбик = итоговый множитель раунда (✕ — маленький серый). Высота по логарифму, поэтому
+    // x2, x6, x15 и x50 всегда заметно отличаются и ничего не «упирается в потолок».
+    function tierCol(m) { return m <= 0 ? "#8190b0" : m < 5 ? "#4fb4ff" : m < 10 ? "#4fdc68" : m < 20 ? "#ffb53a" : m < 40 ? "#b57bff" : "#ff5470"; }
     function renderHist() {
-        const h = st.history || [], key = JSON.stringify(h);
-        if (sig.h === key) return; sig.h = key;
-        const col = { 0: "#8190b0", 2: "#4fb4ff", 3: "#ffb53a", 5: "#4fdc68", 50: "#ff5470" };
-        el("mw-bars").innerHTML = h.map(x => {
-            const hh = x.m <= 0 ? 4 : Math.min(26, 6 + Math.log2(x.m) * 3.4);
-            return '<i style="height:' + hh.toFixed(1) + 'px;background:' + col[x.t] + (x.m <= 0 ? ";opacity:.55" : "") + '"></i>';
+        const all = st.history || [], key = JSON.stringify(all);
+        if (sig.h === key) return;
+        const first = sig.h === undefined; sig.h = key;
+        const h = all.slice(-20);
+        el("mw-bars").innerHTML = h.map((x, i) => {
+            const m = x.m || 0, hh = m <= 0 ? 4 : Math.min(34, 8 + 26 * Math.log(m) / Math.log(50));
+            const isNew = !first && i === h.length - 1;
+            return '<div class="mw-b' + (isNew ? " new" : "") + '"><span>' + (m <= 0 ? "✕" : "x" + m) + '</span><i style="height:' + hh.toFixed(1) + 'px;background:' + tierCol(m) + (m <= 0 ? ";opacity:.55" : "") + '"></i></div>';
         }).join("");
     }
 
@@ -9180,7 +9259,7 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
             off = d.now + (t1 - t0) / 2 - t1;
             onState(d);
             const r = d.round, n = now();
-            const next = [r.betEnd, r.spinEnd, r.extraEnd, r.endAt].filter(t => t > n).sort((a, b) => a - b)[0];
+            const next = [r.betEnd, r.spinEnd, r.endAt].filter(t => t > n).sort((a, b) => a - b)[0];
             if (next) delay = Math.max(300, Math.min(1000, next - n + 150));
         } catch (e) {
             el("mw-msg").textContent = String(e && e.message || e);
@@ -9229,7 +9308,7 @@ body #screen-mw.game-screen{background:linear-gradient(180deg,#4a97f2 0%,#2a6fd6
 
     // ---------- вход / выход ----------
     window.mwOpen = function () {
-        open = true; st = null; lastRes = null;
+        open = true; st = null; lastRes = null; lastN = 0;
         setTxt("mw-big", "—"); setTxt("mw-sub", "Подключаемся…");
         poll(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
     };
