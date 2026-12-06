@@ -3483,21 +3483,25 @@ function closeGameScreen(gameId) {
 function isDBConnected() { return SCRIPT_URL && SCRIPT_URL.startsWith("http"); }
 function updateBalanceUI() { document.querySelectorAll('.global-balance').forEach(el => el.textContent = money(balance)); }
 function getStartParam() { return String(tg?.initDataUnsafe?.start_param || ""); }
-// Мины работают через тот же Google Apps Script, что и баланс/остальные режимы.
-// Никакого отдельного Render URL, холодного старта или второго API.
-const MINES_URL = "https://tucha-mines.onrender.com"; // <-- вставь адрес своего сервиса на Render
+// Мины работают на отдельном сервере Render (MINES_URL); деньги проводит мост Google Apps Script.
+const MINES_URL = "https://tucha-mines.onrender.com";
+const MX_BUILD = "mines-v3";
 async function minesPost(payload) {
-    if (!/^https?:\/\//.test(MINES_URL) || MINES_URL.indexOf("ТВОЙ-СЕРВИС") >= 0) throw new Error("Не указан адрес сервера Мин (MINES_URL в index.html).");
     const body = JSON.stringify({ ...payload, initData: tg?.initData || "" });
-    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 40000); // Render может просыпаться ~30 c
+    if (!tg?.initData) throw new Error("[" + MX_BUILD + "] Нет данных Telegram (initData пуст). Открой игру через бота, а не по ссылке в браузере.");
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 45000); // Render может просыпаться ~30 c
+    let r, txt = "";
     try {
-        const r = await fetch(MINES_URL, { method: "POST", body: body, signal: ctl.signal });
-        let d; try { d = await r.json(); } catch (e) { throw new Error("Сервер Мин ответил не так, как ожидалось."); }
-        return d;
+        r = await fetch(MINES_URL, { method: "POST", body: body, signal: ctl.signal });
+        txt = await r.text();
     } catch (e) {
-        if (e && e.name === "AbortError") throw new Error("Сервер Мин долго отвечает. Попробуй ещё раз.");
-        throw e;
+        if (e && e.name === "AbortError") throw new Error("[" + MX_BUILD + "] Сервер Мин не ответил за 45 с. Открой " + MINES_URL + "/health и дождись «ok», потом повтори.");
+        throw new Error("[" + MX_BUILD + "] Нет связи с сервером Мин (" + (e && e.message || e) + "). Проверь " + MINES_URL + "/health");
     } finally { clearTimeout(to); }
+    let d; try { d = JSON.parse(txt); } catch (e) {
+        throw new Error("[" + MX_BUILD + "] Сервер Мин ответил HTTP " + r.status + ": " + String(txt).replace(/<[^>]*>/g, " ").trim().slice(0, 120));
+    }
+    return d;
 }
 async function apiPost(payload) {
     const body = JSON.stringify({ ...payload, initData: tg?.initData || "", userid: payload.userid || userId, username: payload.username || userName });
