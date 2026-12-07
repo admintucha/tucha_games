@@ -8888,9 +8888,9 @@ if(rst&&wrap){
 
 <style id="mw-style">
 /* ===== МЕГА КОЛЕСО (тёмный полноэкранный вид) ===== */
-html body #screen-mw.game-screen{background:radial-gradient(120% 60% at 50% 0%,#141a2a 0%,#0a0d15 55%,#07090e 100%)!important;color:#fff!important;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif}
+html body #screen-mw.game-screen{top:0!important;bottom:0!important;z-index:160!important;background:radial-gradient(120% 60% at 50% 0%,#141a2a 0%,#0a0d15 55%,#07090e 100%)!important;color:#fff!important;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif}
 #screen-mw *{box-sizing:border-box}
-#screen-mw .mw-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:8px 14px 8px}
+#screen-mw .mw-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#090c13;border-bottom:1px solid rgba(255,255,255,.05)}
 #screen-mw .mw-back{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;color:#fff!important;font:800 13px Montserrat,system-ui,sans-serif;border-radius:12px;padding:8px 12px;cursor:pointer}
 #screen-mw .mw-bal{display:flex;align-items:center;gap:5px;background:#151a26!important;border:1px solid rgba(255,255,255,.1);color:#fff!important;font:900 14px Montserrat,system-ui,sans-serif;border-radius:20px;padding:7px 13px;cursor:pointer}
 #screen-mw .mw-bal i{font-style:normal;color:#4fdc68}
