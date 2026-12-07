@@ -8586,6 +8586,7 @@ html body .game-card:nth-child(2)::after{animation-delay:1.6s}
 .lf-head{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:900;line-height:1;color:#d23a4a;letter-spacing:.5px}
 .lf-head span.lf-live{display:flex;align-items:center;gap:4px}
 .lf-dot{width:7px;height:7px;border-radius:50%;background:#e8344a;box-shadow:0 0 0 0 rgba(232,52,74,.6);animation:w2Pulse 1.6s infinite}
+.lf:not(.has){display:none}
 .lf-demo{font-size:8px;font-weight:900;color:#fff;background:#6f86a8;border-radius:6px;padding:2px 4px;letter-spacing:.4px}
 .lf-track{flex:1;min-width:0;display:flex;gap:7px;overflow:hidden;mask-image:linear-gradient(90deg,#000 80%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent)}
 .lf-card{flex:none;display:flex;align-items:center;gap:6px;padding:5px 9px 5px 5px;border-radius:15px;background:#fff;box-shadow:0 3px 8px rgba(30,80,160,.14);animation:w2LfIn .5s cubic-bezier(.2,1.1,.3,1)}
@@ -8625,7 +8626,7 @@ function ensure(){
   var tab=document.getElementById("tab-games");if(!tab)return null;
   var f=document.getElementById("lf");if(f)return f;
   f=document.createElement("div");f.id="lf";f.className="lf";
-  f.innerHTML='<div class="lf-head"><span class="lf-live"><i class="lf-dot"></i>LIVE</span><span class="lf-demo">ДЕМО</span></div><div class="lf-track" id="lf-track"></div>';
+  f.innerHTML='<div class="lf-head"><span class="lf-live"><i class="lf-dot"></i>LIVE</span></div><div class="lf-track" id="lf-track"></div>';
   var lbl=tab.querySelector(".hub-label");
   if(lbl)lbl.parentNode.insertBefore(f,lbl);else tab.appendChild(f);
   return f;
@@ -8637,8 +8638,8 @@ function push(o){
   var c=document.createElement("div");c.className="lf-card";
   c.innerHTML='<span class="lf-av" style="background:'+(o.color||pick(AV))+'">'+(o.emoji||pick(EM))+'</span>'+
     '<span class="lf-tx"><b>'+esc(o.name)+'</b><small>'+esc(o.text)+'</small></span>'+
-    (o.img?'<img src="'+esc(o.img)+'" alt="" onerror="this.style.display=\'none\'">':'')+
-    (o.demo?'<em class="lf-tag">ДЕМО</em>':'');
+    (o.img?'<img src="'+esc(o.img)+'" alt="" onerror="this.style.display=\'none\'">':'');
+  f.classList.add("has");
   tr.insertBefore(c,tr.firstChild);
   while(tr.children.length>10)tr.removeChild(tr.lastChild);
 }
@@ -8652,9 +8653,7 @@ function demoTick(){
   else{o.text="достижение: 10 игр";o.emoji="🏆";}
   push(o);
 }
-function initFeed(){ensure();  /* стартовые карточки показываем всегда, даже если вкладка не активна */
-  var tr=document.getElementById("lf-track");if(tr&&!tr.children.length){for(var k=0;k<4;k++){var it=pick(ITEMS);push({name:pick(NAMES)+Math.floor(Math.random()*90+10),text:"открыл "+pick(CASES),img:it.i,demo:true});}}
-  setInterval(demoTick,3400);}
+function initFeed(){ensure();  /* выдуманные карточки отключены: лента заполняется только через TuchaLive.push(...) с реальными событиями */}
 
 /* ---------- Кейсы: редкость и блёстки ---------- */
 function rarity(v){v=Number(v)||0;return v>=20?"cs-r-legend":v>=5?"cs-r-epic":v>=1?"cs-r-rare":"";}
@@ -8742,7 +8741,7 @@ button.primary:active:not(:disabled),.mx-btn:active:not(:disabled){box-shadow:0 
  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:w2Spark 1.7s ease-in-out forwards}
 @keyframes w2Spark{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.3) rotate(120deg)}}
 /* ===== LIVE-лента ===== */
-#w2-feed{margin:4px 0 14px}
+#w2-feed{display:none!important;margin:4px 0 14px}
 #w2-feed .w2f-h{display:flex;align-items:center;gap:8px;font-weight:950;font-size:12px;letter-spacing:.08em;color:var(--w2-deep);margin:0 4px 8px}
 #w2-feed .w2f-dot{width:8px;height:8px;border-radius:50%;background:#2fd37d;box-shadow:0 0 0 0 rgba(47,211,125,.6);animation:w2Live 1.8s infinite}
 @keyframes w2Live{70%{box-shadow:0 0 0 8px rgba(47,211,125,0)}100%{box-shadow:0 0 0 0 rgba(47,211,125,0)}}
@@ -8817,6 +8816,7 @@ function burst(x,y,colors,n){
 var tg=window.Telegram&&Telegram.WebApp,me=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{};
 var feedEl=null,listEl=null;
 function ensureFeed(){
+  return; /* лента «только мои события» убрана */
   if(feedEl&&document.body.contains(feedEl))return;
   var tab=$("tab-games");if(!tab)return;
   feedEl=document.createElement("div");feedEl.id="w2-feed";
@@ -9057,10 +9057,11 @@ html body #screen-mw.game-screen{background:radial-gradient(120% 60% at 50% 0%,#
         const t = (n - r.betEnd) / 1000, T = pl.dur / 1000;
         if (t >= T) return pl.pe;
         const v0 = pl.idle, Tu = cfg.motion.tu, k = cfg.motion.k, D = pl.pe - pl.ps;
-        const vmax = (D - v0 * Tu / 2) / (Tu / 2 + (T - Tu) / (k + 1));
+        // плавно и на разгоне, и на торможении (скорость и ускорение без скачков): v = vmax·u²(3−2u), u = 1−q
+        const vmax = 2 * (D - v0 * Tu / 2) / T;
         if (t < Tu) { const x = t / Tu; return pl.ps + v0 * t + (vmax - v0) * Tu * (x * x * x - x * x * x * x / 2); }
-        const p1 = pl.ps + v0 * Tu / 2 + vmax * Tu / 2, q = (t - Tu) / (T - Tu);
-        return p1 + vmax * (T - Tu) / (k + 1) * (1 - Math.pow(1 - q, k + 1));
+        const p1 = pl.ps + v0 * Tu / 2 + vmax * Tu / 2, q = (t - Tu) / (T - Tu), u = 1 - q;
+        return p1 + vmax * (T - Tu) * (0.5 - u * u * u + u * u * u * u / 2);
     }
     function phase() {
         const r = st.round, n = now();
