@@ -2679,12 +2679,12 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
 .esc-card.shake{animation:escShake .32s}
 @keyframes escShake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
 .esc-mult-box{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-.esc-mult{font-size:clamp(30px,11.5vw,50px);font-weight:950;line-height:1;letter-spacing:-.5px;color:#fff;text-shadow:0 0 18px rgba(255,255,255,.45)}
+.esc-mult{font-size:clamp(20px,6.6vw,30px);font-weight:950;line-height:1;letter-spacing:-.5px;color:#fff;text-shadow:0 0 18px rgba(255,255,255,.45)}
 .esc-mult.neg{color:#ff5a7a;text-shadow:0 0 20px rgba(255,90,122,.6)}
 .esc-mult.pos{color:#37e2a0;text-shadow:0 0 20px rgba(55,226,160,.6)}
 .esc-mult.bump{animation:escBump .22s}
 @keyframes escBump{0%{transform:scale(1.18)}100%{transform:scale(1)}}
-.esc-sub{margin-top:6px;min-height:18px;font-size:14px;font-weight:900;color:#9fb3e6}
+.esc-sub{margin-top:4px;min-height:16px;font-size:12px;font-weight:900;color:#9fb3e6}
 .esc-sub.pos{color:#37e2a0}.esc-sub.neg{color:#ff7a96}
 .esc-panel{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
 .esc-bet-row{display:flex;gap:8px}
@@ -2703,6 +2703,9 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
 html body:not(.dark) #screen-escape .game-top-bar .balance{display:flex!important;align-items:center!important;gap:8px!important;height:44px;padding:4px 14px 4px 6px!important;margin:0!important;border-radius:22px!important;background:rgba(255,255,255,.9)!important;border:1.5px solid rgba(255,255,255,.95)!important;box-shadow:0 4px 14px rgba(60,110,200,.14)!important;color:#14284d!important;font-size:15px!important;font-weight:900!important;pointer-events:none;cursor:default}
 html body:not(.dark) #screen-escape .game-top-bar .balance-icon{display:grid!important;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-size:17px;font-weight:900;background:linear-gradient(145deg,#6ee7b7,#16a56d)!important;color:#fff!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
 html body #tab-games .games-grid .game-card.esc-hub-card{grid-column:1 / -1!important;width:100%!important;justify-self:stretch!important;aspect-ratio:2.3/1!important;border-radius:28px!important}
+html body #screen-escape .game-top-bar .balance,html body:not(.dark) #screen-escape .game-top-bar .balance,html body.dark #screen-escape .game-top-bar .balance{display:none!important}
+#screen-escape .game-top-bar{padding-top:8px!important;padding-bottom:8px!important}
+#screen-escape .esc-wrap{padding-top:8px}
 </style>
 </head>
 
@@ -9398,7 +9401,7 @@ const E = id => document.getElementById(id);
 const cv = E("esc-cv"), card = E("esc-card"), multEl = E("esc-mult"), subEl = E("esc-sub"), btn = E("esc-go"),
       betEl = E("esc-bet"), histEl = E("esc-hist"), sndBtn = E("esc-snd");
 const ctx = cv.getContext("2d");
-const TAU = Math.PI * 2, START_MULT = 0.70, MAX_BET = 100, GH = 0.44; // GH — половина ширины выреза (рад), вырез всегда открыт
+const TAU = Math.PI * 2, START_MULT = 0.70, MAX_BET = 100, GH = 0.44, SPD = 0.5; // GH — половина ширины выреза (рад), вырез всегда открыт
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const wrapPi = x => { while (x > Math.PI) x -= TAU; while (x < -Math.PI) x += TAU; return x; };
 const r2 = v => Math.round(v * 100) / 100;
@@ -9477,39 +9480,57 @@ function burst(x, y, n, cols, spd, life) {
 function pop(x, y, txt, col) { S.pops.push({ x: x, y: y, t: txt, c: col, l: 1 }); }
 
 /* ---------- физика ---------- */
-function tau() { return S.phase === "fall" ? 1.25 : S.open ? 1.3 : Math.min(2.2, 1.12 + 0.05 * S.hits); }
+function tau() { return 1; }
 
 function startRound(res) {
   S.res = res; S.hits = 0; S.open = false; S.exiting = false; S.aim = null; S.t = 0; S.lastHit = 0; S.settled = 0; S.acc = 0; S.shatter = 0;
   S.ball.x = cx + (Math.random() - 0.5) * R * 0.3; S.ball.y = cy - R * 0.25;
   S.ball.vx = (Math.random() < 0.5 ? -1 : 1) * R * (1.4 + Math.random() * 1.0); S.ball.vy = R * 0.2;
-  S.w = (Math.random() < 0.5 ? -1 : 1) * 0.9; S.a = Math.random() * TAU;
+  S.w = SPD; S.plan = false;
   S.trail = []; S.phase = "play"; S.startReal = performance.now(); S.zone.w = S.zone.l = 0.8;
   setMult(START_MULT, "neg"); setSub("", "");
+  avoidGap();
 }
 
-function predictAim() {
-  const b = S.ball; let x = b.x, y = b.y, vx = b.vx, vy = b.vy, t = 0;
-  for (let i = 0; i < 300; i++) {
+// где и когда шарик долетит до стенки, если ничего не менять
+function predictImpact(x, y, vx, vy) {
+  let t = 0;
+  for (let i = 0; i < 400; i++) {
     vy += G * 0.01; x += vx * 0.01; y += vy * 0.01; t += 0.01;
-    if (Math.hypot(x - cx, y - cy) >= Ri - rb) return { phi: Math.atan2(y - cy, x - cx), tEnd: S.t + t };
+    if (Math.hypot(x - cx, y - cy) >= Ri - rb) return { phi: Math.atan2(y - cy, x - cx), T: t };
   }
-  return { phi: Math.atan2(b.y - cy, b.x - cx), tEnd: S.t + 0.5 };
+  return { phi: Math.atan2(y - cy, x - cx), T: t };
 }
-
-// Последний (N-й) удар: шарик отскакивает прицельно в нужную сторону — WIN слева, LOSE справа.
-function aimShot() {
-  const b = S.ball, side = S.res.win ? -1 : 1; let best = null, bs = -1e9;
-  for (let i = 0; i < 14; i++) {
-    const off = 0.25 + Math.random() * 0.7, phi = side < 0 ? Math.PI - off : off;
-    const tx = cx + Math.cos(phi) * R, ty = cy + Math.sin(phi) * R, d = Math.hypot(tx - b.x, ty - b.y);
-    const sc = Math.min(d, 1.4 * R) / R - 0.6 * Math.abs(wrapPi(phi - S.a));   // подальше от шарика, но чтобы вырезу было недалеко ехать
-    if (sc > bs) { bs = sc; best = { phi: phi, tx: tx, ty: ty, d: d }; }
+// Кольцо крутится ровно, поэтому «уворачивается» шарик: чуть поворачиваем его полёт, чтобы он не попал в вырез раньше времени
+function avoidGap() {
+  const b = S.ball, sp = Math.hypot(b.vx, b.vy) || 1, a0 = Math.atan2(b.vy, b.vx);
+  const offs = [0, 0.06, -0.06, 0.12, -0.12, 0.2, -0.2, 0.3, -0.3, 0.45, -0.45, 0.6, -0.6];
+  for (let i = 0; i < offs.length; i++) {
+    const vx = Math.cos(a0 + offs[i]) * sp, vy = Math.sin(a0 + offs[i]) * sp, p = predictImpact(b.x, b.y, vx, vy);
+    if (Math.abs(wrapPi(S.a + SPD * p.T - p.phi)) > GH + 0.45) { b.vx = vx; b.vy = vy; return; }
   }
-  const err = Math.abs(wrapPi(best.phi - S.a));
-  const t = clamp(Math.max(best.d / (3.0 * R), err / 6 + 0.15), 0.3, 0.95);   // кольцу нужно успеть довернуть вырез
-  b.vx = (best.tx - b.x) / t; b.vy = (best.ty - b.y - 0.5 * G * t * t) / t;
-  S.aim = { phi: best.phi, tEnd: S.t + t };
+}
+// Последний удар: ищем бросок, при котором шарик долетит до выреза ровно в тот момент, когда вырез окажется на нужной стороне (WIN — слева, LOSE — справа)
+function planExit() {
+  const b = S.ball, win = S.res.win, rr = Ri - rb, cand = [];
+  for (let t = 0.35; t <= 1.5; t += 0.05) {
+    const g = S.a + SPD * t, c = Math.cos(g);
+    if (win ? c > -0.3 : c < 0.3) continue;
+    const tx = cx + Math.cos(g) * rr, ty = cy + Math.sin(g) * rr;
+    const vx = (tx - b.x) / t, vy = (ty - b.y - 0.5 * G * t * t) / t, sp = Math.hypot(vx, vy);
+    if (sp < VMIN * 0.8 || sp > VMIN * 2.0) continue;
+    let ok = true;
+    for (let u = 0.02; u < t - 0.03; u += 0.02) {
+      if (Math.hypot(b.x + vx * u - cx, b.y + vy * u + 0.5 * G * u * u - cy) >= rr - 0.5) { ok = false; break; }
+    }
+    if (!ok) continue;
+    if (vx * Math.cos(g) + (vy + G * t) * Math.sin(g) < R * 0.5) continue;
+    cand.push({ vx: vx, vy: vy });
+  }
+  if (!cand.length) return false;
+  const p = cand[(Math.random() * cand.length) | 0];
+  b.vx = p.vx; b.vy = p.vy; S.plan = true;
+  return true;
 }
 
 function onHit(nx, ny, phi, vn) {
@@ -9534,36 +9555,16 @@ function onHit(nx, ny, phi, vn) {
   const j = (Math.random() - 0.5) * 0.12, c = Math.cos(j), s = Math.sin(j), vx = b.vx * c - b.vy * s, vy = b.vx * s + b.vy * c;
   b.vx = vx; b.vy = vy;
   const sp = Math.hypot(b.vx, b.vy) || 1;
-  const tg = S.hits >= N ? clamp(sp, VMIN, VMIN * 1.35) : clamp(Math.max(sp, VMIN * (1 + 0.035 * Math.min(S.hits, 25))), VMIN, R * 7);
+  const tg = S.hits >= N ? clamp(sp, VMIN, VMIN * 1.35) : clamp(Math.max(sp, VMIN * (1 + 0.015 * Math.min(S.hits, 25))), VMIN, R * 7);
   b.vx *= tg / sp; b.vy *= tg / sp;
-  if (S.hits === N) {            // лёд трескается — вырез открыт
-    S.open = true; S.openReal = performance.now();
-    aimShot();
-  }
+  S.plan = false;
+  if (S.hits >= N) {             // нужное число ударов набрано — ищем момент вылететь
+    if (!S.open) { S.open = true; S.openReal = performance.now(); }
+    if (!planExit()) avoidGap();
+  } else avoidGap();
 }
 
-function ringControl(dt) {
-  if (!S.open) {
-    // кольцо всегда крутится; вырез просто «уворачивается» от шарика, пока не набрано нужное число ударов
-    const sgn = S.w >= 0 ? 1 : -1, base = sgn * (0.9 + 0.07 * Math.min(S.hits, 20));
-    const p = predictAim(), T = Math.max(0.03, p.tEnd - S.t);
-    const d = wrapPi(S.a + S.w * T - p.phi), safe = GH + 0.4;
-    if (Math.abs(d) < safe) {
-      const goal = (d >= 0 ? 1 : -1) * (safe + 0.12);
-      const wd = clamp(S.w + (goal - d) / T, -7, 7);
-      S.w += clamp(wd - S.w, -22 * dt, 22 * dt);
-    } else {
-      S.w += (base - S.w) * Math.min(1, dt * 1.2);
-      if (Math.abs(S.w) < 0.4) S.w = sgn * 0.4;
-    }
-  } else {
-    if (!S.aim || S.t > S.aim.tEnd + 0.05) S.aim = predictAim();
-    const err = wrapPi(S.aim.phi - S.a), rem = Math.max(0.1, S.aim.tEnd - S.t);
-    const wd = clamp(err / rem, -9, 9);
-    S.w += clamp(wd - S.w, -30 * dt, 30 * dt);
-  }
-  S.a += S.w * dt;
-}
+function ringControl(dt) { S.w = SPD; S.a += SPD * dt; }
 
 function startFall() {
   const b = S.ball, win = S.res.win;
@@ -9571,7 +9572,7 @@ function startFall() {
   const xt = win ? clamp(b.x - 0.03 * W, 0.10 * W, 0.40 * W) : clamp(b.x + 0.03 * W, 0.60 * W, 0.90 * W);
   const dy = Math.max(1, floorY - b.y), t = (-b.vy + Math.sqrt(b.vy * b.vy + 2 * G * dy)) / G;
   const xl = b.x + b.vx * t;
-  if (win ? xl > 0.46 * W : xl < 0.54 * W) b.vx = (xt - b.x) / Math.max(0.2, t);   // иначе летит как летит
+  if (win ? (xl > 0.46 * W || xl < 0.08 * W) : (xl < 0.54 * W || xl > 0.92 * W)) b.vx = (xt - b.x) / Math.max(0.2, t);   // иначе летит как летит
 }
 
 function simStep(dt) {
@@ -9583,10 +9584,11 @@ function simStep(dt) {
     const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy) || 0.0001;
     if (!S.exiting && d >= Ri - rb) {
       const phi = Math.atan2(dy, dx);
-      if (S.open && Math.abs(wrapPi(phi - S.a)) < GH) S.exiting = true;
+      if (S.open && S.plan && Math.abs(wrapPi(phi - S.a)) < GH) S.exiting = true;
       else {
         const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny;
         if (vn > 0) {
+          S.plan = false;
           b.x = cx + nx * (Ri - rb - 0.01); b.y = cy + ny * (Ri - rb - 0.01);
           b.vx -= 1.985 * vn * nx; b.vy -= 1.985 * vn * ny;
           const kick = S.w * Ri * 0.10; b.vx += -ny * kick; b.vy += nx * kick;
@@ -9596,15 +9598,21 @@ function simStep(dt) {
     }
     if (S.exiting && d > Ro + rb) startFall();
     // страховка: шарик долго не бьётся — подбрасываем
-    if (!S.open && S.t - S.lastHit > 1.2) { b.vy = -R * 2.6; b.vx = (Math.random() < 0.5 ? -1 : 1) * R * 1.2; S.lastHit = S.t; }
+    if (!S.open && S.t - S.lastHit > 1.2) { b.vy = -R * 2.6; b.vx = (Math.random() < 0.5 ? -1 : 1) * R * 1.2; S.lastHit = S.t; avoidGap(); }
   } else if (S.phase === "fall") {
-    S.w += ((S.w >= 0 ? 1 : -1) * 0.9 - S.w) * Math.min(1, dt * 2); S.a += S.w * dt;
+    S.a += SPD * dt;
     b.vy += G * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+    // шарик остаётся в своей половине (WIN слева / LOSE справа), когда уже ниже кольца
+    if (b.y > cy + R) {
+      const mid = W / 2, lim = rb * 1.5;
+      if (S.res.win && b.x > mid - lim) { b.x = mid - lim; b.vx = -Math.abs(b.vx) * 0.3; }
+      if (!S.res.win && b.x < mid + lim) { b.x = mid + lim; b.vx = Math.abs(b.vx) * 0.3; }
+    }
     if (b.x < rb) { b.x = rb; b.vx = Math.abs(b.vx) * 0.5; }
     if (b.x > W - rb) { b.x = W - rb; b.vx = -Math.abs(b.vx) * 0.5; }
     if (b.y >= floorY) {
       b.y = floorY;
-      if (Math.abs(b.vy) > R * 0.7) { b.vy *= -0.42; b.vx *= 0.7; burst(b.x, b.y, 6, S.res.win ? ["#37e2a0", "#fff"] : ["#ff5a7a", "#fff"], R * 0.7, 0.5); tone(S.res.win ? 520 : 150, 0.09, "triangle", 0.06); }
+      if (Math.abs(b.vy) > R * 0.7) { b.vy *= -0.42; b.vx *= 0.2; burst(b.x, b.y, 6, S.res.win ? ["#37e2a0", "#fff"] : ["#ff5a7a", "#fff"], R * 0.7, 0.5); tone(S.res.win ? 520 : 150, 0.09, "triangle", 0.06); }
       else { b.vy = 0; b.vx *= 0.9; if (Math.abs(b.vx) < R * 0.15) b.vx = 0; }
     }
     if (b.y >= floorY - 0.5 && b.vy === 0 && b.vx === 0) S.settled += dt; else S.settled = 0;
@@ -9698,11 +9706,11 @@ function frame(ts) {
     let guard = 0;
     while (S.acc >= 1 / 240 && guard++ < 40) { simStep(1 / 240); S.acc -= 1 / 240; if (S.phase === "idle") break; }
     const nowr = performance.now();
-    if (S.phase === "play" && S.open && nowr - S.openReal > 4500) forceExit();
+    if (S.phase === "play" && S.open && nowr - S.openReal > 15000) forceExit();
     if (S.phase === "fall" && S.settled > 0.5) finishRound();
     else if (S.phase !== "idle" && nowr - S.startReal > 30000) finishRound();
   } else {
-    S.t += rdt; S.a += 0.5 * rdt;
+    S.t += rdt; S.a += SPD * rdt;
     const k = Math.min(1, rdt * 3);
     S.ball.x += (cx + Math.cos(S.t * 0.9) * R * 0.35 - S.ball.x) * k; S.ball.y += (cy + Math.sin(S.t * 1.3) * R * 0.28 - S.ball.y) * k;
   }
