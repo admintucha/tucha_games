@@ -9416,7 +9416,7 @@ const E = id => document.getElementById(id);
 const cv = E("esc-cv"), card = E("esc-card"), multEl = E("esc-mult"), subEl = E("esc-sub"), btn = E("esc-go"),
       betEl = E("esc-bet"), histEl = E("esc-hist"), sndBtn = E("esc-snd");
 const ctx = cv.getContext("2d");
-const TAU = Math.PI * 2, START_MULT = 0.80, MAX_BET = 100, GH = 0.44, TS = 0.85, SPD = 0.65 / TS; // GH — половина ширины выреза (рад), вырез всегда открыт
+const TAU = Math.PI * 2, START_MULT = 0.80, MAX_BET = 100, GH = 0.30, TS = 0.85, SPD = 0.65 / TS; // GH — половина ширины выреза (рад), вырез всегда открыт
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const wrapPi = x => { while (x > Math.PI) x -= TAU; while (x < -Math.PI) x += TAU; return x; };
 const r2 = v => Math.round(v * 100) / 100;
@@ -9519,33 +9519,39 @@ function predictImpact(x, y, vx, vy) {
 // Кольцо крутится ровно, поэтому «уворачивается» шарик: чуть поворачиваем его полёт, чтобы он не попал в вырез раньше времени
 function avoidGap() {
   const b = S.ball, sp = Math.hypot(b.vx, b.vy) || 1, a0 = Math.atan2(b.vy, b.vx);
-  const offs = [0, 0.06, -0.06, 0.12, -0.12, 0.2, -0.2, 0.3, -0.3, 0.45, -0.45, 0.6, -0.6];
+  const offs = [0, 0.06, -0.06, 0.12, -0.12, 0.2, -0.2, 0.3, -0.3, 0.45, -0.45, 0.6, -0.6, 0.8, -0.8, 1.0, -1.0];
   for (let i = 0; i < offs.length; i++) {
     const vx = Math.cos(a0 + offs[i]) * sp, vy = Math.sin(a0 + offs[i]) * sp, p = predictImpact(b.x, b.y, vx, vy);
-    if (Math.abs(wrapPi(S.a + SPD * p.T - p.phi)) > GH + 0.45) { b.vx = vx; b.vy = vy; return; }
+    if (Math.abs(wrapPi(S.a + SPD * p.T - p.phi)) > GH + 0.4) { b.vx = vx; b.vy = vy; return; }
   }
 }
 // Последний удар: ищем бросок, при котором шарик долетит до выреза ровно в тот момент, когда вырез окажется на нужной стороне (WIN — слева, LOSE — справа)
 function planExit() {
-  const b = S.ball, win = S.res.win, rr = Ri - rb, cand = [];
-  for (let t = 0.35; t <= 1.5; t += 0.05) {
-    const g = S.a + SPD * t, c = Math.cos(g);
-    if (win ? c > -0.3 : c < 0.3) continue;
-    const tx = cx + Math.cos(g) * rr, ty = cy + Math.sin(g) * rr;
-    const vx = (tx - b.x) / t, vy = (ty - b.y - 0.5 * G * t * t) / t, sp = Math.hypot(vx, vy);
-    if (sp < VMIN * 0.8 || sp > VMIN * 2.0) continue;
-    let ok = true;
-    for (let u = 0.02; u < t - 0.03; u += 0.02) {
-      if (Math.hypot(b.x + vx * u - cx, b.y + vy * u + 0.5 * G * u * u - cy) >= rr - 0.5) { ok = false; break; }
+  const b = S.ball, win = S.res.win, rr = Ri - rb;
+  const lvls = [{ c: 0.3, lo: 0.8, hi: 2.0, out: 0.5 }, { c: 0.0, lo: 0.6, hi: 2.6, out: 0.3 }, { c: -2, lo: 0.5, hi: 3.2, out: 0.1 }];
+  for (let L = 0; L < lvls.length; L++) {
+    const lv = lvls[L], cand = [];
+    for (let t = 0.3; t <= 2.4; t += 0.03) {
+      const g = S.a + SPD * t, c = Math.cos(g);
+      if (win ? c > -lv.c : c < lv.c) continue;   // WIN — вырез слева, LOSE — справа
+      const tx = cx + Math.cos(g) * rr, ty = cy + Math.sin(g) * rr;
+      const vx = (tx - b.x) / t, vy = (ty - b.y - 0.5 * G * t * t) / t, sp = Math.hypot(vx, vy);
+      if (sp < VMIN * lv.lo || sp > VMIN * lv.hi) continue;
+      let ok = true;
+      for (let u = 0.02; u < t - 0.03; u += 0.02) {
+        if (Math.hypot(b.x + vx * u - cx, b.y + vy * u + 0.5 * G * u * u - cy) >= rr - 0.5) { ok = false; break; }
+      }
+      if (!ok) continue;
+      if (vx * Math.cos(g) + (vy + G * t) * Math.sin(g) < R * lv.out) continue;
+      cand.push({ vx: vx, vy: vy });
     }
-    if (!ok) continue;
-    if (vx * Math.cos(g) + (vy + G * t) * Math.sin(g) < R * 0.5) continue;
-    cand.push({ vx: vx, vy: vy });
+    if (cand.length) {
+      const p = cand[(Math.random() * Math.min(cand.length, 8)) | 0];   // берём один из самых ранних вариантов — вылет сразу после последнего удара
+      b.vx = p.vx; b.vy = p.vy; S.plan = true;
+      return true;
+    }
   }
-  if (!cand.length) return false;
-  const p = cand[(Math.random() * cand.length) | 0];
-  b.vx = p.vx; b.vy = p.vy; S.plan = true;
-  return true;
+  return false;
 }
 
 function onHit(nx, ny, phi, vn) {
@@ -9570,7 +9576,8 @@ function onHit(nx, ny, phi, vn) {
   const j = (Math.random() - 0.5) * 0.07, c = Math.cos(j), s = Math.sin(j), vx = b.vx * c - b.vy * s, vy = b.vx * s + b.vy * c;
   b.vx = vx; b.vy = vy;
   const sp = Math.hypot(b.vx, b.vy) || 1;
-  const tg = S.hits >= N ? clamp(sp, VMIN, VMIN * 1.35) : clamp(sp, VMIN * 0.9, VMIN * 1.6);
+  const base = VMIN * Math.min(1.9, 1 + 0.05 * Math.min(S.hits, 30));
+  const tg = S.hits >= N ? clamp(sp, VMIN, VMIN * 1.35) : clamp(sp, base * 0.92, base * 1.35);
   b.vx *= tg / sp; b.vy *= tg / sp;
   S.plan = false;
   if (S.hits >= N) {             // нужное число ударов набрано — ищем момент вылететь
@@ -9599,7 +9606,7 @@ function simStep(dt) {
     const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy) || 0.0001;
     if (!S.exiting && d >= Ri - rb) {
       const phi = Math.atan2(dy, dx);
-      if (S.open && S.plan && Math.abs(wrapPi(phi - S.a)) < GH) S.exiting = true;
+      if (S.open && Math.abs(wrapPi(phi - S.a)) < GH - 0.04) S.exiting = true;
       else {
         const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny;
         if (vn > 0) {
@@ -9721,7 +9728,7 @@ function frame(ts) {
     let guard = 0;
     while (S.acc >= 1 / 240 && guard++ < 40) { simStep(1 / 240); S.acc -= 1 / 240; if (S.phase === "idle") break; }
     const nowr = performance.now();
-    if (S.phase === "play" && S.open && nowr - S.openReal > 15000) forceExit();
+    if (S.phase === "play" && S.open && nowr - S.openReal > 4500) forceExit();
     if (S.phase === "fall" && S.settled > 0.5) finishRound();
     else if (S.phase !== "idle" && nowr - S.startReal > 70000) finishRound();
   } else {
