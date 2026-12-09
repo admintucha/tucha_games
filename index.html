@@ -9416,7 +9416,7 @@ const E = id => document.getElementById(id);
 const cv = E("esc-cv"), card = E("esc-card"), multEl = E("esc-mult"), subEl = E("esc-sub"), btn = E("esc-go"),
       betEl = E("esc-bet"), histEl = E("esc-hist"), sndBtn = E("esc-snd");
 const ctx = cv.getContext("2d");
-const TAU = Math.PI * 2, START_MULT = 0.70, MAX_BET = 100, GH = 0.44, TS = 0.7, SPD = 0.5 / TS; // GH — половина ширины выреза (рад), вырез всегда открыт
+const TAU = Math.PI * 2, START_MULT = 0.80, MAX_BET = 100, GH = 0.44, TS = 0.85, SPD = 0.65 / TS; // GH — половина ширины выреза (рад), вырез всегда открыт
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const wrapPi = x => { while (x > Math.PI) x -= TAU; while (x < -Math.PI) x += TAU; return x; };
 const r2 = v => Math.round(v * 100) / 100;
@@ -9561,16 +9561,16 @@ function onHit(nx, ny, phi, vn) {
     if (S.res.gold && S.res.gold.indexOf(S.hits) >= 0) {
       S.gold = 1; bump();
       burst(b.x, b.y, 26, ["#ffd34d", "#fff3a6", "#ffae00"], R * 1.6, 0.9);
-      pop(cx, cy - R * 0.55, "ЗОЛОТОЙ УДАР ×1.30", "#ffd34d");
+      pop(cx, cy - R * 0.55, "ЗОЛОТОЙ УДАР ×1.20", "#ffd34d");
       tone(660, 0.12, "triangle", 0.07); tone(880, 0.12, "triangle", 0.07, 0.07); tone(1320, 0.18, "triangle", 0.07, 0.14);
       haptic("heavy");
     }
   }
   // лёгкий разброс, чтобы шарик не ходил по одной траектории, и разгон: чем больше ударов — тем быстрее
-  const j = (Math.random() - 0.5) * 0.12, c = Math.cos(j), s = Math.sin(j), vx = b.vx * c - b.vy * s, vy = b.vx * s + b.vy * c;
+  const j = (Math.random() - 0.5) * 0.07, c = Math.cos(j), s = Math.sin(j), vx = b.vx * c - b.vy * s, vy = b.vx * s + b.vy * c;
   b.vx = vx; b.vy = vy;
   const sp = Math.hypot(b.vx, b.vy) || 1;
-  const tg = S.hits >= N ? clamp(sp, VMIN, VMIN * 1.35) : clamp(VMIN, VMIN, R * 7);
+  const tg = S.hits >= N ? clamp(sp, VMIN, VMIN * 1.35) : clamp(sp, VMIN * 0.9, VMIN * 1.6);
   b.vx *= tg / sp; b.vy *= tg / sp;
   S.plan = false;
   if (S.hits >= N) {             // нужное число ударов набрано — ищем момент вылететь
@@ -9605,8 +9605,8 @@ function simStep(dt) {
         if (vn > 0) {
           S.plan = false;
           b.x = cx + nx * (Ri - rb - 0.01); b.y = cy + ny * (Ri - rb - 0.01);
-          b.vx -= 1.985 * vn * nx; b.vy -= 1.985 * vn * ny;
-          const kick = S.w * Ri * 0.10; b.vx += -ny * kick; b.vy += nx * kick;
+          b.vx -= 1.96 * vn * nx; b.vy -= 1.96 * vn * ny;
+          const kick = S.w * Ri * 0.16; b.vx += -ny * kick; b.vy += nx * kick;
           if (vn > R * 0.28) onHit(nx, ny, phi, vn);
         }
       }
