@@ -2745,7 +2745,7 @@ html body #screen-escape .game-top-bar .balance,html body:not(.dark) #screen-esc
         <div class="games-grid">
             <div class="game-card" data-game="roulette" onclick="openGameScreen('roulette')"><img src="./rulet.png" alt="Рулетка"></div>
             <div class="game-card" data-game="upgrade" onclick="openGameScreen('upgrade')"><img src="./apgre.png" alt="Апгрейд"></div>
-            <div class="game-card esc-hub-card" data-game="escape" onclick="openGameScreen('escape')"><svg viewBox="0 0 460 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="eg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#74b4ff"/><stop offset="1" stop-color="#6a56f5"/></linearGradient><radialGradient id="eb"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#e08a00"/></radialGradient></defs><circle cx="110" cy="100" r="64" fill="none" stroke="url(#eg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="300 102" transform="rotate(-40 110 100)"/><circle cx="132" cy="122" r="8" fill="url(#eb)"/><text x="215" y="96" fill="#fff" font-size="42" font-weight="900" font-family="system-ui,sans-serif">ESCAPE</text><text x="217" y="128" fill="#8fb4ff" font-size="16" font-weight="800" font-family="system-ui,sans-serif">шарик · иксы · до x100</text><rect x="372" y="22" width="64" height="26" rx="13" fill="#ff5a7a"/><text x="404" y="40" fill="#fff" font-size="14" font-weight="900" text-anchor="middle" font-family="system-ui,sans-serif">NEW</text></svg></div>
+            <div class="game-card esc-hub-card" data-game="escape" onclick="openGameScreen('escape')"><svg viewBox="0 0 460 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="eg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#74b4ff"/><stop offset="1" stop-color="#6a56f5"/></linearGradient><radialGradient id="eb"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#e08a00"/></radialGradient></defs><circle cx="110" cy="100" r="64" fill="none" stroke="url(#eg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="300 102" transform="rotate(-40 110 100)"/><circle cx="132" cy="122" r="8" fill="url(#eb)"/><text x="215" y="96" fill="#fff" font-size="42" font-weight="900" font-family="system-ui,sans-serif">ESCAPE</text><text x="217" y="128" fill="#8fb4ff" font-size="16" font-weight="800" font-family="system-ui,sans-serif">шарик · иксы · до x25</text><rect x="372" y="22" width="64" height="26" rx="13" fill="#ff5a7a"/><text x="404" y="40" fill="#fff" font-size="14" font-weight="900" text-anchor="middle" font-family="system-ui,sans-serif">NEW</text></svg></div>
         </div>
     </section>
 
@@ -9392,6 +9392,21 @@ html body #screen-mw.game-screen{top:0!important;bottom:0!important;z-index:160!
 })();
 </script>
 
+<style id="escape-topfix">
+/* ESCAPE: верхняя панель как у остальных игр (плавающая «таблетка»), не налезает на поле, поле помещается в экран */
+html body #screen-escape.game-screen{top:0!important;bottom:0!important;padding-top:0!important;z-index:160!important}
+html body #screen-escape .game-top-bar{position:relative!important;top:auto!important;z-index:30!important;box-sizing:border-box;flex:none;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+  height:56px!important;min-height:56px!important;margin:calc(8px + env(safe-area-inset-top,0px)) 12px 6px!important;padding:0 8px 0 6px!important;border-radius:22px!important;
+  background:rgba(255,255,255,.88)!important;border:1.5px solid rgba(255,255,255,.95)!important;box-shadow:0 8px 24px rgba(10,30,100,.25)!important;
+  backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+html body #screen-escape .game-back-btn{display:inline-flex!important;align-items:center;width:auto!important;height:40px;padding:0 12px!important;border-radius:16px!important;
+  font-size:15px!important;font-weight:800!important;line-height:1;color:#14284d!important;text-shadow:none!important;white-space:nowrap;background:transparent!important;border:0!important;box-shadow:none!important}
+html body #screen-escape .esc-snd{width:40px;height:40px;border-radius:14px;border:1px solid rgba(20,40,77,.15)!important;background:rgba(20,40,77,.07)!important;color:#14284d!important}
+html body #screen-escape .esc-wrap{padding-top:4px!important;gap:10px!important}
+/* поле целиком влезает в экран: ширина считается от доступной высоты (пропорция 514:565) */
+html body #screen-escape .esc-card{width:min(100%,calc((100vh - 345px) * .9097))!important;width:min(100%,calc((100dvh - 345px) * .9097))!important;min-width:min(100%,270px);align-self:center}
+html body #screen-escape .esc-hist{min-height:24px}
+</style>
 <script id="escape-js">
 /* ===== ESCAPE: шарик в вращающемся кольце. Исход решает сервер (escape_play), браузер рисует физику и подгоняет её под результат ===== */
 (function () {
@@ -9401,7 +9416,7 @@ const E = id => document.getElementById(id);
 const cv = E("esc-cv"), card = E("esc-card"), multEl = E("esc-mult"), subEl = E("esc-sub"), btn = E("esc-go"),
       betEl = E("esc-bet"), histEl = E("esc-hist"), sndBtn = E("esc-snd");
 const ctx = cv.getContext("2d");
-const TAU = Math.PI * 2, START_MULT = 0.70, MAX_BET = 100, GH = 0.44, SPD = 0.5; // GH — половина ширины выреза (рад), вырез всегда открыт
+const TAU = Math.PI * 2, START_MULT = 0.70, MAX_BET = 100, GH = 0.44, TS = 0.7, SPD = 0.5 / TS; // GH — половина ширины выреза (рад), вырез всегда открыт
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const wrapPi = x => { while (x > Math.PI) x -= TAU; while (x < -Math.PI) x += TAU; return x; };
 const r2 = v => Math.round(v * 100) / 100;
@@ -9480,7 +9495,7 @@ function burst(x, y, n, cols, spd, life) {
 function pop(x, y, txt, col) { S.pops.push({ x: x, y: y, t: txt, c: col, l: 1 }); }
 
 /* ---------- физика ---------- */
-function tau() { return 1; }
+function tau() { return TS; }   // общий замедлитель шарика (0.7 = на 30% медленнее)
 
 function startRound(res) {
   S.res = res; S.hits = 0; S.open = false; S.exiting = false; S.aim = null; S.t = 0; S.lastHit = 0; S.settled = 0; S.acc = 0; S.shatter = 0;
@@ -9546,7 +9561,7 @@ function onHit(nx, ny, phi, vn) {
     if (S.res.gold && S.res.gold.indexOf(S.hits) >= 0) {
       S.gold = 1; bump();
       burst(b.x, b.y, 26, ["#ffd34d", "#fff3a6", "#ffae00"], R * 1.6, 0.9);
-      pop(cx, cy - R * 0.55, "ЗОЛОТОЙ УДАР ×1.55", "#ffd34d");
+      pop(cx, cy - R * 0.55, "ЗОЛОТОЙ УДАР ×1.30", "#ffd34d");
       tone(660, 0.12, "triangle", 0.07); tone(880, 0.12, "triangle", 0.07, 0.07); tone(1320, 0.18, "triangle", 0.07, 0.14);
       haptic("heavy");
     }
@@ -9555,7 +9570,7 @@ function onHit(nx, ny, phi, vn) {
   const j = (Math.random() - 0.5) * 0.12, c = Math.cos(j), s = Math.sin(j), vx = b.vx * c - b.vy * s, vy = b.vx * s + b.vy * c;
   b.vx = vx; b.vy = vy;
   const sp = Math.hypot(b.vx, b.vy) || 1;
-  const tg = S.hits >= N ? clamp(sp, VMIN, VMIN * 1.35) : clamp(Math.max(sp, VMIN * (1 + 0.015 * Math.min(S.hits, 25))), VMIN, R * 7);
+  const tg = S.hits >= N ? clamp(sp, VMIN, VMIN * 1.35) : clamp(VMIN, VMIN, R * 7);
   b.vx *= tg / sp; b.vy *= tg / sp;
   S.plan = false;
   if (S.hits >= N) {             // нужное число ударов набрано — ищем момент вылететь
@@ -9708,9 +9723,9 @@ function frame(ts) {
     const nowr = performance.now();
     if (S.phase === "play" && S.open && nowr - S.openReal > 15000) forceExit();
     if (S.phase === "fall" && S.settled > 0.5) finishRound();
-    else if (S.phase !== "idle" && nowr - S.startReal > 30000) finishRound();
+    else if (S.phase !== "idle" && nowr - S.startReal > 70000) finishRound();
   } else {
-    S.t += rdt; S.a += SPD * rdt;
+    S.t += rdt; S.a += SPD * TS * rdt;
     const k = Math.min(1, rdt * 3);
     S.ball.x += (cx + Math.cos(S.t * 0.9) * R * 0.35 - S.ball.x) * k; S.ball.y += (cy + Math.sin(S.t * 1.3) * R * 0.28 - S.ball.y) * k;
   }
