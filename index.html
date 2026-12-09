@@ -2664,6 +2664,46 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&display=swap" rel="stylesheet">
 <style id="mw-cover-css">html body #tab-games .hub-banner.mw-cover{height:auto!important;aspect-ratio:1939/811!important;width:100%!important;display:block!important}html body #tab-games .hub-banner.mw-cover img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}</style>
+<style id="escape-css">
+#screen-escape.game-screen{background:radial-gradient(circle at 14% 8%,rgba(255,255,255,.14) 0 60px,transparent 62px),radial-gradient(circle at 90% 22%,rgba(255,255,255,.09) 0 90px,transparent 92px),linear-gradient(180deg,#2d6cba 0%,#2f56a8 55%,#35408f 100%) !important}
+#screen-escape *{box-sizing:border-box}
+.esc-wrap{padding:12px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;margin:0 auto}
+.esc-top-r{display:flex;align-items:center;gap:8px}
+.esc-snd{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);font-size:17px;color:#fff;cursor:pointer}
+.esc-hist{display:flex;gap:6px;overflow-x:auto;min-height:26px;scrollbar-width:none}
+.esc-hist::-webkit-scrollbar{display:none}
+.esc-pill{flex:0 0 auto;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(10,20,60,.35);color:#fff}
+.esc-pill.w{color:#37e2a0}.esc-pill.l{color:#ff7a96}
+.esc-card{position:relative;width:100%;aspect-ratio:514/565;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#171b33,#0e1124);border:2px solid rgba(255,255,255,.14);box-shadow:0 14px 34px rgba(5,12,50,.45)}
+.esc-card canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.esc-card.shake{animation:escShake .32s}
+@keyframes escShake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
+.esc-mult-box{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.esc-mult{font-size:clamp(30px,11.5vw,50px);font-weight:950;line-height:1;letter-spacing:-.5px;color:#fff;text-shadow:0 0 18px rgba(255,255,255,.45)}
+.esc-mult.neg{color:#ff5a7a;text-shadow:0 0 20px rgba(255,90,122,.6)}
+.esc-mult.pos{color:#37e2a0;text-shadow:0 0 20px rgba(55,226,160,.6)}
+.esc-mult.bump{animation:escBump .22s}
+@keyframes escBump{0%{transform:scale(1.18)}100%{transform:scale(1)}}
+.esc-sub{margin-top:6px;min-height:18px;font-size:14px;font-weight:900;color:#9fb3e6}
+.esc-sub.pos{color:#37e2a0}.esc-sub.neg{color:#ff7a96}
+.esc-panel{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+.esc-bet-row{display:flex;gap:8px}
+.esc-bet-row input{flex:1;min-width:0;height:46px;border-radius:14px !important;border:2px solid rgba(255,255,255,.35) !important;background:rgba(10,20,70,.45) !important;color:#fff !important;box-shadow:none !important;font-size:20px;font-weight:900;text-align:center;outline:none}
+.esc-chip{height:46px;min-width:46px;padding:0 12px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:900;cursor:pointer}
+.esc-chip:active{transform:scale(.95)}
+.esc-chip:disabled,.esc-bet-row input:disabled{opacity:.5}
+.esc-chips{display:flex;gap:6px}
+.esc-chips .esc-chip{flex:1;height:38px;padding:0}
+.esc-go{height:54px;border-radius:16px;border:none;background:linear-gradient(180deg,#4a8cf0,#2f6fd8);color:#fff;font-size:16px;font-weight:950;letter-spacing:.3px;box-shadow:0 4px 0 #1f4fa8,0 10px 18px rgba(10,30,100,.35);cursor:pointer}
+.esc-go:active{transform:translateY(2px);box-shadow:0 2px 0 #1f4fa8}
+.esc-go:disabled{background:#3a4560;color:#aab4cf;box-shadow:none;transform:none}
+.esc-hint{font-size:12px;line-height:1.4;font-weight:700;color:rgba(255,255,255,.82);text-align:center}
+.esc-hub-card{grid-column:span 2;aspect-ratio:2.3/1 !important;background:linear-gradient(135deg,#171b33,#0e1124) !important;border:2px solid rgba(255,255,255,.2) !important}
+.esc-hub-card svg{width:100%;height:100%;display:block}
+html body:not(.dark) #screen-escape .game-top-bar .balance{display:flex!important;align-items:center!important;gap:8px!important;height:44px;padding:4px 14px 4px 6px!important;margin:0!important;border-radius:22px!important;background:rgba(255,255,255,.9)!important;border:1.5px solid rgba(255,255,255,.95)!important;box-shadow:0 4px 14px rgba(60,110,200,.14)!important;color:#14284d!important;font-size:15px!important;font-weight:900!important;pointer-events:none;cursor:default}
+html body:not(.dark) #screen-escape .game-top-bar .balance-icon{display:grid!important;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-size:17px;font-weight:900;background:linear-gradient(145deg,#6ee7b7,#16a56d)!important;color:#fff!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
+html body #tab-games .games-grid .game-card.esc-hub-card{grid-column:1 / -1!important;width:100%!important;justify-self:stretch!important;aspect-ratio:2.3/1!important;border-radius:28px!important}
+</style>
 </head>
 
 <body class="prime">
@@ -2702,6 +2742,7 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
         <div class="games-grid">
             <div class="game-card" data-game="roulette" onclick="openGameScreen('roulette')"><img src="./rulet.png" alt="Рулетка"></div>
             <div class="game-card" data-game="upgrade" onclick="openGameScreen('upgrade')"><img src="./apgre.png" alt="Апгрейд"></div>
+            <div class="game-card esc-hub-card" data-game="escape" onclick="openGameScreen('escape')"><svg viewBox="0 0 460 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="eg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#74b4ff"/><stop offset="1" stop-color="#6a56f5"/></linearGradient><radialGradient id="eb"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#e08a00"/></radialGradient></defs><circle cx="110" cy="100" r="64" fill="none" stroke="url(#eg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="300 102" transform="rotate(-40 110 100)"/><circle cx="132" cy="122" r="8" fill="url(#eb)"/><text x="215" y="96" fill="#fff" font-size="42" font-weight="900" font-family="system-ui,sans-serif">ESCAPE</text><text x="217" y="128" fill="#8fb4ff" font-size="16" font-weight="800" font-family="system-ui,sans-serif">шарик · иксы · до x100</text><rect x="372" y="22" width="64" height="26" rx="13" fill="#ff5a7a"/><text x="404" y="40" fill="#fff" font-size="14" font-weight="900" text-anchor="middle" font-family="system-ui,sans-serif">NEW</text></svg></div>
         </div>
     </section>
 
@@ -2876,6 +2917,39 @@ body.dark #screen-mines .mx-sizes button.on{background:linear-gradient(180deg,#3
     <div class="crash-bottom-ui">
         <button id="btn-crash-action" class="btn-crash-blue" onclick="handleCrashAction()">Сделать ставку 🚀</button>
         <div id="crash-players-info" class="crash-players-status">Ставок пока нет</div>
+    </div>
+</div>
+
+<div id="screen-escape" class="game-screen">
+    <div class="game-top-bar">
+        <button class="game-back-btn" onclick="closeGameScreen('escape')">← В меню</button>
+        <div class="esc-top-r">
+            <button id="esc-snd" class="esc-snd" type="button">🔊</button>
+            <div class="balance clickable" onclick="openDeposit()" style="padding: 6px 12px;"><span class="balance-icon">$</span><span class="global-balance">0.10</span></div>
+        </div>
+    </div>
+    <div class="esc-wrap">
+        <div class="esc-hist" id="esc-hist"></div>
+        <div class="esc-card" id="esc-card">
+            <canvas id="esc-cv"></canvas>
+            <div class="esc-mult-box"><div id="esc-mult" class="esc-mult idle">0.00x</div><div id="esc-sub" class="esc-sub"></div></div>
+        </div>
+        <div class="esc-panel">
+            <div class="esc-bet-row">
+                <button class="esc-chip" data-v="half" type="button">½</button>
+                <input id="esc-bet" type="text" inputmode="decimal" value="0.10" autocomplete="off">
+                <button class="esc-chip" data-v="dbl" type="button">×2</button>
+            </div>
+            <div class="esc-chips">
+                <button class="esc-chip" data-v="0.1" type="button">0.10</button>
+                <button class="esc-chip" data-v="0.5" type="button">0.50</button>
+                <button class="esc-chip" data-v="1" type="button">1</button>
+                <button class="esc-chip" data-v="5" type="button">5</button>
+                <button class="esc-chip" data-v="max" type="button">МАКС</button>
+            </div>
+            <button id="esc-go" class="esc-go" type="button">СДЕЛАТЬ СТАВКУ</button>
+        </div>
+        <div class="esc-hint">Шарик бьётся о кольцо — с каждым ударом растёт множитель. Вылетел в WIN — забираешь ставку × иксы, в LOSE — ставка сгорает.<br>⭐ Золотой удар (иногда) поднимает множитель сильнее. Макс. ставка $100, макс. выигрыш $500.</div>
     </div>
 </div>
 
@@ -3512,6 +3586,7 @@ function openGameScreen(gameId) {
     if (gameId === 'snake') snkOpen();
     if (gameId === 'mines') { minesSync(); if (typeof mxEnterAnim === 'function') mxEnterAnim(); }
     if (gameId === 'mw') mwOpen();
+    if (gameId === 'escape' && typeof escOpen === 'function') escOpen();
     haptic("medium");
 }
 function closeGameScreen(gameId) {
@@ -3519,6 +3594,7 @@ function closeGameScreen(gameId) {
     if (gameId === 'pvp' && typeof pvClose === 'function') pvClose();
     if (gameId === 'mines') { minesCloseSheet(); minesCloseWin(); }
     if (gameId === 'mw' && typeof mwClose === 'function') mwClose();
+    if (gameId === 'escape' && typeof escClose === 'function') { escClose(); try { refreshPlayerSettings(); } catch (e) {} }
     $("screen-" + gameId).classList.remove("active");
     if (GAME_LEVELS[gameId]) { renderGameLevels(); refreshPlayerSettings(); }
     $("main-nav").style.display = "flex";
@@ -9313,5 +9389,370 @@ html body #screen-mw.game-screen{top:0!important;bottom:0!important;z-index:160!
 })();
 </script>
 
+<script id="escape-js">
+/* ===== ESCAPE: шарик в вращающемся кольце. Исход решает сервер (escape_play), браузер рисует физику и подгоняет её под результат ===== */
+(function () {
+"use strict";
+const scr = document.getElementById("screen-escape"); if (!scr) return;
+const E = id => document.getElementById(id);
+const cv = E("esc-cv"), card = E("esc-card"), multEl = E("esc-mult"), subEl = E("esc-sub"), btn = E("esc-go"),
+      betEl = E("esc-bet"), histEl = E("esc-hist"), sndBtn = E("esc-snd");
+const ctx = cv.getContext("2d");
+const TAU = Math.PI * 2, START_MULT = 0.70, MAX_BET = 100, GH = 0.62; // GH — половина ширины выреза (рад)
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const wrapPi = x => { while (x > Math.PI) x -= TAU; while (x < -Math.PI) x += TAU; return x; };
+const r2 = v => Math.round(v * 100) / 100;
+
+let W = 0, H = 0, R = 0, cx = 0, cy = 0, tw = 0, Ri = 0, Ro = 0, rb = 0, G = 0, VMIN = 0, floorY = 0, zoneTop = 0;
+const S = {
+  phase: "idle", raf: 0, last: 0, acc: 0, t: 0, real: 0, a: 0, w: 0.7,
+  ball: { x: 0, y: 0, vx: 0, vy: 0 }, trail: [], hits: 0, res: null, open: false, openReal: 0, exiting: false,
+  lastHit: 0, aim: null, parts: [], pops: [], ripples: [], stars: [], shake: 0, gold: 0, shatter: 0,
+  zone: { w: 0.8, l: 0.8 }, settled: 0, startReal: 0
+};
+let busy = false, hist = [], snd = true, AC = null, shownMult = 0;
+try { if (localStorage.getItem("esc_snd") === "0") snd = false; } catch (e) {}
+sndBtn.textContent = snd ? "🔊" : "🔇";
+
+/* ---------- звук ---------- */
+function audioInit() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (AC && AC.state === "suspended") { try { AC.resume(); } catch (e) {} }
+}
+function tone(f, d, type, g, delay) {
+  if (!snd || !AC) return;
+  try {
+    const t = AC.currentTime + (delay || 0), o = AC.createOscillator(), n = AC.createGain();
+    o.type = type || "triangle"; o.frequency.value = f;
+    n.gain.setValueAtTime(g || 0.06, t); n.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.09));
+    o.connect(n); n.connect(AC.destination); o.start(t); o.stop(t + (d || 0.09) + 0.03);
+  } catch (e) {}
+}
+sndBtn.addEventListener("click", () => {
+  snd = !snd; sndBtn.textContent = snd ? "🔊" : "🔇";
+  try { localStorage.setItem("esc_snd", snd ? "1" : "0"); } catch (e) {}
+  audioInit();
+});
+
+/* ---------- размеры ---------- */
+function layout() {
+  W = card.clientWidth; H = card.clientHeight; if (!W || !H) return false;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  R = W * 0.30; cx = W / 2; cy = H * 0.43; tw = R * 0.075; Ri = R - tw / 2; Ro = R + tw / 2;
+  rb = R * 0.065; G = R * 2.6; VMIN = R * 3.1; zoneTop = H * 0.835; floorY = H - rb - H * 0.045;
+  S.stars = [];
+  for (let i = 0; i < 46; i++) S.stars.push({ x: Math.random() * W, y: Math.random() * H * 0.82, r: 0.5 + Math.random() * 1.1, p: Math.random() * TAU });
+  return true;
+}
+
+/* ---------- интерфейс ---------- */
+function setMult(v, cls) {
+  multEl.textContent = v.toFixed(2) + "x";
+  multEl.className = "esc-mult " + cls;
+  void multEl.offsetWidth; multEl.classList.add("bump");
+  shownMult = v;
+}
+function setSub(t, cls) { subEl.textContent = t || ""; subEl.className = "esc-sub " + (cls || ""); }
+function renderHist() {
+  histEl.innerHTML = hist.slice(0, 14).map(h =>
+    '<span class="esc-pill ' + (h.win ? "w" : "l") + '">' + (h.win ? h.mult.toFixed(2) + "x" : "0.00x") + "</span>").join("");
+}
+function setBusy(b, label) {
+  busy = b; btn.disabled = b; betEl.disabled = b;
+  scr.querySelectorAll(".esc-chip").forEach(x => x.disabled = b);
+  btn.textContent = label || "СДЕЛАТЬ СТАВКУ";
+}
+function bump(sel) { try { card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); } catch (e) {} }
+
+/* ---------- эффекты ---------- */
+function burst(x, y, n, cols, spd, life) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * TAU, s = (0.3 + Math.random()) * spd;
+    S.parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - spd * 0.2, l: 1, d: 1 / (life * (0.7 + Math.random() * 0.6)),
+      c: cols[(Math.random() * cols.length) | 0], s: 1.5 + Math.random() * 2.5 });
+  }
+}
+function pop(x, y, txt, col) { S.pops.push({ x: x, y: y, t: txt, c: col, l: 1 }); }
+
+/* ---------- физика ---------- */
+function tau() { return S.phase === "fall" ? 1.25 : S.open ? 1.3 : Math.min(2.2, 1.12 + 0.05 * S.hits); }
+
+function startRound(res) {
+  S.res = res; S.hits = 0; S.open = false; S.exiting = false; S.aim = null; S.t = 0; S.lastHit = 0; S.settled = 0; S.acc = 0; S.shatter = 0;
+  S.ball.x = cx + (Math.random() - 0.5) * R * 0.3; S.ball.y = cy - R * 0.25;
+  S.ball.vx = (Math.random() < 0.5 ? -1 : 1) * R * (1.4 + Math.random() * 1.0); S.ball.vy = R * 0.2;
+  S.w = (Math.random() < 0.5 ? -1 : 1) * 0.9; S.a = Math.random() * TAU;
+  S.trail = []; S.phase = "play"; S.startReal = performance.now(); S.zone.w = S.zone.l = 0.8;
+  setMult(START_MULT, "neg"); setSub("", "");
+}
+
+function predictAim() {
+  const b = S.ball; let x = b.x, y = b.y, vx = b.vx, vy = b.vy, t = 0;
+  for (let i = 0; i < 300; i++) {
+    vy += G * 0.01; x += vx * 0.01; y += vy * 0.01; t += 0.01;
+    if (Math.hypot(x - cx, y - cy) >= Ri - rb) return { phi: Math.atan2(y - cy, x - cx), tEnd: S.t + t };
+  }
+  return { phi: Math.atan2(b.y - cy, b.x - cx), tEnd: S.t + 0.5 };
+}
+
+// Последний (N-й) удар: шарик отскакивает прицельно в нужную сторону — WIN слева, LOSE справа.
+function aimShot() {
+  const b = S.ball, side = S.res.win ? -1 : 1; let best = null, bs = -1e9;
+  for (let i = 0; i < 14; i++) {
+    const off = 0.25 + Math.random() * 0.7, phi = side < 0 ? Math.PI - off : off;
+    const tx = cx + Math.cos(phi) * R, ty = cy + Math.sin(phi) * R, d = Math.hypot(tx - b.x, ty - b.y);
+    const sc = Math.min(d, 1.4 * R) / R - 0.6 * Math.abs(wrapPi(phi - S.a));   // подальше от шарика, но чтобы вырезу было недалеко ехать
+    if (sc > bs) { bs = sc; best = { phi: phi, tx: tx, ty: ty, d: d }; }
+  }
+  const err = Math.abs(wrapPi(best.phi - S.a));
+  const t = clamp(Math.max(best.d / (3.0 * R), err / 6 + 0.15), 0.3, 0.95);   // кольцу нужно успеть довернуть вырез
+  b.vx = (best.tx - b.x) / t; b.vy = (best.ty - b.y - 0.5 * G * t * t) / t;
+  S.aim = { phi: best.phi, tEnd: S.t + t };
+}
+
+function onHit(nx, ny, phi, vn) {
+  const b = S.ball, N = S.res.hits;
+  S.hits++; S.lastHit = S.t;
+  S.ripples.push({ r: R, a: 1 });
+  burst(cx + nx * Ri, cy + ny * Ri, 5, ["#9cc4ff", "#ffffff"], R * 0.9, 0.5);
+  tone(300 * Math.pow(2, Math.min(S.hits, 24) / 12), 0.08, "triangle", 0.06);
+  haptic("light");
+  if (S.hits <= N) {
+    const m = S.res.mults[S.hits - 1];
+    setMult(m, m >= 1 ? "pos" : "neg");
+    if (S.res.gold && S.res.gold.indexOf(S.hits) >= 0) {
+      S.gold = 1; bump();
+      burst(b.x, b.y, 26, ["#ffd34d", "#fff3a6", "#ffae00"], R * 1.6, 0.9);
+      pop(cx, cy - R * 0.55, "ЗОЛОТОЙ УДАР ×1.55", "#ffd34d");
+      tone(660, 0.12, "triangle", 0.07); tone(880, 0.12, "triangle", 0.07, 0.07); tone(1320, 0.18, "triangle", 0.07, 0.14);
+      haptic("heavy");
+    }
+  }
+  // лёгкий разброс, чтобы шарик не ходил по одной траектории, и разгон: чем больше ударов — тем быстрее
+  const j = (Math.random() - 0.5) * 0.12, c = Math.cos(j), s = Math.sin(j), vx = b.vx * c - b.vy * s, vy = b.vx * s + b.vy * c;
+  b.vx = vx; b.vy = vy;
+  const sp = Math.hypot(b.vx, b.vy) || 1;
+  const tg = S.hits >= N ? clamp(sp, VMIN, VMIN * 1.35) : clamp(Math.max(sp, VMIN * (1 + 0.035 * Math.min(S.hits, 25))), VMIN, R * 7);
+  b.vx *= tg / sp; b.vy *= tg / sp;
+  if (S.hits === N) {            // лёд трескается — вырез открыт
+    S.open = true; S.openReal = performance.now(); S.shatter = 1;
+    const gx = cx + Math.cos(S.a) * R, gy = cy + Math.sin(S.a) * R;
+    burst(gx, gy, 22, ["#d8f3ff", "#9fdcff", "#ffffff"], R * 1.3, 0.8);
+    tone(1500, 0.25, "sine", 0.05); bump();
+    aimShot();
+  }
+}
+
+function ringControl(dt) {
+  if (!S.open) {
+    const sgn = S.w >= 0 ? 1 : -1, tg = sgn * (0.9 + 0.07 * Math.min(S.hits, 20));
+    S.w += (tg - S.w) * Math.min(1, dt * 2);
+  } else {
+    if (!S.aim || S.t > S.aim.tEnd + 0.05) S.aim = predictAim();
+    const err = wrapPi(S.aim.phi - S.a), rem = Math.max(0.1, S.aim.tEnd - S.t);
+    const wd = clamp(err / rem, -9, 9);
+    S.w += clamp(wd - S.w, -30 * dt, 30 * dt);
+  }
+  S.a += S.w * dt;
+}
+
+function startFall() {
+  const b = S.ball, win = S.res.win;
+  S.phase = "fall"; S.settled = 0;
+  const xt = win ? clamp(b.x - 0.03 * W, 0.10 * W, 0.40 * W) : clamp(b.x + 0.03 * W, 0.60 * W, 0.90 * W);
+  const dy = Math.max(1, floorY - b.y), t = (-b.vy + Math.sqrt(b.vy * b.vy + 2 * G * dy)) / G;
+  b.vx = (xt - b.x) / Math.max(0.2, t);
+}
+
+function simStep(dt) {
+  S.t += dt;
+  const b = S.ball;
+  if (S.phase === "play") {
+    ringControl(dt);
+    b.vy += G * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+    const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy) || 0.0001;
+    if (!S.exiting && d >= Ri - rb) {
+      const phi = Math.atan2(dy, dx);
+      if (S.open && Math.abs(wrapPi(phi - S.a)) < GH) S.exiting = true;
+      else {
+        const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny;
+        if (vn > 0) {
+          b.x = cx + nx * (Ri - rb - 0.01); b.y = cy + ny * (Ri - rb - 0.01);
+          b.vx -= 1.985 * vn * nx; b.vy -= 1.985 * vn * ny;
+          const kick = S.w * Ri * 0.10; b.vx += -ny * kick; b.vy += nx * kick;
+          if (vn > R * 0.28) onHit(nx, ny, phi, vn);
+        }
+      }
+    }
+    if (S.exiting && d > Ro + rb) startFall();
+    // страховка: шарик долго не бьётся — подбрасываем
+    if (!S.open && S.t - S.lastHit > 1.2) { b.vy = -R * 2.6; b.vx = (Math.random() < 0.5 ? -1 : 1) * R * 1.2; S.lastHit = S.t; }
+  } else if (S.phase === "fall") {
+    b.vy += G * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+    if (b.x < rb) { b.x = rb; b.vx = Math.abs(b.vx) * 0.5; }
+    if (b.x > W - rb) { b.x = W - rb; b.vx = -Math.abs(b.vx) * 0.5; }
+    if (b.y >= floorY) {
+      b.y = floorY;
+      if (Math.abs(b.vy) > R * 0.7) { b.vy *= -0.42; b.vx *= 0.7; burst(b.x, b.y, 6, S.res.win ? ["#37e2a0", "#fff"] : ["#ff5a7a", "#fff"], R * 0.7, 0.5); tone(S.res.win ? 520 : 150, 0.09, "triangle", 0.06); }
+      else { b.vy = 0; b.vx *= 0.9; if (Math.abs(b.vx) < R * 0.15) b.vx = 0; }
+    }
+    if (b.y >= floorY - 0.5 && b.vy === 0 && b.vx === 0) S.settled += dt; else S.settled = 0;
+  }
+}
+
+function forceExit() {
+  const b = S.ball, a = S.a, k = Ro + rb + 3;
+  b.x = cx + Math.cos(a) * k; b.y = cy + Math.sin(a) * k; b.vx = Math.cos(a) * R; b.vy = Math.sin(a) * R;
+  S.exiting = true; startFall();
+}
+
+/* ---------- конец раунда ---------- */
+function finishRound() {
+  const res = S.res; if (!res) return;
+  S.phase = "idle"; S.res = null; S.open = false;
+  balance = res.balance; updateBalanceUI();
+  hist.unshift({ win: !!res.win, mult: res.mult }); renderHist();
+  if (res.win) {
+    setMult(res.mult, "pos"); setSub("+$" + money(res.payout), "pos");
+    burst(S.ball.x, S.ball.y, 40, ["#37e2a0", "#ffd34d", "#ffffff", "#7fb4ff"], R * 2.0, 1.1);
+    tone(523, 0.14, "triangle", 0.07); tone(659, 0.14, "triangle", 0.07, 0.1); tone(784, 0.14, "triangle", 0.07, 0.2); tone(1046, 0.3, "triangle", 0.07, 0.3);
+    notify("success");
+  } else {
+    setMult(0, "idle"); setSub("−$" + money(res.bet), "neg");
+    tone(150, 0.4, "sawtooth", 0.05); tone(110, 0.5, "sawtooth", 0.05, 0.12);
+    notify("error");
+  }
+  setBusy(false);
+}
+
+/* ---------- рисование ---------- */
+function drawZones() {
+  const z = S.zone, tw_ = S.phase === "fall" || S.settled > 0;
+  if (S.phase === "fall" && S.res) { const win = S.res.win; z.w += ((win ? 1 : 0.22) - z.w) * 0.12; z.l += ((win ? 0.22 : 1) - z.l) * 0.12; }
+  else if (S.phase === "idle") { z.w += (0.8 - z.w) * 0.1; z.l += (0.8 - z.l) * 0.1; }
+  const h = H - zoneTop;
+  [[0, z.w, "55,217,150", "WIN"], [W / 2, z.l, "255,70,120", "LOSE"]].forEach(a => {
+    const x0 = a[0], al = a[1], g = ctx.createRadialGradient(x0 + W / 4, H, 0, x0 + W / 4, H, W * 0.34);
+    g.addColorStop(0, "rgba(" + a[2] + "," + (0.85 * al) + ")"); g.addColorStop(1, "rgba(" + a[2] + ",0)");
+    ctx.fillStyle = g; ctx.fillRect(x0, zoneTop, W / 2, h);
+    ctx.fillStyle = "rgba(255,255,255," + (0.18 + 0.62 * al) + ")";
+    ctx.font = "900 " + Math.round(W * 0.062) + "px 'Nunito',system-ui,-apple-system,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(a[3], x0 + W / 4, zoneTop + h * 0.43);
+  });
+  ctx.strokeStyle = "rgba(255,255,255,.06)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(W / 2, zoneTop); ctx.lineTo(W / 2, H); ctx.stroke();
+}
+
+function render(rdt) {
+  ctx.clearRect(0, 0, W, H);
+  const now = performance.now();
+  // звёзды
+  S.stars.forEach(s => { ctx.fillStyle = "rgba(190,215,255," + (0.25 + 0.35 * Math.sin(now / 900 + s.p)) + ")"; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill(); });
+  drawZones();
+  // круги от ударов
+  S.ripples = S.ripples.filter(r => r.a > 0.02);
+  S.ripples.forEach(r => { r.r += R * 1.6 * rdt; r.a = 1 - (r.r - R) / (R * 0.9); ctx.strokeStyle = "rgba(150,190,255," + (Math.max(0, r.a) * 0.3) + ")"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, r.r, 0, TAU); ctx.fill; ctx.stroke(); });
+  // кольцо
+  ctx.save(); ctx.lineCap = "round";
+  const g = ctx.createLinearGradient(cx - R, cy + R, cx + R, cy - R); g.addColorStop(0, "#74b4ff"); g.addColorStop(0.55, "#5a8dff"); g.addColorStop(1, "#6a56f5");
+  ctx.strokeStyle = g; ctx.lineWidth = tw; ctx.shadowColor = "rgba(90,130,255,.85)"; ctx.shadowBlur = R * 0.2;
+  ctx.beginPath(); ctx.arc(cx, cy, R, S.a + GH, S.a + TAU - GH); ctx.stroke();
+  if (S.gold > 0.01) { ctx.strokeStyle = "rgba(255,211,77," + S.gold + ")"; ctx.shadowColor = "rgba(255,200,40,.9)"; ctx.stroke(); S.gold *= 0.93; }
+  // ледяная печать на вырезе (до последнего удара)
+  const sealed = S.phase === "play" && !S.open;
+  if (sealed || S.phase === "idle") {
+    ctx.shadowBlur = R * 0.12; ctx.shadowColor = "rgba(180,235,255,.9)";
+    ctx.strokeStyle = "rgba(190,236,255," + (0.5 + 0.2 * Math.sin(now / 300)) + ")"; ctx.lineWidth = tw * 0.6; ctx.setLineDash([R * 0.05, R * 0.06]);
+    ctx.beginPath(); ctx.arc(cx, cy, R, S.a - GH, S.a + GH); ctx.stroke(); ctx.setLineDash([]);
+  }
+  ctx.restore();
+  // шарик + хвост
+  const b = S.ball;
+  if (S.phase !== "idle" || true) {
+    S.trail.push({ x: b.x, y: b.y }); if (S.trail.length > 16) S.trail.shift();
+    S.trail.forEach((p, i) => { const k = i / S.trail.length; ctx.fillStyle = "rgba(255,200,40," + (k * 0.28) + ")"; ctx.beginPath(); ctx.arc(p.x, p.y, rb * (0.35 + 0.6 * k), 0, TAU); ctx.fill(); });
+    ctx.save(); ctx.shadowColor = "rgba(255,200,40," + (0.8 + S.gold * 0.2) + ")"; ctx.shadowBlur = rb * (2.2 + S.gold * 3);
+    const bg = ctx.createRadialGradient(b.x - rb * 0.35, b.y - rb * 0.35, rb * 0.1, b.x, b.y, rb);
+    bg.addColorStop(0, "#fff6b0"); bg.addColorStop(0.5, "#ffc928"); bg.addColorStop(1, "#e08a00");
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(b.x, b.y, rb, 0, TAU); ctx.fill(); ctx.restore();
+  }
+  // частицы
+  S.parts = S.parts.filter(p => p.l > 0);
+  S.parts.forEach(p => { p.l -= p.d * rdt; p.vy += R * 2.2 * rdt; p.x += p.vx * rdt; p.y += p.vy * rdt; ctx.globalAlpha = Math.max(0, p.l); ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); });
+  ctx.globalAlpha = 1;
+  // всплывающие надписи
+  S.pops = S.pops.filter(p => p.l > 0);
+  S.pops.forEach(p => { p.l -= rdt * 0.8; p.y -= R * 0.25 * rdt; ctx.globalAlpha = Math.min(1, p.l * 1.6); ctx.fillStyle = p.c; ctx.font = "900 " + Math.round(W * 0.04) + "px 'Nunito',system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillText(p.t, p.x, p.y); });
+  ctx.globalAlpha = 1;
+}
+
+function frame(ts) {
+  S.raf = requestAnimationFrame(frame);
+  const rdt = Math.min(0.05, (ts - (S.last || ts)) / 1000); S.last = ts;
+  if (S.phase === "play" || S.phase === "fall") {
+    S.acc += rdt * tau();
+    let guard = 0;
+    while (S.acc >= 1 / 240 && guard++ < 40) { simStep(1 / 240); S.acc -= 1 / 240; if (S.phase === "idle") break; }
+    const nowr = performance.now();
+    if (S.phase === "play" && S.open && nowr - S.openReal > 4500) forceExit();
+    if (S.phase === "fall" && S.settled > 0.5) finishRound();
+    else if (S.phase !== "idle" && nowr - S.startReal > 30000) finishRound();
+  } else {
+    S.t += rdt; S.a += 0.5 * rdt;
+    const k = Math.min(1, rdt * 3);
+    S.ball.x += (cx + Math.cos(S.t * 0.9) * R * 0.35 - S.ball.x) * k; S.ball.y += (cy + Math.sin(S.t * 1.3) * R * 0.28 - S.ball.y) * k;
+  }
+  render(rdt);
+}
+
+/* ---------- ставка ---------- */
+function betVal() { return Math.round(Number(String(betEl.value).replace(",", ".")) * 100) / 100; }
+function setBet(v) { betEl.value = r2(clamp(v, 0.01, MAX_BET)).toFixed(2); }
+scr.querySelectorAll(".esc-chip").forEach(c => c.addEventListener("click", () => {
+  const k = c.dataset.v; haptic("light");
+  if (k === "half") setBet(betVal() / 2); else if (k === "dbl") setBet(betVal() * 2);
+  else if (k === "max") setBet(Math.min(balance, MAX_BET)); else setBet(Number(k));
+}));
+betEl.addEventListener("blur", () => { const v = betVal(); setBet(Number.isFinite(v) && v > 0 ? v : 0.10); });
+
+async function go() {
+  if (busy) return;
+  const bet = betVal();
+  if (!Number.isFinite(bet) || bet < 0.01) { alert("Введи ставку от $0.01."); notify("error"); return; }
+  if (bet > MAX_BET) { alert("Максимальная ставка в Escape — $" + MAX_BET + "."); notify("error"); return; }
+  if (bet > balance) { alert("Недостаточно средств."); notify("error"); return; }
+  audioInit(); setBusy(true, "ПРИНИМАЕМ СТАВКУ…");
+  const prev = balance; balance = r2(prev - bet); updateBalanceUI();
+  const reqId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (String(Date.now()) + "-" + Math.random().toString(36).slice(2));
+  let d;
+  try {
+    d = await apiPost({ action: "escape_play", request_id: reqId, bet: bet });
+    if (!d || d.status !== "success") throw new Error((d && d.message) || "Сервер не принял ставку.");
+  } catch (e) {
+    balance = prev; updateBalanceUI(); setBusy(false); alert(e.message || "Ошибка Escape."); notify("error"); return;
+  }
+  if (!scr.classList.contains("active")) { balance = d.balance; updateBalanceUI(); hist.unshift({ win: !!d.win, mult: d.mult }); renderHist(); setBusy(false); return; }
+  btn.textContent = "ШАРИК ЛЕТИТ…"; haptic("medium");
+  startRound(d);
+}
+btn.addEventListener("click", go);
+
+/* ---------- вход / выход ---------- */
+window.escOpen = function () {
+  if (!layout()) return;
+  if (S.phase === "idle") { setMult(0, "idle"); setSub("", ""); }
+  renderHist(); cancelAnimationFrame(S.raf); S.last = 0; S.raf = requestAnimationFrame(frame);
+};
+window.escClose = function () {
+  cancelAnimationFrame(S.raf); S.raf = 0;
+  if (S.res) finishRound();   // деньги уже проведены сервером — просто показываем итог
+};
+window.addEventListener("resize", () => { if (scr.classList.contains("active")) layout(); });
+// для проверки результата вручную: escPlayResult({win:true,hits:6,mults:[...],gold:[],mult:1.4,bet:1,payout:1.4,balance:5})
+window.escPlayResult = function (res) { setBusy(true, "ШАРИК ЛЕТИТ…"); startRound(res); };
+})();
+</script>
 </body>
 </html>
