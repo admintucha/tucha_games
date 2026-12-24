@@ -4252,31 +4252,21 @@ function minesStart(){
     });
 }
 function minesOpen(i){
-    if(minesState!=="playing") return;
-    const c=mxCell(i); if(!c||c.disabled||c.classList.contains("open")) return;
-    const g=minesGame; if(!g||g.opened.indexOf(i)>=0) return;
-    const gen=mxGen;
-    g.opened.push(i); const n=g.opened.length;
-    if(g.ladder&&g.ladder[n-1]) g.mult=g.ladder[n-1];
-    minesFlip(i,"safe",{glow:true}); mxGem(n); haptic("light"); minesRefreshUI();
+    const c=mxCell(i), g=minesGame;
+    if(minesState!=="playing"||!g||g.pending||!c||c.disabled||c.classList.contains("open")||g.opened.includes(i)) return;
+    const gen=mxGen; g.pending=true; c.classList.add("wait"); mxTap();
     mxQueue(async()=>{
-        if(gen!==mxGen) return;
         try{
+            if(gen!==mxGen) return;
             const d=await minesPost({action:"mines_open",request_id:mxRequestId(),cell:i});
             if(gen!==mxGen) return;
             if(d.status!=="success") throw new Error(d.message||"Ошибка хода.");
-            if(d.boom){
-                mxGen++;
-                const k=g.opened.indexOf(i);
-                g.opened.slice(k+1).forEach(x=>{ const e=mxCell(x); if(e) e.classList.remove("open","safe","glow"); });
-                g.opened=g.opened.slice(0,k);
-                const cc=mxCell(i); if(cc) cc.classList.remove("open","safe","glow");
-                minesLose(d,i);
-            } else if(d.finished){ mxGen++; minesWin(d); }
-        }catch(e){
-            if(gen!==mxGen) return;
-            mxGen++; alert(e.message||"Ошибка хода."); minesSync();
-        }
+            if(d.boom){ mxGen++; minesLose(d,i); return; }
+            g.opened.push(i); g.mult=d.active?d.active.mult:d.mult;
+            minesFlip(i,"safe",{glow:true}); mxGem(g.opened.length); haptic("light"); minesRefreshUI();
+            if(d.finished){ mxGen++; minesWin(d); }
+        }catch(e){ if(gen===mxGen){ mxGen++; alert(e.message); minesSync(); } }
+        finally{ g.pending=false; c.classList.remove("wait"); }
     });
 }
 async function minesCashout(){
@@ -6302,7 +6292,7 @@ function sideHtml(it,isSrc){
   else h+='<div class="u2-pr">$'+fx(it.value)+'</div>';
   return h;
 }
-function tileHtml(it,sel,fn){
+function tileHtml(it,sel,fn){if(it&&it.type==="gift"){var v=Number(it.value);it=Object.assign({},it,{name:it.name+" · "+(v>=5?"Легендарный":v>=1?"Эпический":v>=.5?"Редкий":"Обычный")});}
   return '<div class="u2-t'+(sel?" sel":"")+'" onclick="'+fn+'"><div class="u2-ic">'+G.csIcon(it)+'</div><div class="u2-nm">'+esc2(it.name)+'</div><div class="u2-pr">$'+fx(it.value)+'</div></div>';
 }
 function pctText(c){return(Math.round(c*10)/10).toFixed(1).replace(".",",")+"%";}
@@ -6441,6 +6431,7 @@ G.u2Go=async function(){
     q("u2-pct").textContent=r.win?"Успех":"Провал";q("u2-cap").textContent=r.win?"ТЫ ПОЛУЧИЛ":"ПОПРОБУЙ ЕЩЁ";
     balance=Number(r.balance);if(!Number.isFinite(balance))balance=0;
     try{inventory=JSON.parse(r.inventory||"[]");}catch(e){}
+    window.upResult&&window.upResult(r);
     inventoryVersion=Number(r.inventory_version)||inventoryVersion;
     if(wasMoney){playerTurnover+=s;try{renderGameLevels();}catch(e){}}else U.src={t:"money"};
     updateBalanceUI();try{saveLocal();}catch(e){}
@@ -7387,7 +7378,7 @@ html body #u2 .u2-nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white
     if (!t || !t.initData) return status("Открой игру через Telegram", "lose");
     status("Подключаемся к арене…", "");
     let ws;
-    try { ws = new WebSocket(WS_URL); } catch (e) { return status("Неверный адрес сервера", "lose"); }
+    try { ws = new WebSocket(WS_URL.replace(/^http/, "ws")); } catch (e) { return status("Неверный адрес сервера", "lose"); }
     A.ws = ws; A.ready = false;
     ws.onopen = () => { A.tries = 0; ws.send(JSON.stringify({type: "auth", initData: t.initData})); };
     ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } onMsg(m); };
@@ -9831,6 +9822,36 @@ setInterval(()=>{q('pf-n').textContent=q('ref-invited-count').textContent;q('pf-
 const api=window.apiPost;window.apiPost=async a=>{const d=await api(a);if(d&&d.status==='success'&&d.payout!==undefined){try{localStorage.setItem(KEY,JSON.stringify([{g:String(a.action).split('_')[0],w:Number(d.payout)||0,t:new Date().toLocaleString('ru')},...read()].slice(0,40)))}catch(e){}}return d};
 const w=q('screen-mines').querySelector('.mx-wrap');w.insertBefore(q('mx-sheet'),q('mx-ladder'));
 const ui=window.minesRefreshUI;if(ui)window.minesRefreshUI=(...a)=>{ui(...a);q('screen-mines').classList.toggle('playing',minesState==='playing')};
+})();
+</script>
+<style id="v-modes">
+#screen-mines .mx-sheet .mx-size-box{display:block!important;background:none!important;border:0!important}
+#screen-mines .mx-sizes{display:flex!important;gap:6px}
+html body #screen-mines .mx-sizes button{flex:1;padding:10px 0;border-radius:12px;background:#1b2b45!important;color:#fff!important;border:0}
+html body #screen-mines .mx-sizes button.on{background:#1e8fff!important}
+html body #screen-mines #mx-board>*.wait{animation:mxw .6s infinite alternate}
+@keyframes mxw{to{filter:brightness(1.8);transform:scale(.93)}}
+html body #screen-mines{background:linear-gradient(#0c1830,#0a0f1c)!important}
+#up-res{position:fixed;inset:0;z-index:900;display:none;place-content:center;text-align:center;background:#000d;color:#fff;font:900 30px system-ui;padding:30px}
+#up-res.on{display:grid}#up-res b{font-size:90px;animation:pop .6s cubic-bezier(.2,2,.4,1)}
+#up-res.win b{filter:drop-shadow(0 0 30px #ff9a2e)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.my-h{margin:12px;padding:12px;border-radius:14px;background:#232327;color:#fff}
+.my-h p{display:flex;justify-content:space-between;margin:8px 0;font-size:13px}
+</style>
+<div id="up-res" onclick="this.className=''"></div>
+<script id="v-modes-js">
+(()=>{const q=i=>document.getElementById(i),names={mines:'Мины',upgrade:'Апгрейд',pvp_roulette:'Арена',roulette:'Рулетка',escape:'Эскейп',cases:'Кейсы',wheel:'Колесо'};
+window.upResult=r=>{const e=q('up-res');e.innerHTML=`<b>${r.win?'🏆':'💨'}</b><div>${r.win?'Успех! Получено $'+money(r.payout):'Не повезло'}</div><small>Нажми, чтобы закрыть</small>`;e.className='on '+(r.win?'win':'');notify(r.win?'success':'error');myHistory()};
+const box=document.createElement('div');box.className='my-h';q('screen-upgrade').append(box);
+window.myHistory=async()=>{let d;try{d=await apiPost({action:'my_history'})}catch(e){}
+ const items=d&&d.status==='success'?d.items:null;
+ const html=a=>a.map(h=>`<p><span>${names[h.g]||esc(h.g)} · $${money(h.b)}</span><b style="color:${h.w>0?'#3ddc84':'#ff6b7a'}">${h.w>0?'+$'+money(h.w):'−$'+money(h.b)}</b></p>`).join('')||'<p>Пока пусто</p>';
+ if(!items){box.innerHTML='<b>История апгрейдов</b><p>Не удалось загрузить</p>';return}
+ box.innerHTML='<b>История апгрейдов</b>'+html(items.filter(h=>h.g==='upgrade').slice(0,10));
+ const p=document.querySelector('.pf-p[data-p=his]');if(p)p.innerHTML=html(items)};
+const open=window.openGameScreen;window.openGameScreen=id=>{open(id);if(id==='upgrade')myHistory()};
+q('pf-tabs').addEventListener('click',e=>{if(e.target.dataset.k==='his')myHistory()});
 })();
 </script>
 </body>
